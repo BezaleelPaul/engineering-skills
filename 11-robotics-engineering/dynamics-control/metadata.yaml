@@ -1,0 +1,23 @@
+name: dynamics-control
+version: 1.0.0
+level: 2
+division: 11-robotics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [rob.dynamics-control]
+sources:
+  - name: "Ogata, Modern Control Engineering"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Siciliano et al., Robotics: Modelling, Planning and Control"
+    kind: textbook
+    license: unknown
+    used_for: robot control
+  - name: "Astrom & Murray, Feedback Systems"
+    kind: open-textbook
+    url: https://fbswiki.org/
+    license: unknown
+    used_for: practical loop shaping
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -1,0 +1,24 @@
+name: kinematics
+version: 1.0.0
+level: 2
+division: 11-robotics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [rob.kinematics]
+sources:
+  - name: "Craig, Introduction to Robotics: Mechanics and Control"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Lynch & Park, Modern Robotics"
+    kind: open-textbook
+    url: http://modernrobotics.org/
+    license: unknown
+    used_for: kinematics and workspace
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/arm.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
