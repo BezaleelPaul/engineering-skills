@@ -1,0 +1,27 @@
+name: fluid-mechanics
+version: 1.0.0
+level: 2
+division: 10-mechanical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mech.fluid-mechanics]
+sources:
+  - name: "White, Fluid Mechanics"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Munson et al., Fundamentals of Fluid Mechanics"
+    kind: textbook
+    license: unknown
+    used_for: pump and system curves
+  - name: "Swamee & Jain (1976), explicit friction factor"
+    kind: paper
+    license: unknown
+    used_for: turbulent friction
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/pipe.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -1,0 +1,23 @@
+name: fea
+version: 1.0.0
+level: 2
+division: 10-mechanical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mech.fea]
+sources:
+  - name: "Cook et al., Concepts and Applications of Finite Element Analysis"
+    kind: textbook
+    license: unknown
+    used_for: formulation and verification
+  - name: "Zienkiewicz & Taylor, The Finite Element Method"
+    kind: textbook
+    license: unknown
+    used_for: reference formulation
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/bar.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

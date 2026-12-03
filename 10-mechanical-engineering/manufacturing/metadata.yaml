@@ -1,0 +1,27 @@
+name: manufacturing
+version: 1.0.0
+level: 2
+division: 10-mechanical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mech.manufacturing]
+sources:
+  - name: "Kalpakjian & Schmid, Manufacturing Engineering and Technology"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Boothroyd et al., Product Design for Manufacture and Assembly"
+    kind: textbook
+    license: unknown
+    used_for: DFM rules
+  - name: "ASME Y14.5 - Dimensioning and Tolerancing"
+    kind: standard
+    license: unknown
+    used_for: datums and tolerances
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/stack.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
