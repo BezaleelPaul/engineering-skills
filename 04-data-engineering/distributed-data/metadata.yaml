@@ -1,0 +1,27 @@
+name: distributed-data
+version: 1.0.0
+level: 2
+division: 04-data-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [de.distributed-data]
+sources:
+  - name: "Kleppmann, Designing Data-Intensive Applications"
+    kind: textbook
+    license: unknown
+    used_for: replication and consensus
+  - name: "Vogels (2009), Eventually Consistent"
+    kind: paper
+    license: unknown
+    used_for: consistency models
+  - name: "Ongaro & Ousterhout, In Search of an Understandable Consensus Algorithm"
+    kind: paper
+    license: unknown
+    used_for: Raft
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/quorum.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

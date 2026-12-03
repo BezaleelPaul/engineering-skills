@@ -1,0 +1,28 @@
+name: data-quality-governance
+version: 1.0.0
+level: 2
+division: 04-data-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [de.data-quality-governance]
+sources:
+  - name: "Dehghani, Data Mesh"
+    kind: textbook
+    license: unknown
+    used_for: data products, contracts, ownership
+  - name: "Reis & Housley, Fundamentals of Data Engineering"
+    kind: textbook
+    license: unknown
+    used_for: quality and governance
+  - name: "Open Data Contract Standard"
+    kind: documentation
+    url: https://bitol-io.github.io/open-data-contract-standard/
+    license: Apache-2.0
+    used_for: contract fields
+  - name: "Python datetime documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/datetime.html
+    license: PSF-2.0
+    used_for: tools/dq.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
