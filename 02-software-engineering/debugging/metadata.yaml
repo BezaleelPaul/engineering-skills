@@ -1,0 +1,24 @@
+name: debugging
+version: 1.0.0
+level: 2
+division: 02-software-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [se.debugging]
+sources:
+  - name: "Agans, Debugging: The 9 Indispensable Rules"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Google SRE Book - effective troubleshooting"
+    kind: open-book
+    url: https://sre.google/sre-book/table-of-contents/
+    license: CC-BY-4.0
+    used_for: incident diagnosis
+  - name: "Python logging and traceback documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/logging.html
+    license: PSF-2.0
+    used_for: tools/log_triage.py inputs
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

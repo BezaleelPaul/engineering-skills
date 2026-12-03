@@ -1,0 +1,24 @@
+name: delivery-devops
+version: 1.0.0
+level: 2
+division: 02-software-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [se.delivery-devops]
+sources:
+  - name: "Forsgren, Humble & Kim, Accelerate"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 10
+  - name: "Google SRE Workbook - release engineering"
+    kind: open-book
+    url: https://sre.google/workbook/table-of-contents/
+    license: CC-BY-4.0
+    used_for: rollback and error budgets
+  - name: "GitHub Actions documentation"
+    kind: documentation
+    url: https://docs.github.com/en/actions
+    license: CC-BY-4.0
+    used_for: tools/pipeline_lint.py checks
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
