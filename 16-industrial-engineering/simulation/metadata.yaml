@@ -1,0 +1,23 @@
+name: simulation
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.simulation]
+sources:
+  - name: "Law, Simulation Modeling and Analysis"
+    kind: textbook
+    license: unknown
+    used_for: DES, validation, intervals
+  - name: "Banks et al., Discrete-Event System Simulation"
+    kind: textbook
+    license: unknown
+    used_for: modelling practice
+  - name: "Python random documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/random.html
+    license: PSF-2.0
+    used_for: tools/sim.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

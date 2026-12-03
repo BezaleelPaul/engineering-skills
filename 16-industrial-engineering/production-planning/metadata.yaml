@@ -1,0 +1,23 @@
+name: production-planning
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.production-planning]
+sources:
+  - name: "Silver, Pyke & Thomas, Inventory and Production Management in Supply Chains"
+    kind: textbook
+    license: unknown
+    used_for: EOQ and service levels
+  - name: "Hopp & Spearman, Factory Physics"
+    kind: textbook
+    license: unknown
+    used_for: variability and buffers
+  - name: "Python statistics documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/statistics.html
+    license: PSF-2.0
+    used_for: tools/planning.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
