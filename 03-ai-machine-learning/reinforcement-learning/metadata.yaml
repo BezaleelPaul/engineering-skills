@@ -1,0 +1,25 @@
+name: reinforcement-learning
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.reinforcement-learning]
+sources:
+  - name: "Sutton & Barto, Reinforcement Learning: An Introduction"
+    kind: open-textbook
+    url: http://incompleteideas.net/book/the-book-2nd.html
+    license: unknown
+    used_for: sections 5, 7
+  - name: "OpenAI Spinning Up in Deep RL"
+    kind: course
+    url: https://spinningup.openai.com/
+    license: unknown
+    used_for: practical baselines
+  - name: "Python random documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/random.html
+    license: PSF-2.0
+    used_for: tools/qlearn.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

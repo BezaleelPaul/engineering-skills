@@ -1,0 +1,24 @@
+name: robot-learning
+version: 1.0.0
+level: 2
+division: 11-robotics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [rob.robot-learning]
+sources:
+  - name: "Sutton & Barto, Reinforcement Learning: An Introduction"
+    kind: open-textbook
+    url: http://incompleteideas.net/book/the-book-2nd.html
+    license: unknown
+    used_for: learning foundations
+  - name: "Zhao et al., Learning Fine-Grained Bimanual Manipulation (ACT/ALOHA)"
+    kind: paper
+    url: https://arxiv.org/abs/2304.13705
+    license: unknown
+    used_for: imitation practice
+  - name: "Wilson score interval (Wilson, 1927)"
+    kind: paper
+    license: unknown
+    used_for: tools/eval.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
