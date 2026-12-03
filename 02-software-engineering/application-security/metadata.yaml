@@ -1,0 +1,25 @@
+name: application-security
+version: 1.0.0
+level: 2
+division: 02-software-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [se.application-security]
+sources:
+  - name: "OWASP Application Security Verification Standard"
+    kind: standard
+    url: https://owasp.org/www-project-application-security-verification-standard/
+    license: CC-BY-SA-4.0
+    used_for: sections 5, 6, 10
+  - name: "OWASP Top 10"
+    kind: standard
+    url: https://owasp.org/www-project-top-ten/
+    license: CC-BY-SA-4.0
+    used_for: failure classes in section 7
+  - name: "NIST SSDF (SP 800-218)"
+    kind: standard
+    url: https://csrc.nist.gov/pubs/sp/800/218/final
+    license: public-domain
+    used_for: secure development practice
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
