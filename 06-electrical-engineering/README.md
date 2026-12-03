@@ -4,6 +4,7 @@ Authored skills:
 
 - [`analog-electronics`](analog-electronics/) — covers `ee.analog-electronics`
 - [`circuit-analysis`](circuit-analysis/) — covers `ee.circuit-fundamentals`
+- [`electrical-safety`](electrical-safety/) — covers `ee.electrical-safety`
 - [`magnetics`](magnetics/) — covers `ee.magnetics`
 - [`measurement`](measurement/) — covers `ee.measurement`
 - [`power-electronics`](power-electronics/) — covers `ee.power-electronics`

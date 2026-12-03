@@ -1,0 +1,22 @@
+name: electrical-safety
+version: 1.0.0
+level: 2
+division: 06-electrical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ee.electrical-safety]
+sources:
+  - name: "NFPA 70E - Standard for Electrical Safety in the Workplace"
+    kind: standard
+    license: unknown
+    used_for: sections 5, 7
+  - name: "IEEE 1584 - Guide for Performing Arc-Flash Hazard Calculations"
+    kind: standard
+    license: unknown
+    used_for: arc-flash framing
+  - name: "IEC 60479 - Effects of current on human beings and livestock"
+    kind: standard
+    license: unknown
+    used_for: shock thresholds
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -1,0 +1,23 @@
+name: lab-safety
+version: 1.0.0
+level: 2
+division: 19-engineering-tools
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [tool.lab-safety]
+sources:
+  - name: "OSHA Laboratory Standard (29 CFR 1910.1450)"
+    kind: regulation
+    url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450
+    license: public-domain
+    used_for: assessment requirement
+  - name: "IEC 61010-1 - Safety requirements for electrical equipment"
+    kind: standard
+    license: unknown
+    used_for: test-equipment safety
+  - name: "Institutional lab safety guidance"
+    kind: reference
+    license: unknown
+    used_for: hierarchy of controls
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
