@@ -1,0 +1,23 @@
+name: scientific-writing
+version: 1.0.0
+level: 2
+division: 18-research-methodology
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.scientific-writing]
+sources:
+  - name: "Schimel, Writing Science"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "ICMJE Recommendations"
+    kind: standard
+    url: https://www.icmje.org/recommendations/
+    license: CC-BY-4.0
+    used_for: authorship and reporting
+  - name: "Nature author guidelines"
+    kind: reference
+    license: unknown
+    used_for: format and abstract limits
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
