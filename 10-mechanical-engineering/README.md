@@ -2,6 +2,7 @@
 
 Authored skills:
 
+- [`materials-mechanics`](materials-mechanics/) — covers `mech.materials-mechanics`
 - [`mechanical-cad`](mechanical-cad/) — covers `mech.cad`
 - [`statics-dynamics`](statics-dynamics/) — covers `mech.statics-dynamics`
 
