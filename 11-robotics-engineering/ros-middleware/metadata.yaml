@@ -1,0 +1,25 @@
+name: ros-middleware
+version: 1.0.0
+level: 2
+division: 11-robotics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [rob.ros-middleware]
+sources:
+  - name: "ROS 2 Documentation - About QoS settings"
+    kind: documentation
+    url: https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html
+    license: CC-BY-4.0
+    used_for: sections 5, 7
+  - name: "OMG DDS specification"
+    kind: standard
+    url: https://www.omg.org/spec/DDS/
+    license: unknown
+    used_for: requested/offered compatibility
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/qos.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

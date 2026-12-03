@@ -1,0 +1,27 @@
+name: robot-safety
+version: 1.0.0
+level: 2
+division: 11-robotics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [rob.safety-standards]
+sources:
+  - name: "ISO 12100 - Safety of machinery, risk assessment"
+    kind: standard
+    license: unknown
+    used_for: sections 5, 7
+  - name: "ISO 13849-1 - Safety-related parts of control systems"
+    kind: standard
+    license: unknown
+    used_for: required and achieved PL
+  - name: "ISO 10218-1/2 and ISO/TS 15066 - industrial and collaborative robots"
+    kind: standard
+    license: unknown
+    used_for: robot-specific requirements
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/pl.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
