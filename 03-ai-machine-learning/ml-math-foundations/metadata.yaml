@@ -1,0 +1,24 @@
+name: ml-math-foundations
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.math-foundations]
+sources:
+  - name: "Deisenroth, Faisal & Ong, Mathematics for Machine Learning"
+    kind: open-textbook
+    url: https://mml-book.github.io/
+    license: CC-BY-NC-ND-4.0
+    used_for: sections 2, 5, 11
+  - name: "Goodfellow, Bengio & Courville, Deep Learning - Part I"
+    kind: textbook
+    license: unknown
+    used_for: numerical computation and backpropagation
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/softmax.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

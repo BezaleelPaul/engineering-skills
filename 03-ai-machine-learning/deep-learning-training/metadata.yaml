@@ -1,0 +1,24 @@
+name: deep-learning-training
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.deep-learning]
+sources:
+  - name: "Goodfellow, Bengio & Courville, Deep Learning"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Karpathy, micrograd"
+    kind: repository
+    url: https://github.com/karpathy/micrograd
+    license: MIT
+    used_for: minimal training loop framing
+  - name: "PyTorch documentation - optimization"
+    kind: documentation
+    url: https://pytorch.org/docs/stable/optim.html
+    license: BSD-3-Clause
+    used_for: learning-rate guidance
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
