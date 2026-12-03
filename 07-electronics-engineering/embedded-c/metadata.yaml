@@ -1,0 +1,27 @@
+name: embedded-c
+version: 1.0.0
+level: 2
+division: 07-electronics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [el.embedded-c]
+sources:
+  - name: "White, Making Embedded Systems"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "MISRA C - Guidelines for the use of C in critical systems"
+    kind: standard
+    license: unknown
+    used_for: coding rules
+  - name: "Barr, Embedded C Coding Standard"
+    kind: standard
+    license: unknown
+    used_for: practical rules
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/fixed.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
