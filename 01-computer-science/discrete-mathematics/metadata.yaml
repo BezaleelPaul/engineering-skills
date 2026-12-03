@@ -1,0 +1,24 @@
+name: discrete-mathematics
+version: 1.0.0
+level: 1
+division: 01-computer-science
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [cs.discrete-mathematics]
+sources:
+  - name: "Lehman, Leighton & Meyer, Mathematics for Computer Science"
+    kind: open-textbook
+    url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
+    license: CC-BY-NC-SA-4.0
+    used_for: sections 2, 5
+  - name: "Graham, Knuth & Patashnik, Concrete Mathematics"
+    kind: textbook
+    license: unknown
+    used_for: counting identities
+  - name: "Python math and pow documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: exact integer semantics in tools/discrete.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
