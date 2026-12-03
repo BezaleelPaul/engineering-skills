@@ -1,0 +1,30 @@
+name: nlp-llms
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.nlp-llms]
+sources:
+  - name: "Sennrich, Haddow & Birch, Neural Machine Translation of Rare Words with Subword Units"
+    kind: paper
+    url: https://arxiv.org/abs/1508.07909
+    license: unknown
+    used_for: BPE algorithm
+  - name: "Vaswani et al., Attention Is All You Need"
+    kind: paper
+    url: https://arxiv.org/abs/1706.03762
+    license: unknown
+    used_for: transformer background
+  - name: "nanoGPT (Karpathy)"
+    kind: repository
+    url: https://github.com/karpathy/nanoGPT
+    license: MIT
+    used_for: training reference
+  - name: "Python collections documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/collections.html
+    license: PSF-2.0
+    used_for: tools/bpe.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

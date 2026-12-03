@@ -1,0 +1,24 @@
+name: mlops
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.mlops]
+sources:
+  - name: "Sculley et al., Hidden Technical Debt in Machine Learning Systems"
+    kind: paper
+    url: https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Google, ML Test Score"
+    kind: paper
+    url: https://research.google/pubs/pub46555/
+    license: unknown
+    used_for: production readiness checks
+  - name: "Population Stability Index (Siddiqi, 2006)"
+    kind: textbook
+    license: unknown
+    used_for: tools/drift.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

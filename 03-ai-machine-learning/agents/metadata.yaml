@@ -1,0 +1,25 @@
+name: agents
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.agents]
+sources:
+  - name: "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models"
+    kind: paper
+    url: https://arxiv.org/abs/2210.03629
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Anthropic, Building effective agents"
+    kind: documentation
+    url: https://www.anthropic.com/research/building-effective-agents
+    license: unknown
+    used_for: workflow versus agent patterns
+  - name: "Python collections documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/collections.html
+    license: PSF-2.0
+    used_for: tools/traj.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

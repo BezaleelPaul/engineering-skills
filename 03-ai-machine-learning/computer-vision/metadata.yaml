@@ -1,0 +1,25 @@
+name: computer-vision
+version: 1.0.0
+level: 2
+division: 03-ai-machine-learning
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ai.computer-vision]
+sources:
+  - name: "Szeliski, Computer Vision: Algorithms and Applications"
+    kind: open-textbook
+    url: https://szeliski.org/Book/
+    license: unknown
+    used_for: sections 5, 7
+  - name: "He et al., Deep Residual Learning for Image Recognition"
+    kind: paper
+    url: https://arxiv.org/abs/1512.03385
+    license: unknown
+    used_for: network geometry example
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/vision.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
