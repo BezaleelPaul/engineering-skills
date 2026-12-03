@@ -1,0 +1,27 @@
+name: polymers
+version: 1.0.0
+level: 2
+division: 15-materials-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mat.polymers]
+sources:
+  - name: "Callister & Rethwisch, Materials Science and Engineering"
+    kind: textbook
+    license: unknown
+    used_for: polymer structure
+  - name: "Osswald & Menges, Materials Science of Polymers for Engineers"
+    kind: textbook
+    license: unknown
+    used_for: processing and crystallinity
+  - name: "Fox (1956), copolymer glass transition"
+    kind: paper
+    license: unknown
+    used_for: Fox equation
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/polymer.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

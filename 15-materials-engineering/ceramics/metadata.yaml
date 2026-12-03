@@ -1,0 +1,27 @@
+name: ceramics
+version: 1.0.0
+level: 2
+division: 15-materials-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mat.ceramics]
+sources:
+  - name: "Callister & Rethwisch, Materials Science and Engineering"
+    kind: textbook
+    license: unknown
+    used_for: ceramic structure and properties
+  - name: "Munz & Fett, Ceramics: Mechanical Properties, Failure Behaviour"
+    kind: textbook
+    license: unknown
+    used_for: Weibull and thermal shock
+  - name: "ASTM C1239 - Weibull parameters for advanced ceramics"
+    kind: standard
+    license: unknown
+    used_for: strength statistics
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/ceramic.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
