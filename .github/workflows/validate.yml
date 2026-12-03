@@ -25,7 +25,8 @@ jobs:
         run: python scripts/validate_repo.py
       - name: Run tool tests
         run: |
-          python -m unittest discover -s 00-governance/engineering-skill-standard/tests -v
-          python -m unittest discover -s 00-governance/engineering-skill-quality-assurance/tests -v
-          python -m unittest discover -s 00-governance/engineering-attribution/tests -v
-          python -m unittest discover -s 00-governance/engineering-taxonomy/tests -v
+          set -e
+          for d in $(find . -type d -name tests -not -path "*/node_modules/*" | sort); do
+            echo "== $d"
+            python -m unittest discover -s "$d" -v
+          done
