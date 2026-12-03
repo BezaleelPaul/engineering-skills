@@ -1,5 +1,5 @@
 ---
-name: api-design
+name: api-contract-design
 description: Design and review API contracts that survive change - resource modelling, versioning, error shapes, pagination, idempotency and auth, checked with a runnable OpenAPI linter. Use when adding an endpoint, designing a public API, reviewing a spec before implementation, or fixing inconsistent error and pagination behaviour.
 origin: Engineering-Intelligence/engineering-skills
 ---

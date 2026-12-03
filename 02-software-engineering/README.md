@@ -2,7 +2,7 @@
 
 Authored skills:
 
-- [`api-design`](api-design/) — covers `se.api-design`
+- [`api-contract-design`](api-contract-design/) — covers `se.api-design`
 - [`application-security`](application-security/) — covers `se.application-security`
 - [`design-patterns`](design-patterns/) — covers `se.design-patterns`
 - [`software-architecture`](software-architecture/) — covers `se.architecture`
