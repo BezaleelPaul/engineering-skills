@@ -1,0 +1,19 @@
+name: construction-management
+version: 1.0.0
+level: 2
+division: 14-civil-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [civ.construction-management]
+sources:
+  - name: "PMI, A Guide to the Project Management Body of Knowledge"
+    kind: standard
+    license: unknown
+    used_for: earned value and change control
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/evm.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

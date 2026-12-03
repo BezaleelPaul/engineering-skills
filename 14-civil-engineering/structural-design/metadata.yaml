@@ -1,0 +1,23 @@
+name: structural-design
+version: 1.0.0
+level: 2
+division: 14-civil-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [civ.structural-design]
+sources:
+  - name: "Mosley, Bungey & Hulse, Reinforced Concrete Design"
+    kind: textbook
+    license: unknown
+    used_for: RC section design
+  - name: "EN 1992 / ACI 318 - concrete design codes"
+    kind: standard
+    license: unknown
+    used_for: combinations and detailing
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/design.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
