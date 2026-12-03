@@ -1,0 +1,23 @@
+name: device-physics
+version: 1.0.0
+level: 2
+division: 09-semiconductor-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [semi.device-physics]
+sources:
+  - name: "Sze & Ng, Physics of Semiconductor Devices"
+    kind: textbook
+    license: unknown
+    used_for: MOS physics
+  - name: "Razavi, Design of Analog CMOS Integrated Circuits"
+    kind: textbook
+    license: unknown
+    used_for: square law and gm
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/device.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
