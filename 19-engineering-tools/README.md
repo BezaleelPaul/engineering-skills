@@ -3,6 +3,7 @@
 Authored skills:
 
 - [`build-systems`](build-systems/) — covers `tool.build-systems`
+- [`cad-tools`](cad-tools/) — covers `tool.cad-cae`
 - [`git-history-safety`](git-history-safety/) — covers `tool.git, se.version-control`
 - [`instrumentation`](instrumentation/) — covers `tool.measurement`
 - [`simulation-practice`](simulation-practice/) — covers `tool.simulation`

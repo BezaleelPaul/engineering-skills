@@ -1,0 +1,23 @@
+name: statics-dynamics
+version: 1.0.0
+level: 2
+division: 10-mechanical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mech.statics-dynamics]
+sources:
+  - name: "Hibbeler, Engineering Mechanics: Statics and Dynamics"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Shigley's Mechanical Engineering Design"
+    kind: textbook
+    license: unknown
+    used_for: stress and deflection checks
+  - name: "MIT OCW 8.01 Classical Mechanics"
+    kind: course
+    url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/
+    license: CC-BY-NC-SA-4.0
+    used_for: fundamentals
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

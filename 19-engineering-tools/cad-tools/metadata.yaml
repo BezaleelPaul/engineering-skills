@@ -1,0 +1,23 @@
+name: cad-tools
+version: 1.0.0
+level: 2
+division: 19-engineering-tools
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [tool.cad-cae]
+sources:
+  - name: "STL file format specification"
+    kind: standard
+    license: unknown
+    used_for: binary and ASCII parsing
+  - name: "FreeCAD documentation"
+    kind: documentation
+    url: https://wiki.freecad.org/
+    license: CC-BY-3.0
+    used_for: export and mesh repair workflow
+  - name: "CalculiX / PrePoMax documentation"
+    kind: documentation
+    license: unknown
+    used_for: mesh quality for CAE
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -1,0 +1,23 @@
+name: mechanical-cad
+version: 1.0.0
+level: 2
+division: 10-mechanical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mech.cad]
+sources:
+  - name: "ASME Y14.5 - Dimensioning and Tolerancing"
+    kind: standard
+    license: unknown
+    used_for: sections 5, 7
+  - name: "FreeCAD documentation"
+    kind: documentation
+    url: https://wiki.freecad.org/
+    license: CC-BY-3.0
+    used_for: parametric modelling workflow
+  - name: "Shigley's Mechanical Engineering Design"
+    kind: textbook
+    license: unknown
+    used_for: fits and tolerance practice
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
