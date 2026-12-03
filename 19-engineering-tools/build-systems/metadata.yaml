@@ -1,0 +1,25 @@
+name: build-systems
+version: 1.0.0
+level: 2
+division: 19-engineering-tools
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [tool.build-systems]
+sources:
+  - name: "reproducible-builds.org documentation"
+    kind: documentation
+    url: https://reproducible-builds.org/docs/
+    license: CC-BY-4.0
+    used_for: sections 5, 7
+  - name: "Bazel documentation - hermeticity"
+    kind: documentation
+    url: https://bazel.build/docs
+    license: Apache-2.0
+    used_for: input declaration and caching
+  - name: "Debian reproducible builds project"
+    kind: documentation
+    url: https://wiki.debian.org/ReproducibleBuilds
+    license: unknown
+    used_for: normalisation techniques
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
