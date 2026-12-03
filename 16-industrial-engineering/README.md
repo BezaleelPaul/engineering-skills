@@ -1,6 +1,8 @@
 # 16-industrial-engineering
 
-Skills for this division are not authored yet.
+Authored skills:
+
+- [`quality-engineering`](quality-engineering/) — covers `ind.quality-engineering`
 
 Source of truth: `taxonomy/divisions/16-industrial-engineering.yaml`.
 Generated competencies: `docs/divisions/16-industrial-engineering.md`.

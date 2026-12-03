@@ -1,0 +1,22 @@
+name: quality-engineering
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.quality-engineering]
+sources:
+  - name: "Montgomery, Introduction to Statistical Quality Control"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "ISO 9001:2015 - Quality management systems"
+    kind: standard
+    license: unknown
+    used_for: system requirements
+  - name: "AIAG Measurement Systems Analysis manual"
+    kind: standard
+    license: unknown
+    used_for: gauge R&R
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

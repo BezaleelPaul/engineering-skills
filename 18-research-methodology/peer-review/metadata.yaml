@@ -1,0 +1,24 @@
+name: peer-review
+version: 1.0.0
+level: 2
+division: 18-research-methodology
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.peer-review]
+sources:
+  - name: "COPE Ethical Guidelines for Peer Reviewers"
+    kind: standard
+    url: https://publicationethics.org/guidance/Guidelines
+    license: unknown
+    used_for: confidentiality and conduct
+  - name: "ICMJE Recommendations"
+    kind: standard
+    url: https://www.icmje.org/recommendations/
+    license: CC-BY-4.0
+    used_for: review ethics
+  - name: "Nature peer-review guidance"
+    kind: reference
+    license: unknown
+    used_for: report structure
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
