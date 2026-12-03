@@ -1,0 +1,22 @@
+name: magnetics
+version: 1.0.0
+level: 2
+division: 06-electrical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ee.magnetics]
+sources:
+  - name: "Erickson & Maksimovic, Fundamentals of Power Electronics"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Goldman, Magnetic Components for Power Electronics"
+    kind: textbook
+    license: unknown
+    used_for: practical magnetics
+  - name: "TDK/Ferroxcube application notes"
+    kind: reference
+    license: unknown
+    used_for: saturation and core loss data
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

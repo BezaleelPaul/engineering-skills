@@ -1,0 +1,22 @@
+name: analog-electronics
+version: 1.0.0
+level: 2
+division: 06-electrical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ee.analog-electronics]
+sources:
+  - name: "Sedra & Smith, Microelectronic Circuits"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Horowitz & Hill, The Art of Electronics"
+    kind: textbook
+    license: unknown
+    used_for: practical stage design
+  - name: "TI/ADI op-amp application notes"
+    kind: reference
+    license: unknown
+    used_for: bandwidth and slew guidance
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
