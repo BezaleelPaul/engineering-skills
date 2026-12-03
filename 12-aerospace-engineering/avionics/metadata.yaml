@@ -1,0 +1,23 @@
+name: avionics
+version: 1.0.0
+level: 2
+division: 12-aerospace-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [aero.avionics]
+sources:
+  - name: "ARP4754A - Guidelines for Development of Civil Aircraft and Systems"
+    kind: standard
+    license: unknown
+    used_for: DAL allocation
+  - name: "DO-178C - Software Considerations in Airborne Systems"
+    kind: standard
+    license: unknown
+    used_for: software assurance
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/avionics.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
