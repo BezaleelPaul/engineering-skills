@@ -1,0 +1,23 @@
+name: scale-up
+version: 1.0.0
+level: 2
+division: 13-chemical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [chem.scale-up]
+sources:
+  - name: "Zlokarnik, Scale-up in Chemical Engineering"
+    kind: textbook
+    license: unknown
+    used_for: similarity rules
+  - name: "Paul, Atiemo-Obeng & Kresta, Handbook of Industrial Mixing"
+    kind: textbook
+    license: unknown
+    used_for: impeller power and mixing
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/scaleup.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
