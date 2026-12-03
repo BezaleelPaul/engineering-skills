@@ -1,0 +1,125 @@
+division: 7
+slug: electronics-engineering
+title: Electronics Engineering
+summary: >
+  From logic gate to manufactured board: digital design, microcontrollers,
+  embedded software, PCB layout, FPGAs, signal integrity, EMC and verification.
+  The unit of delivery is a board that works in the real environment, not a
+  schematic that simulates.
+
+subdomains:
+  - id: el.digital-logic
+    title: Digital Logic
+    levels:
+      basic: "Convert between number bases, design combinational circuits with truth tables and Karnaugh maps, and explain flip-flops."
+      intermediate: "Design clocked state machines, handle metastability and reset strategy, and simulate with a testbench."
+      advanced: "Design for timing closure, pipelining and clock-domain crossing; prove equivalence between RTL and specification."
+      expert: "Develop new logic families, verification methods or timing techniques with published results."
+    prerequisites: [ee.circuit-fundamentals]
+    sources:
+      - name: Digital Design and Computer Architecture (Harris, Harris)
+        kind: textbook
+      - name: nand2tetris — From NAND to Tetris
+        kind: course
+        url: https://www.nand2tetris.org/
+
+  - id: el.microcontrollers
+    title: Microcontrollers
+    levels:
+      basic: "Blink an LED, read a button and ADC, and explain GPIO, timers, interrupts and UART on one MCU family."
+      intermediate: "Build a connected device with I2C/SPI peripherals, DMA, low-power modes and a debuggable firmware layout."
+      advanced: "Design for real-time determinism, power budgets and fault recovery; debug with a logic analyser and on-target tracing."
+      expert: "Develop MCU platforms, RTOS ports or silicon-level techniques adopted by other engineers."
+    prerequisites: [el.digital-logic]
+    sources:
+      - name: Making Embedded Systems (White)
+        kind: textbook
+      - name: STM32 reference manuals
+        kind: documentation
+        url: https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html
+
+  - id: el.embedded-c
+    title: Embedded C and C++
+    levels:
+      basic: "Write correct C for an MCU using fixed-width types, volatile for MMIO, and interrupt-safe flags."
+      intermediate: "Structure firmware into drivers, HAL and application layers; manage memory statically and use a build with warnings-as-errors."
+      advanced: "Write lock-free ISR/main communication, reason about undefined behaviour and optimisation, and use static analysis in CI."
+      expert: "Contribute language/runtime techniques for constrained systems, or demonstrate formally verified firmware behaviour."
+    prerequisites: [el.microcontrollers, cs.programming-languages]
+    sources:
+      - name: MISRA C:2012 — guidelines for safety-critical C
+        kind: standard
+      - name: Embedded C Coding Standard (Barr)
+        kind: textbook
+
+  - id: el.pcb-design
+    title: PCB Design
+    levels:
+      basic: "Create a schematic and two-layer board in KiCad, place decoupling, route power/ground, and generate fabrication outputs."
+      intermediate: "Design a manufacturable multi-layer board with controlled impedance, proper stackup, DFM/DRC checks and a BOM."
+      advanced: "Design high-speed or mixed-signal boards with length matching, return-path control, and validated SI/PI simulation."
+      expert: "Develop board-design methods or reference designs that achieve measured performance beyond typical practice."
+    prerequisites: [ee.circuit-fundamentals, el.digital-logic]
+    sources:
+      - name: KiCad documentation
+        kind: documentation
+        url: https://docs.kicad.org/
+      - name: IPC-2221/2222 — Generic and high-speed board design standards
+        kind: standard
+
+  - id: el.fpga-development
+    title: FPGA Development
+    levels:
+      basic: "Write synthesizable Verilog/VHDL for combinational and clocked logic, and run synthesis and simulation."
+      intermediate: "Build a design with constraints, timing analysis, block RAM and a simple interface; close timing at a modest clock."
+      advanced: "Design pipelined high-throughput datapaths, CDC, DDR interfaces, and verify with constrained-random testbenches."
+      expert: "Create architectures or tooling that achieve new performance/Watt or productivity results, with reproducible benchmarks."
+    prerequisites: [el.digital-logic]
+    sources:
+      - name: FPGA Prototyping by Verilog Examples (Chu)
+        kind: textbook
+      - name: AMD/Xilinx Vivado design flows
+        kind: documentation
+        url: https://docs.amd.com/
+
+  - id: el.signal-integrity
+    title: Signal Integrity and Power Integrity
+    levels:
+      basic: "Explain rise time, transmission lines, reflections and why ground return matters."
+      intermediate: "Terminate a line correctly, choose stackup and routing for impedance, and measure overshoot/ringing on a scope."
+      advanced: "Model and simulate SI/PI (S-parameters, eye diagrams), design for jitter and crosstalk margins, and correlate simulation with measurement."
+      expert: "Develop SI/PI methods or models adopted in industry, with validated correlation to hardware."
+    prerequisites: [el.pcb-design, ee.magnetics]
+    sources:
+      - name: High-Speed Digital Design (Johnson, Graham)
+        kind: textbook
+      - name: Signal and Power Integrity — Simplified (Bogatin)
+        kind: textbook
+
+  - id: el.emc
+    title: EMC and Compliance
+    levels:
+      basic: "Explain radiated/conducted emissions and immunity, and why shielding, filtering and layout affect compliance."
+      intermediate: "Pre-scan a design, identify an emission source, and apply filtering/shielding with measured improvement."
+      advanced: "Design to CISPR/FCC limits from the start, plan a compliance campaign, and fix marginal failures without over-design."
+      expert: "Develop EMC mitigation techniques or measurement methods accepted by certification bodies."
+    prerequisites: [el.signal-integrity]
+    sources:
+      - name: CISPR 32 / FCC Part 15 — emission limits
+        kind: standard
+      - name: EMC for Product Designers (Williams)
+        kind: textbook
+
+  - id: el.hardware-verification
+    title: Hardware Verification
+    levels:
+      basic: "Write directed tests for RTL, check outputs against expected vectors, and read a waveform."
+      intermediate: "Build a self-checking testbench with coverage, randomisation and assertions; reproduce and minimise failures."
+      advanced: "Design constrained-random or formal verification plans, measure coverage closure, and gate tape-out on evidence."
+      expert: "Develop verification methodologies or formal techniques that find bugs existing flows miss, with measured escape rates."
+    prerequisites: [el.digital-logic, se.testing]
+    sources:
+      - name: SystemVerilog for Verification (Spear, Tumbush)
+        kind: textbook
+      - name: Writing Testbenches (Bergeron)
+        kind: textbook

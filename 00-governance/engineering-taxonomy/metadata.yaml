@@ -1,0 +1,23 @@
+name: engineering-taxonomy
+version: 1.0.0
+level: 2
+division: 00-governance
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [xd.systems-thinking, res.reproducibility]
+sources:
+  - name: "ESR Master Engineering Taxonomy v1"
+    kind: standard
+    license: CC-BY-4.0
+    used_for: all sections
+  - name: "ACM/IEEE Computing Curricula"
+    kind: standard
+    url: https://www.acm.org/education/curricula-recommendations
+    license: unknown
+    used_for: section 3 level structuring
+  - name: "INCOSE Systems Engineering Handbook"
+    kind: standard
+    license: unknown
+    used_for: cross-disciplinary prerequisites
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

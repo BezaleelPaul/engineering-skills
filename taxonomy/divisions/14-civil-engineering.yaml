@@ -1,0 +1,121 @@
+division: 14
+slug: civil-engineering
+title: Civil Engineering
+summary: >
+  Structures and infrastructure that must stand for decades under loads nobody
+  will supervise: structural analysis and design, geotechnics, materials,
+  hydraulics, transport, construction and surveying. Codes are the floor, not
+  the ceiling.
+
+subdomains:
+  - id: civ.structural-analysis
+    title: Structural Analysis
+    levels:
+      basic: "Compute reactions and internal forces in determinate beams, trusses and frames using equilibrium."
+      intermediate: "Analyse indeterminate structures with force or stiffness methods, and draw shear/moment diagrams correctly."
+      advanced: "Model three-dimensional structures, account for second-order effects and dynamic loads, and validate against software and hand checks."
+      expert: "Develop analysis methods or validated models for complex structures beyond standard code cases."
+    prerequisites: [mech.statics-dynamics]
+    sources:
+      - name: Structural Analysis (Hibbeler)
+        kind: textbook
+      - name: Matrix Analysis of Framed Structures (Weaver, Gere)
+        kind: textbook
+
+  - id: civ.structural-design
+    title: Structural Design
+    levels:
+      basic: "Design a reinforced concrete beam or steel member for bending and shear to a code, and read a design chart."
+      intermediate: "Design a complete frame element set (slab, beam, column, foundation connection) and check serviceability."
+      advanced: "Design for seismic, wind and progressive collapse; optimise material use while meeting ductility requirements."
+      expert: "Develop design approaches or structural systems adopted in practice or standards."
+    prerequisites: [civ.structural-analysis, civ.construction-materials]
+    sources:
+      - name: ACI 318 — Building Code Requirements for Structural Concrete
+        kind: standard
+      - name: AISC Steel Construction Manual
+        kind: standard
+
+  - id: civ.geotechnical
+    title: Geotechnical Engineering
+    levels:
+      basic: "Classify soils, read a borehole log, and compute effective stress and basic bearing capacity."
+      intermediate: "Design shallow and pile foundations, analyse slope stability and retaining walls, and specify site investigation."
+      advanced: "Analyse consolidation settlement, liquefaction and soil-structure interaction, and design ground improvement."
+      expert: "Develop geotechnical methods or validated models for difficult ground conditions."
+    prerequisites: [civ.structural-analysis, mech.fluid-mechanics]
+    sources:
+      - name: Principles of Geotechnical Engineering (Das)
+        kind: textbook
+      - name: Soil Mechanics and Foundations (Budhu)
+        kind: textbook
+
+  - id: civ.construction-materials
+    title: Construction Materials
+    levels:
+      basic: "Explain concrete mix design, aggregate grading, cement hydration and basic steel properties."
+      intermediate: "Design a concrete mix for strength and durability, interpret test results, and specify quality control."
+      advanced: "Select materials for aggressive environments, analyse failure and durability, and design for a target service life."
+      expert: "Develop material specifications or testing methods that improve durability or sustainability."
+    prerequisites: [mech.materials-mechanics]
+    sources:
+      - name: "Concrete: Microstructure, Properties, and Materials (Mehta, Monteiro)"
+        kind: textbook
+      - name: ASTM C31/C39 — concrete sampling and strength testing
+        kind: standard
+
+  - id: civ.hydraulics
+    title: Hydraulics and Water Systems
+    levels:
+      basic: "Apply continuity and energy equations to pipes and open channels, and compute head loss."
+      intermediate: "Design a water distribution or drainage system, size pumps and channels, and check flood capacity."
+      advanced: "Model unsteady flow and urban drainage, design for storm events, and evaluate resilience."
+      expert: "Develop hydraulic models or designs with validated performance under real events."
+    prerequisites: [mech.fluid-mechanics]
+    sources:
+      - name: Open-Channel Hydraulics (Chow)
+        kind: textbook
+      - name: Water Supply and Pollution Control (Viessman, Hammer)
+        kind: textbook
+
+  - id: civ.transportation
+    title: Transportation Engineering
+    levels:
+      basic: "Explain traffic flow, level of service and geometric design fundamentals for roads."
+      intermediate: "Design an intersection or corridor, analyse capacity with standard methods, and justify the chosen geometry."
+      advanced: "Model demand and network performance, evaluate safety and multimodal trade-offs, and plan for growth."
+      expert: "Develop transport models or policy evaluations with measured mobility or safety outcomes."
+    prerequisites: [res.statistics, civ.hydraulics]
+    sources:
+      - name: Highway Capacity Manual (TRB)
+        kind: standard
+      - name: Traffic Engineering (Roess, Prassas, McShane)
+        kind: textbook
+
+  - id: civ.construction-management
+    title: Construction Management
+    levels:
+      basic: "Read a drawing set, produce a bill of quantities, and build a simple schedule with dependencies."
+      intermediate: "Plan a project with critical-path scheduling, cost control and safety planning, and manage procurement."
+      advanced: "Manage risk, claims and multi-contractor coordination, and optimise cost/time/quality under constraints."
+      expert: "Develop delivery methods or management systems with measured schedule and cost improvements."
+    prerequisites: [xd.engineering-economics]
+    sources:
+      - name: Construction Project Management (Gould, Joyce)
+        kind: textbook
+      - name: PMI PMBOK Guide
+        kind: standard
+
+  - id: civ.surveying
+    title: Surveying and Geomatics
+    levels:
+      basic: "Use a level and total station to measure distances, angles and elevations, and reduce a traverse."
+      intermediate: "Establish control, compute coordinates, and produce a topographic survey within a stated accuracy."
+      advanced: "Design a survey network, and use GNSS/photogrammetry/LiDAR with error analysis and datum control."
+      expert: "Develop geodetic or remote-sensing methods with validated positional accuracy."
+    prerequisites: [ee.measurement]
+    sources:
+      - name: "Surveying: Principles and Applications (Kavanagh)"
+        kind: textbook
+      - name: FGDC Geospatial Positioning Accuracy Standards
+        kind: standard

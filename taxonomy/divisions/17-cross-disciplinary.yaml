@@ -1,0 +1,108 @@
+division: 17
+slug: cross-disciplinary
+title: Cross-Disciplinary Engineering
+summary: >
+  Capabilities that no single discipline owns but every real system needs:
+  applied physics, systems thinking, mechatronic integration, engineering
+  economics, technical communication, sustainability and human factors.
+
+subdomains:
+  - id: xd.applied-physics
+    title: Applied Physics
+    levels:
+      basic: "Apply mechanics, electromagnetism and thermodynamics at the level needed to reason about a physical design."
+      intermediate: "Estimate magnitudes with dimensional analysis, and choose the correct physical model for a design decision."
+      advanced: "Derive coupled multi-physics models and identify which approximations dominate the error."
+      expert: "Establish new physical models or measurement methods that change engineering practice."
+    prerequisites: []
+    sources:
+      - name: The Feynman Lectures on Physics, Vol. I–II
+        kind: open-textbook
+        url: https://www.feynmanlectures.caltech.edu/
+      - name: University Physics (Young, Freedman)
+        kind: textbook
+
+  - id: xd.systems-thinking
+    title: Systems Thinking
+    levels:
+      basic: "Draw a system boundary, identify inputs/outputs and explain feedback and delay."
+      intermediate: "Map stakeholders, interfaces and failure modes; reason about emergent behaviour and unintended consequences."
+      advanced: "Model system dynamics, trade-offs and lifecycle costs, and design for resilience and evolvability."
+      expert: "Develop systems methods applied to new domains, with documented outcomes."
+    prerequisites: [se.architecture]
+    sources:
+      - name: Thinking in Systems (Meadows)
+        kind: textbook
+      - name: INCOSE Systems Engineering Handbook
+        kind: standard
+
+  - id: xd.mechatronics
+    title: Mechatronic Integration
+    levels:
+      basic: "Explain how sensors, actuators, electronics and software close a control loop in a physical device."
+      intermediate: "Build an integrated prototype with sensing, actuation, control and a user interface."
+      advanced: "Design for real-time constraints, noise, power and fault handling across mechanical/electrical/software boundaries."
+      expert: "Develop integrated product architectures with measured performance or reliability gains."
+    prerequisites: [el.microcontrollers, rob.dynamics-control]
+    sources:
+      - name: "Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering (Bolton)"
+        kind: textbook
+      - name: Practical Electronics for Inventors (Scherz, Monk)
+        kind: textbook
+
+  - id: xd.engineering-economics
+    title: Engineering Economics
+    levels:
+      basic: "Compute present value, payback and simple ROI for an engineering option."
+      intermediate: "Compare alternatives with NPV/IRR and lifecycle cost, including maintenance and risk."
+      advanced: "Model uncertainty and capital structure, and make a defensible build/buy/defer recommendation."
+      expert: "Develop valuation or portfolio methods with measured decision quality improvement."
+    prerequisites: [res.statistics]
+    sources:
+      - name: Engineering Economic Analysis (Newnan, Eschenbach, Lavelle)
+        kind: textbook
+      - name: Brealey, Myers, Allen, Principles of Corporate Finance
+        kind: textbook
+
+  - id: xd.technical-writing
+    title: Technical Communication
+    levels:
+      basic: "Write a clear README or procedure with prerequisites, steps and expected output."
+      intermediate: "Write a design document or report with a claim, evidence, limitations and reproducible method."
+      advanced: "Write specifications and standards that others implement without asking follow-up questions."
+      expert: "Produce documentation adopted as a reference by a community or standards body."
+    prerequisites: [res.scientific-writing]
+    sources:
+      - name: The Elements of Style (Strunk, White)
+        kind: textbook
+      - name: Google Technical Writing Courses
+        kind: course
+        url: https://developers.google.com/tech-writing
+
+  - id: xd.sustainability
+    title: Sustainability and Lifecycle
+    levels:
+      basic: "Explain energy, emissions and material flows, and identify the dominant lifecycle impact of a product."
+      intermediate: "Estimate a carbon/energy footprint with a stated boundary, and compare two design options."
+      advanced: "Design for circularity, repairability and end-of-life, and quantify trade-offs against performance and cost."
+      expert: "Develop assessment methods or designs with verified impact reductions."
+    prerequisites: [xd.systems-thinking]
+    sources:
+      - name: ISO 14040/14044 — Life cycle assessment
+        kind: standard
+      - name: Cradle to Cradle (McDonough, Braungart)
+        kind: textbook
+
+  - id: xd.human-factors
+    title: Human Factors
+    levels:
+      basic: "Explain perception, workload, error and the difference between a mistake and a slip."
+      intermediate: "Apply usability heuristics, run a task-based evaluation, and design an interface that prevents misuse."
+      advanced: "Design safety-critical human-machine interaction and validate with users under realistic load."
+      expert: "Develop human-factors methods or standards adopted in an industry."
+    prerequisites: [res.statistics]
+    sources:
+      - name: The Design of Everyday Things (Norman)
+        kind: textbook
+      - name: ISO 9241 — Ergonomics of human-system interaction
+        kind: standard

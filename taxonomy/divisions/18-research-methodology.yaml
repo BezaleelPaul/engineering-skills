@@ -1,0 +1,97 @@
+division: 18
+slug: research-methodology
+title: Research Methodology
+summary: >
+  Turning a question into defensible knowledge: literature review, experiment
+  design, statistics, reproducibility, writing and peer review. This division
+  is what separates a claim from a finding.
+
+subdomains:
+  - id: res.literature-review
+    title: Literature Review
+    levels:
+      basic: "Search a database with keywords, distinguish primary from secondary sources, and summarise a paper accurately."
+      intermediate: "Build a structured review with inclusion criteria, extract claims and evidence, and identify the gap you will address."
+      advanced: "Conduct a systematic review, assess bias and quality, and synthesise conflicting evidence honestly."
+      expert: "Produce a review that changes how a field frames a problem, with a reproducible protocol."
+    prerequisites: []
+    sources:
+      - name: Cochrane Handbook for Systematic Reviews of Interventions
+        kind: standard
+        url: https://training.cochrane.org/handbook
+      - name: They Say / I Say (Graff, Birkenstein) — argument framing
+        kind: textbook
+
+  - id: res.experiment-design
+    title: Experiment Design
+    levels:
+      basic: "State a hypothesis, define variables and controls, and describe what would falsify the claim."
+      intermediate: "Design a controlled experiment with randomisation and blocking, and choose sample sizes from a power calculation."
+      advanced: "Design factorial or sequential experiments, handle confounders, and pre-register the analysis."
+      expert: "Develop experimental designs or instruments that enable questions previously unanswerable."
+    prerequisites: [res.statistics]
+    sources:
+      - name: Design and Analysis of Experiments (Montgomery)
+        kind: textbook
+      - name: Statistics for Experimenters (Box, Hunter, Hunter)
+        kind: textbook
+
+  - id: res.statistics
+    title: Statistics and Inference
+    levels:
+      basic: "Compute mean, variance and confidence intervals, and interpret a p-value and effect size correctly."
+      intermediate: "Choose and run the right test, check assumptions, correct for multiple comparisons, and report uncertainty."
+      advanced: "Apply Bayesian, hierarchical or causal methods, and design analyses robust to model misspecification."
+      expert: "Develop statistical methods or correct a widespread inferential error with demonstrated impact."
+    prerequisites: [ai.math-foundations]
+    sources:
+      - name: Statistical Inference (Casella, Berger)
+        kind: textbook
+      - name: All of Statistics (Wasserman)
+        kind: textbook
+
+  - id: res.reproducibility
+    title: Reproducibility and Open Science
+    levels:
+      basic: "Record environment, versions and commands so another person can rerun the work."
+      intermediate: "Package code, data and configuration with a one-command reproduction, and archive it with a DOI."
+      advanced: "Design reproducible pipelines for large experiments, and audit a result for hidden dependencies."
+      expert: "Build reproducibility infrastructure or policy adopted by a community."
+    prerequisites: [res.experiment-design, tool.git]
+    sources:
+      - name: The Turing Way — reproducible research handbook
+        kind: open-book
+        url: https://the-turing-way.netlify.app/
+      - name: ACM Artifact Review and Badging
+        kind: standard
+        url: https://www.acm.org/publications/policies/artifact-review-and-badging-current
+
+  - id: res.scientific-writing
+    title: Scientific Writing and Publishing
+    levels:
+      basic: "Write an abstract, methods and results section that a reader can follow without the code."
+      intermediate: "Write a paper with a clear contribution, honest limitations and figures that carry the argument."
+      advanced: "Frame a contribution for the right venue, respond to reviewers substantively, and handle authorship and conflicts."
+      expert: "Author work that changes practice, and mentor others through publication."
+    prerequisites: [res.literature-review]
+    sources:
+      - name: Writing Science (Schimel)
+        kind: textbook
+      - name: ICMJE Recommendations — authorship and reporting
+        kind: standard
+        url: https://www.icmje.org/recommendations/
+
+  - id: res.peer-review
+    title: Peer Review and Evaluation
+    levels:
+      basic: "Review a paper for clarity, correctness and whether the evidence supports the claim."
+      intermediate: "Write a structured review with major/minor issues and a defensible recommendation."
+      advanced: "Evaluate statistical validity, reproducibility and novelty, and detect overclaiming."
+      expert: "Serve as an editor or method reviewer, and improve standards for a venue or field."
+    prerequisites: [res.literature-review, res.statistics]
+    sources:
+      - name: COPE Ethical Guidelines for Peer Reviewers
+        kind: standard
+        url: https://publicationethics.org/guidance/Guidelines
+      - name: Nature Peer Review — principles and practice
+        kind: reference

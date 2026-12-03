@@ -1,0 +1,23 @@
+name: engineering-skill-standard
+version: 1.0.0
+level: 2
+division: 00-governance
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.reproducibility, xd.technical-writing]
+sources:
+  - name: "ESR Master Engineering Taxonomy v1"
+    kind: standard
+    license: CC-BY-4.0
+    used_for: sections 3, 10, 12
+  - name: "Diátaxis documentation framework"
+    kind: framework
+    url: https://diataxis.fr/
+    license: CC-BY-SA-4.0
+    used_for: section 5 (how-to vs reference separation)
+  - name: "ISO/IEC/IEEE 24765 systems and software engineering vocabulary"
+    kind: standard
+    license: unknown
+    used_for: section 3 level definitions
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

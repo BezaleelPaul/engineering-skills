@@ -1,0 +1,121 @@
+division: 16
+slug: industrial-engineering
+title: Industrial Engineering
+summary: >
+  Making systems of people, machines and material efficient and predictable:
+  operations research, lean, production planning, quality, supply chain,
+  automation, human factors and simulation. Improvement must be measured, not
+  asserted.
+
+subdomains:
+  - id: ind.operations-research
+    title: Operations Research
+    levels:
+      basic: "Formulate a linear program, solve it with a tool, and interpret the objective and constraints."
+      intermediate: "Model scheduling, routing and inventory problems, and validate a solution against a baseline."
+      advanced: "Use integer, stochastic or multi-objective optimisation, and analyse sensitivity and bounds."
+      expert: "Develop new models or algorithms with proven solution-quality or speed improvements."
+    prerequisites: [res.statistics, cs.algorithms]
+    sources:
+      - name: Introduction to Operations Research (Hillier, Lieberman)
+        kind: textbook
+      - name: "Linear Programming: Foundations and Extensions (Vanderbei)"
+        kind: textbook
+
+  - id: ind.lean-manufacturing
+    title: Lean and Process Improvement
+    levels:
+      basic: "Identify the seven wastes, map a value stream, and compute takt time and basic flow metrics."
+      intermediate: "Run a kaizen or 5S event, implement pull/kanban, and measure lead-time and WIP reduction."
+      advanced: "Design a lean system across a value stream, balance lines, and sustain improvement with standard work."
+      expert: "Develop improvement systems or methods with multi-site, measured results."
+    prerequisites: []
+    sources:
+      - name: Lean Thinking (Womack, Jones)
+        kind: textbook
+      - name: Learning to See (Rother, Shook) — value-stream mapping
+        kind: textbook
+
+  - id: ind.production-planning
+    title: Production Planning and Inventory
+    levels:
+      basic: "Compute demand forecasts, safety stock and reorder points for a single item."
+      intermediate: "Build an aggregate plan and MRP run, and balance inventory cost against service level."
+      advanced: "Design multi-echelon inventory and capacity plans under uncertainty, and evaluate trade-offs with simulation."
+      expert: "Develop planning policies with measured service/cost improvement in a real operation."
+    prerequisites: [ind.operations-research]
+    sources:
+      - name: Factory Physics (Hopp, Spearman)
+        kind: textbook
+      - name: APICS/ASCM CPIM body of knowledge
+        kind: standard
+
+  - id: ind.quality-engineering
+    title: Quality Engineering
+    levels:
+      basic: "Use control charts and histograms, and distinguish common from special-cause variation."
+      intermediate: "Design a sampling plan, run MSA/gauge R&R, and close a corrective action with evidence."
+      advanced: "Apply DOE and six-sigma methods, design tolerances and reliability tests, and lead root-cause analysis."
+      expert: "Develop quality systems or statistical methods with measured defect reduction."
+    prerequisites: [res.statistics]
+    sources:
+      - name: Introduction to Statistical Quality Control (Montgomery)
+        kind: textbook
+      - name: ISO 9001:2015 — Quality management systems
+        kind: standard
+
+  - id: ind.supply-chain
+    title: Supply Chain Management
+    levels:
+      basic: "Explain procurement, logistics, lead time and the bullwhip effect."
+      intermediate: "Design a sourcing and distribution plan, and evaluate supplier risk and total landed cost."
+      advanced: "Optimise a network for resilience and cost, model disruption scenarios, and set inventory policy across tiers."
+      expert: "Develop supply-chain strategies or models with measured resilience or cost outcomes."
+    prerequisites: [ind.operations-research]
+    sources:
+      - name: Designing and Managing the Supply Chain (Simchi-Levi et al.)
+        kind: textbook
+      - name: Supply Chain Management (Chopra, Meindl)
+        kind: textbook
+
+  - id: ind.automation
+    title: Industrial Automation
+    levels:
+      basic: "Explain PLCs, sensors, actuators and the scan cycle, and read a ladder diagram."
+      intermediate: "Program a PLC sequence with interlocks and safety, and commission a sensor/actuator loop."
+      advanced: "Design a cell with safety-rated controls, HMI and traceability; integrate robots and conveyors."
+      expert: "Develop automation architectures or standards with measured throughput and safety gains."
+    prerequisites: [el.microcontrollers, sys.linux-administration]
+    sources:
+      - name: Programmable Logic Controllers (Bolton)
+        kind: textbook
+      - name: IEC 61131-3 — PLC programming languages
+        kind: standard
+
+  - id: ind.ergonomics
+    title: Ergonomics and Human Factors
+    levels:
+      basic: "Explain anthropometry, posture, repetition and cognitive load, and identify an obvious ergonomic risk."
+      intermediate: "Conduct a task analysis and risk assessment (RULA/REBA), and redesign a workstation to reduce strain."
+      advanced: "Design human-machine interfaces and shift systems for safety and performance, validated with users."
+      expert: "Develop human-factors methods or standards adopted in an industry."
+    prerequisites: [xd.human-factors]
+    sources:
+      - name: Human Factors in Engineering and Design (Sanders, McCormick)
+        kind: textbook
+      - name: ISO 9241 — Ergonomics of human-system interaction
+        kind: standard
+
+  - id: ind.simulation
+    title: Discrete-Event Simulation
+    levels:
+      basic: "Explain entities, queues, events and random sampling, and run a simple simulation model."
+      intermediate: "Build and validate a model of a process, run replications, and report confidence intervals."
+      advanced: "Design experiments on a simulation, calibrate to real data, and support a capacity decision."
+      expert: "Develop simulation methods or validation frameworks with measured decision impact."
+    prerequisites: [res.statistics, ind.operations-research]
+    sources:
+      - name: Simulation Modeling and Analysis (Law)
+        kind: textbook
+      - name: Discrete-Event System Simulation (Banks et al.)
+        kind: textbook

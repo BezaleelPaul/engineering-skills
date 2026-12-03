@@ -1,0 +1,121 @@
+division: 15
+slug: materials-engineering
+title: Materials Engineering
+summary: >
+  Why things break, conduct, corrode or hold their shape: structure from the
+  atomic to the macroscopic, phase behaviour, mechanical properties, and the
+  families — metals, polymers, ceramics and semiconductors — plus the
+  characterisation that proves a claim.
+
+subdomains:
+  - id: mat.crystal-structure
+    title: Structure and Bonding
+    levels:
+      basic: "Describe atomic bonding, crystal lattices, Miller indices and the difference between crystalline and amorphous materials."
+      intermediate: "Relate crystal structure and defects (vacancies, dislocations, grain boundaries) to observed properties."
+      advanced: "Analyse texture, defects and interfaces, and predict how processing changes structure and behaviour."
+      expert: "Establish new structure-property relationships with experimental evidence."
+    prerequisites: [xd.applied-physics]
+    sources:
+      - name: "Materials Science and Engineering: An Introduction (Callister, Rethwisch)"
+        kind: textbook
+      - name: Introduction to Materials Science for Engineers (Shackelford)
+        kind: textbook
+
+  - id: mat.phase-thermodynamics
+    title: Phase Equilibria and Transformations
+    levels:
+      basic: "Read binary phase diagrams, identify phases and apply the lever rule."
+      intermediate: "Interpret TTT/CCT diagrams, predict microstructures from cooling paths, and compute driving forces for transformation."
+      advanced: "Model multicomponent equilibria, diffusion-controlled transformations and precipitation kinetics."
+      expert: "Develop thermodynamic/kinetic models or new alloy design rules validated by experiment."
+    prerequisites: [mat.crystal-structure, chem.thermodynamics]
+    sources:
+      - name: Phase Transformations in Metals and Alloys (Porter, Easterling, Sherif)
+        kind: textbook
+      - name: Thermodynamics of Materials (Gaskell)
+        kind: textbook
+
+  - id: mat.mechanical-behavior
+    title: Mechanical Behaviour
+    levels:
+      basic: "Explain stress, strain, elastic modulus, yield, ultimate strength and hardness, and read a tensile test."
+      intermediate: "Analyse fatigue, creep and fracture data, apply fracture mechanics, and select a material for a load case."
+      advanced: "Design against fatigue and fracture with damage tolerance, and relate microstructure to toughening mechanisms."
+      expert: "Develop failure-prediction models or new toughening strategies with validated test data."
+    prerequisites: [mat.phase-thermodynamics]
+    sources:
+      - name: Mechanical Behavior of Materials (Courtney)
+        kind: textbook
+      - name: Deformation and Fracture Mechanics of Engineering Materials (Hertzberg)
+        kind: textbook
+
+  - id: mat.metals-alloys
+    title: Metals and Alloys
+    levels:
+      basic: "Identify common steels, aluminium and copper alloys and their typical properties and applications."
+      intermediate: "Select and heat-treat an alloy for a property target, and explain strengthening mechanisms."
+      advanced: "Design alloys or processing routes for strength, corrosion or high-temperature service, and qualify them."
+      expert: "Develop new alloys or processing methods adopted in production, with measured property gains."
+    prerequisites: [mat.phase-thermodynamics, mat.mechanical-behavior]
+    sources:
+      - name: ASM Metals Handbook — Properties and Selection
+        kind: reference
+      - name: Physical Metallurgy Principles (Reed-Hill, Abbaschian)
+        kind: textbook
+
+  - id: mat.polymers
+    title: Polymers and Composites
+    levels:
+      basic: "Distinguish thermoplastics, thermosets and elastomers, and explain molecular weight, Tg and crystallinity."
+      intermediate: "Select a polymer or composite for a application, and relate processing to anisotropy and properties."
+      advanced: "Design for viscoelasticity, ageing and fibre-matrix failure; model composite strength and durability."
+      expert: "Develop polymer/composite systems or recycling methods with validated performance."
+    prerequisites: [mat.phase-thermodynamics]
+    sources:
+      - name: Polymer Science and Technology (Fried)
+        kind: textbook
+      - name: Mechanics of Composite Materials (Jones)
+        kind: textbook
+
+  - id: mat.ceramics
+    title: Ceramics and Glasses
+    levels:
+      basic: "Explain ionic/covalent bonding in ceramics, brittle behaviour and the role of porosity."
+      intermediate: "Select a ceramic for thermal, dielectric or wear duty, and interpret strength statistics (Weibull)."
+      advanced: "Design for flaw tolerance and thermal shock, and process ceramics with controlled microstructure."
+      expert: "Develop ceramic compositions or processing with measured reliability or performance gains."
+    prerequisites: [mat.phase-thermodynamics]
+    sources:
+      - name: Introduction to Ceramics (Kingery, Bowen, Uhlmann)
+        kind: textbook
+      - name: Ceramic Processing and Sintering (Rahaman)
+        kind: textbook
+
+  - id: mat.semiconductor-materials
+    title: Semiconductor Materials
+    levels:
+      basic: "Explain silicon crystal growth, doping, carrier concentration and why purity matters."
+      intermediate: "Relate wafer specification, epitaxy and defects to device yield, and interpret resistivity/Hall measurements."
+      advanced: "Analyse compound semiconductors, strain engineering and defect control for advanced devices."
+      expert: "Develop materials or processes that improve device performance or yield, with measured evidence."
+    prerequisites: [mat.crystal-structure]
+    sources:
+      - name: Semiconductor Material and Device Characterization (Schroder)
+        kind: textbook
+      - name: Silicon VLSI Technology (Plummer, Deal, Griffin)
+        kind: textbook
+
+  - id: mat.characterization
+    title: Materials Characterisation
+    levels:
+      basic: "Explain what optical microscopy, SEM, XRD and DSC measure, and prepare a sample correctly."
+      intermediate: "Select a technique for a question, acquire interpretable data, and quantify uncertainty."
+      advanced: "Combine complementary techniques, analyse spectra/diffraction quantitatively, and design a characterisation plan."
+      expert: "Develop characterisation methods or standards adopted by the community."
+    prerequisites: [mat.crystal-structure, res.statistics]
+    sources:
+      - name: "Materials Characterization: Introduction to Microscopic and Spectroscopic Methods (Leng)"
+        kind: textbook
+      - name: Elements of X-ray Diffraction (Cullity, Stock)
+        kind: textbook

@@ -1,0 +1,25 @@
+name: engineering-attribution
+version: 1.0.0
+level: 2
+division: 00-governance
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.literature-review, res.reproducibility]
+sources:
+  - name: "SPDX License List"
+    kind: standard
+    url: https://spdx.org/licenses/
+    license: CC-BY-3.0
+    used_for: section 6 licence identifiers
+  - name: "Creative Commons licence deeds and compatibility guidance"
+    kind: standard
+    url: https://creativecommons.org/share-your-work/cclicenses/
+    license: CC-BY-4.0
+    used_for: section 5 NC/ND restrictions
+  - name: "Open Source Initiative licence definitions"
+    kind: standard
+    url: https://opensource.org/licenses
+    license: CC-BY-4.0
+    used_for: section 5 copyleft handling
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

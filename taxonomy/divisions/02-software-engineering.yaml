@@ -1,0 +1,129 @@
+division: 2
+slug: software-engineering
+title: Software Engineering
+summary: >
+  Building software that other people can change safely: architecture, design,
+  testing, debugging, version control, API contracts, security and delivery.
+  The discipline is defined by evidence — a change is done when a check proves
+  it, not when it compiles.
+
+subdomains:
+  - id: se.architecture
+    title: Software Architecture
+    levels:
+      basic: "Separate concerns into modules with clear responsibilities and explain coupling and cohesion in a small codebase."
+      intermediate: "Design a layered or modular system with documented boundaries, data ownership and failure behaviour, and defend it in review."
+      advanced: "Make architectural trade-offs under real constraints (latency, cost, team topology, migration risk) and record decisions as ADRs."
+      expert: "Define architectures that survive scale and organisational change, or publish an evaluated pattern with measured outcomes."
+    prerequisites: [cs.data-structures, cs.algorithms]
+    sources:
+      - name: Fundamentals of Software Architecture (Richards, Ford)
+        kind: textbook
+      - name: Documenting Architecture Decisions (Nygard)
+        kind: article
+
+  - id: se.design-patterns
+    title: Design and Code Quality
+    levels:
+      basic: "Apply naming, small functions, error handling and the single-responsibility principle to new code."
+      intermediate: "Refactor duplicated or tangled code safely behind tests, and choose patterns only where they remove a demonstrated pressure."
+      advanced: "Set code-quality standards for a team, design extension points, and remove accidental complexity without breaking consumers."
+      expert: "Develop new design techniques or empirically show which practices reduce defect and change cost in a given context."
+    prerequisites: [se.architecture]
+    sources:
+      - name: A Philosophy of Software Design (Ousterhout)
+        kind: textbook
+      - name: Refactoring (Fowler, 2nd ed.)
+        kind: textbook
+
+  - id: se.testing
+    title: Testing and Verification
+    levels:
+      basic: "Write unit tests with arrange/act/assert, cover edge cases, and run them in CI."
+      intermediate: "Design a test pyramid with integration and end-to-end layers, isolate flaky sources, and use coverage as a signal rather than a goal."
+      advanced: "Design property-based, mutation and performance tests, and decide what not to test based on risk and cost."
+      expert: "Develop testing methods or tooling that find real defects in production-scale systems, with measured detection rates."
+    prerequisites: [se.design-patterns]
+    sources:
+      - name: The Art of Software Testing (Myers, Sandler, Badgett)
+        kind: textbook
+      - name: Google Testing Blog — test sizes and the test pyramid
+        kind: article
+
+  - id: se.debugging
+    title: Debugging and Diagnosis
+    levels:
+      basic: "Read a stack trace, reproduce a bug reliably, and use logging or a debugger to locate the failing line."
+      intermediate: "Form and falsify hypotheses systematically, bisect regressions, and isolate environment, data and concurrency causes."
+      advanced: "Diagnose production incidents from partial evidence (metrics, traces, profiles), and design observability that shortens time-to-cause."
+      expert: "Create debugging methodologies or tooling that materially reduce mean time to resolution across teams."
+    prerequisites: [se.testing]
+    sources:
+      - name: Debugging (Agans)
+        kind: textbook
+      - name: Google SRE Book — effective troubleshooting
+        kind: open-book
+        url: https://sre.google/sre-book/table-of-contents/
+
+  - id: se.version-control
+    title: Version Control and Collaboration
+    levels:
+      basic: "Commit coherent changes, write useful messages, branch and merge without losing work."
+      intermediate: "Rebase and resolve conflicts deliberately, review diffs for correctness and scope, and keep history bisectable."
+      advanced: "Design branching and release strategies for a team, recover from history mistakes safely, and automate policy checks."
+      expert: "Build tooling or workflows adopted across projects that measurably reduce integration failures."
+    prerequisites: []
+    sources:
+      - name: Pro Git (Chacon, Straub)
+        kind: open-book
+        url: https://git-scm.com/book/en/v2
+      - name: Conventional Commits specification
+        kind: standard
+        url: https://www.conventionalcommits.org/en/v1.0.0/
+
+  - id: se.api-design
+    title: API and Interface Design
+    levels:
+      basic: "Expose a function or endpoint with clear inputs, outputs and error cases, and validate untrusted input."
+      intermediate: "Design a versioned REST or RPC interface with consistent errors, pagination and idempotency, and write a usable reference."
+      advanced: "Design contracts for backward compatibility and evolution, choose sync vs async boundaries, and model failure and rate limits explicitly."
+      expert: "Define interface standards adopted beyond one product, with measured developer-experience and reliability outcomes."
+    prerequisites: [se.architecture]
+    sources:
+      - name: Google API Design Guide
+        kind: guide
+        url: https://cloud.google.com/apis/design
+      - name: Stripe API reference — idempotency and error design
+        kind: reference
+        url: https://docs.stripe.com/api
+
+  - id: se.application-security
+    title: Application Security
+    levels:
+      basic: "Avoid injection, XSS and hard-coded secrets; hash passwords with a modern KDF and validate input at trust boundaries."
+      intermediate: "Threat-model a feature, apply authentication/authorisation correctly, and handle dependency and supply-chain risk."
+      advanced: "Design secure multi-tenant systems, audit for authorisation bypass and injection at depth, and run a vulnerability response process."
+      expert: "Find and responsibly disclose novel classes of vulnerability, or build security tooling with measured detection impact."
+    prerequisites: [se.api-design, cs.cryptography]
+    sources:
+      - name: OWASP Application Security Verification Standard
+        kind: standard
+        url: https://owasp.org/www-project-application-security-verification-standard/
+      - name: OWASP Top 10
+        kind: standard
+        url: https://owasp.org/www-project-top-ten/
+
+  - id: se.delivery-devops
+    title: Delivery and Operations
+    levels:
+      basic: "Build reproducibly, run the test suite in CI, and deploy a change with a documented rollback."
+      intermediate: "Automate build/test/deploy pipelines, manage configuration and secrets, and instrument logs, metrics and health checks."
+      advanced: "Design progressive delivery (canaries, feature flags), capacity and failure-domain strategy, and measurable SLOs."
+      expert: "Define delivery platforms or reliability practices that change how an organisation ships, with measured lead time and error-budget outcomes."
+    prerequisites: [se.testing, se.version-control]
+    sources:
+      - name: Accelerate (Forsgren, Humble, Kim)
+        kind: textbook
+      - name: Google SRE Workbook — SLOs and error budgets
+        kind: open-book
+        url: https://sre.google/workbook/table-of-contents/

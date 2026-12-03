@@ -1,0 +1,131 @@
+division: 5
+slug: systems-engineering
+title: Systems Engineering
+summary: >
+  The layer beneath applications: Linux, kernels, drivers, networking,
+  compilers, virtualisation and performance. Systems work is judged by
+  behaviour under load, failure and hardware that does not cooperate.
+
+subdomains:
+  - id: sys.linux-administration
+    title: Linux Administration
+    levels:
+      basic: "Navigate the filesystem, manage users, permissions and services, read logs, and install packages safely."
+      intermediate: "Configure networking, storage, systemd units and firewalling; troubleshoot boot and resource problems from evidence."
+      advanced: "Harden and automate fleets, reason about cgroups/namespaces and SELinux/AppArmor, and design for failure and recovery."
+      expert: "Contribute to distribution or platform engineering practices, or build tooling adopted at fleet scale."
+    prerequisites: [cs.concurrency]
+    sources:
+      - name: Linux kernel documentation
+        kind: documentation
+        url: https://docs.kernel.org/
+      - name: UNIX and Linux System Administration Handbook (Nemeth et al.)
+        kind: textbook
+
+  - id: sys.kernel-development
+    title: Kernel Development
+    levels:
+      basic: "Explain user vs kernel space, system calls, modules and the scheduler, and build the kernel from source."
+      intermediate: "Write and load a kernel module, use kernel APIs safely, and debug with dmesg, ftrace and dynamic debug."
+      advanced: "Modify scheduler, memory or filesystem paths with correctness and performance evidence; handle locking, RCU and preemption."
+      expert: "Land accepted upstream changes or publish kernel-level research that changes subsystem behaviour."
+    prerequisites: [sys.linux-administration]
+    sources:
+      - name: Linux Device Drivers (3rd ed., Corbet, Rubini, Kroah-Hartman)
+        kind: open-book
+        url: https://lwn.net/Kernel/LDD3/
+      - name: Linux kernel documentation — development process
+        kind: documentation
+        url: https://docs.kernel.org/process/development-process.html
+
+  - id: sys.device-drivers
+    title: Device Drivers and Hardware Interfaces
+    levels:
+      basic: "Explain memory-mapped I/O, interrupts and the driver model, and load a simple character driver."
+      intermediate: "Write a driver for a real peripheral using the correct subsystem (I2C, SPI, USB, PCI), with DMA and error handling."
+      advanced: "Handle concurrency, hotplug, power management and real-time constraints; diagnose with traces and hardware measurement."
+      expert: "Author upstream drivers or new subsystem abstractions adopted by maintainers."
+    prerequisites: [sys.kernel-development, el.microcontrollers]
+    sources:
+      - name: Linux Device Drivers (3rd ed.)
+        kind: open-book
+        url: https://lwn.net/Kernel/LDD3/
+      - name: Linux kernel documentation — driver API
+        kind: documentation
+        url: https://docs.kernel.org/driver-api/
+
+  - id: sys.networking
+    title: Networking
+    levels:
+      basic: "Explain IP, TCP/UDP, DNS, NAT and ports, and debug connectivity with ping, dig, ss and tcpdump."
+      intermediate: "Design and secure a small network, configure routing/firewalls, and diagnose loss, latency and MTU problems from captures."
+      advanced: "Tune congestion control, analyse TLS and QUIC behaviour, and design for failure, QoS and high availability."
+      expert: "Contribute protocol implementations, congestion-control research or measurement studies that change deployed practice."
+    prerequisites: [sys.linux-administration]
+    sources:
+      - name: TCP/IP Illustrated, Volume 1 (Stevens)
+        kind: textbook
+      - name: "Computer Networking: A Top-Down Approach (Kurose, Ross)"
+        kind: textbook
+
+  - id: sys.compilers
+    title: Compilers and Toolchains
+    levels:
+      basic: "Explain lexing, parsing, ASTs, IR and code generation, and build a working expression compiler."
+      intermediate: "Implement a typed front end and optimising back end for a small language, with tests and correct calling conventions."
+      advanced: "Design IRs, implement optimisation passes, and reason about register allocation, instruction selection and ABI stability."
+      expert: "Land upstream compiler changes (LLVM/GCC/Rust) or publish techniques with measured code-quality or performance gains."
+    prerequisites: [cs.programming-languages, cs.data-structures]
+    sources:
+      - name: Engineering a Compiler (Cooper, Torczon)
+        kind: textbook
+      - name: LLVM documentation — LangRef and writing an LLVM pass
+        kind: documentation
+        url: https://llvm.org/docs/
+
+  - id: sys.virtualization
+    title: Virtualisation and Emulation
+    levels:
+      basic: "Explain hypervisors, virtual machines versus containers, and create and manage a VM."
+      intermediate: "Configure CPU/memory/device passthrough, networking and storage for VMs, and measure isolation overhead."
+      advanced: "Design virtualisation for performance isolation and live migration, and reason about security boundaries and escape risks."
+      expert: "Develop new virtualisation mechanisms or significantly improve isolation/performance, with measured evidence."
+    prerequisites: [sys.kernel-development]
+    sources:
+      - name: KVM documentation
+        kind: documentation
+        url: https://www.linux-kvm.org/page/Documents
+      - name: QEMU documentation
+        kind: documentation
+        url: https://www.qemu.org/docs/master/
+
+  - id: sys.containers
+    title: Containers and Orchestration
+    levels:
+      basic: "Build an image from a Dockerfile, run a container with volumes and ports, and read its logs."
+      intermediate: "Write minimal, reproducible multi-stage images, manage secrets and health checks, and run multi-service stacks."
+      advanced: "Design Kubernetes workloads with resource limits, autoscaling, and safe rollout; debug scheduling and networking failures."
+      expert: "Build runtime or orchestration tooling with measured improvements in density, startup or reliability."
+    prerequisites: [sys.virtualization, sys.linux-administration]
+    sources:
+      - name: Docker documentation
+        kind: documentation
+        url: https://docs.docker.com/
+      - name: Kubernetes documentation
+        kind: documentation
+        url: https://kubernetes.io/docs/home/
+
+  - id: sys.performance-engineering
+    title: Performance Engineering
+    levels:
+      basic: "Measure elapsed time and memory, identify an obvious hotspot, and state a baseline."
+      intermediate: "Profile CPU, memory and I/O with real tools, form a bottleneck hypothesis, and show a before/after improvement."
+      advanced: "Model systems with queueing or roofline reasoning, eliminate contention and tail latency, and set performance budgets."
+      expert: "Create measurement methods or optimisations with reproducible, peer-reviewed impact on real systems."
+    prerequisites: [sys.linux-administration, cs.algorithms]
+    sources:
+      - name: Systems Performance (Gregg, 2nd ed.)
+        kind: textbook
+      - name: Brendan Gregg — performance tools and methodology
+        kind: reference
+        url: https://www.brendangregg.com/linuxperf.html

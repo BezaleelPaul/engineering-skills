@@ -1,0 +1,123 @@
+division: 8
+slug: computer-hardware
+title: Computer Hardware
+summary: >
+  The machine itself: instruction-set architecture, CPU and GPU
+  microarchitecture, memory hierarchies, board-level integration, I/O,
+  thermals and bring-up. This is where performance and reliability are decided
+  physically, not in software.
+
+subdomains:
+  - id: hw.computer-architecture
+    title: Computer Architecture
+    levels:
+      basic: "Explain ISA, registers, pipelining and the memory hierarchy, and trace a program through fetch-decode-execute."
+      intermediate: "Design a simple pipelined processor in RTL, handle hazards, and measure CPI on a benchmark."
+      advanced: "Evaluate out-of-order, superscalar and multi-core designs; reason about Amdahl's law, coherence and consistency models."
+      expert: "Propose new ISA or microarchitectural mechanisms with simulation and silicon evidence."
+    prerequisites: [el.digital-logic, cs.data-structures]
+    sources:
+      - name: Computer Organization and Design (Patterson, Hennessy)
+        kind: textbook
+      - name: "Computer Architecture: A Quantitative Approach (Hennessy, Patterson)"
+        kind: textbook
+
+  - id: hw.cpu-microarchitecture
+    title: CPU Microarchitecture
+    levels:
+      basic: "Explain pipeline stages, branch prediction, caches and speculative execution at a block-diagram level."
+      intermediate: "Implement or modify a pipeline with forwarding, branch prediction and cache; verify with unit tests and cycle counts."
+      advanced: "Design for IPC, power and area targets; analyse critical paths and validate with RTL simulation against reference models."
+      expert: "Create microarchitectural techniques that improve measured performance or efficiency beyond published designs."
+    prerequisites: [hw.computer-architecture]
+    sources:
+      - name: "Computer Architecture: A Quantitative Approach (Hennessy, Patterson)"
+        kind: textbook
+      - name: tiny-gpu — minimal GPU/CPU microarchitecture reference
+        kind: repository
+        url: https://github.com/adam-maj/tiny-gpu
+
+  - id: hw.gpu-architecture
+    title: GPU and Accelerator Architecture
+    levels:
+      basic: "Explain SIMT execution, warps, threads, blocks and the difference between latency and throughput optimisation."
+      intermediate: "Write a kernel that achieves good occupancy and memory coalescing, and profile it for bottlenecks."
+      advanced: "Design accelerator datapaths and memory systems, reason about roofline limits, and optimise for a target workload."
+      expert: "Propose accelerator architectures with measured gains on real workloads and an analysis of generality limits."
+    prerequisites: [hw.computer-architecture, cs.concurrency]
+    sources:
+      - name: Programming Massively Parallel Processors (Kirk, Hwu)
+        kind: textbook
+      - name: CUDA C Programming Guide
+        kind: documentation
+        url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+
+  - id: hw.memory-systems
+    title: Memory Systems
+    levels:
+      basic: "Explain SRAM, DRAM, cache levels and virtual memory, and compute effective access time."
+      intermediate: "Design a cache with a replacement policy, measure hit/miss behaviour, and reason about DRAM timing and refresh."
+      advanced: "Design memory controllers and coherence protocols, and optimise for bandwidth, latency and energy under real traces."
+      expert: "Develop memory architectures or protocols with measured improvements adopted in silicon or standards."
+    prerequisites: [hw.computer-architecture, ee.circuit-fundamentals]
+    sources:
+      - name: "Memory Systems: Cache, DRAM, Disk (Jacobs, Ng, Wang)"
+        kind: textbook
+      - name: JEDEC DDR standards
+        kind: standard
+
+  - id: hw.motherboard-design
+    title: Motherboard and System Integration
+    levels:
+      basic: "Identify major blocks (VRM, chipset, DIMM slots, I/O), read a board block diagram, and explain power sequencing."
+      intermediate: "Design a carrier board or evaluation platform with correct power delivery, decoupling and high-speed routing rules."
+      advanced: "Integrate multi-rail power, high-speed I/O and thermal constraints; debug board bring-up with measurement and firmware."
+      expert: "Define platform architectures or reference designs adopted by other product teams."
+    prerequisites: [el.pcb-design, hw.memory-systems, ee.power-electronics]
+    sources:
+      - name: High Speed Digital Design (Johnson, Graham)
+        kind: textbook
+      - name: PCIe and USB-IF specification overviews
+        kind: standard
+
+  - id: hw.io-buses
+    title: I/O Buses and Interconnects
+    prerequisites: [hw.computer-architecture, el.signal-integrity]
+    sources:
+      - name: PCI Express Base Specification
+        kind: standard
+      - name: USB 3.2 and USB4 specifications
+        kind: standard
+    levels:
+      basic: "Explain how PCIe, USB, I2C and SPI move data, including lanes, packets, addressing and error handling."
+      intermediate: "Bring up and debug a device on a bus with a protocol analyser, and implement a driver or firmware endpoint."
+      advanced: "Design high-bandwidth links with equalisation and signal integrity margins, and analyse protocol-level latency and errors."
+      expert: "Contribute to interconnect specifications or develop link technology with measured bandwidth/efficiency gains."
+
+  - id: hw.thermal-mechanical
+    title: Thermal and Mechanical Design
+    levels:
+      basic: "Explain heat transfer modes, thermal resistance and why airflow and mounting matter."
+      intermediate: "Size a heatsink/fan for a power budget, measure junction temperature, and design a chassis that meets thermal limits."
+      advanced: "Model thermal paths and mechanical stress, design for shock/vibration and validate with environmental testing."
+      expert: "Develop cooling or packaging approaches that set new density or reliability benchmarks."
+    prerequisites: [mech.thermodynamics, mech.fluid-mechanics]
+    sources:
+      - name: Fundamentals of Heat and Mass Transfer (Incropera et al.)
+        kind: textbook
+      - name: JEDEC thermal measurement standards (JESD51)
+        kind: standard
+
+  - id: hw.bring-up-validation
+    title: Board Bring-Up and Validation
+    levels:
+      basic: "Power a board safely, check rails with a multimeter, and connect a debugger to read device IDs."
+      intermediate: "Bring up clocks, memory and a console from scratch; write a test plan covering power, buses and thermal limits."
+      advanced: "Debug marginal failures (signal integrity, timing, power sequencing) and design production test coverage."
+      expert: "Create bring-up methodologies or validation platforms that cut time-to-first-boot and field escapes with measured evidence."
+    prerequisites: [hw.motherboard-design, el.hardware-verification]
+    sources:
+      - name: Hardware Bring-up and Debug (application notes, TI/NXP)
+        kind: reference
+      - name: IPC-A-610 — acceptability of electronic assemblies
+        kind: standard

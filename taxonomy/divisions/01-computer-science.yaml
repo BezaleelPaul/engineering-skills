@@ -1,0 +1,110 @@
+division: 1
+slug: computer-science
+title: Computer Science
+summary: >
+  The theory and practice of computation: how problems are modelled, which
+  algorithms and data structures solve them within which resource bounds, and
+  what can and cannot be computed efficiently. This division supplies the
+  mathematical spine that software, systems, AI and hardware all depend on.
+
+subdomains:
+  - id: cs.algorithms
+    title: Algorithms
+    levels:
+      basic: "Trace and implement core algorithms (linear/binary search, sorting, traversal, recursion) and state their time and space complexity in Big-O."
+      intermediate: "Select and adapt algorithms for a stated problem, prove correctness on edge cases, and justify the complexity trade-off against a simpler alternative."
+      advanced: "Design problem-specific algorithms and data structures, prove asymptotic bounds, and analyse worst-case and amortised behaviour under production constraints."
+      expert: "Publish new algorithmic techniques or lower bounds with proofs and reproducible experimental evaluation against the best known methods."
+    prerequisites: [cs.discrete-mathematics, cs.data-structures]
+    sources:
+      - name: CLRS, Introduction to Algorithms (4th ed.)
+        kind: textbook
+      - name: MIT OCW 6.006 Introduction to Algorithms
+        kind: course
+
+  - id: cs.data-structures
+    title: Data Structures
+    levels:
+      basic: "Implement arrays, linked lists, stacks, queues, hash tables and binary trees, and choose one for a simple task."
+      intermediate: "Implement balanced trees, heaps, tries and graphs, reason about locality and cache behaviour, and measure the real cost of an operation."
+      advanced: "Design concurrent, persistent or cache-oblivious structures, and justify invariants and failure behaviour under real workloads."
+      expert: "Invent new structures or prove lower bounds for dynamic operations, validated by implementation and benchmark."
+    prerequisites: [cs.discrete-mathematics]
+    sources:
+      - name: Open Data Structures (Morin)
+        kind: open-textbook
+        url: https://opendatastructures.org/
+      - name: MIT OCW 6.006 Introduction to Algorithms
+        kind: course
+
+  - id: cs.discrete-mathematics
+    title: Discrete Mathematics
+    levels:
+      basic: "Use sets, relations, functions, propositional logic, proof by induction and basic counting correctly."
+      intermediate: "Apply graph theory, recurrences, generating functions and modular arithmetic to model concrete engineering problems."
+      advanced: "Build rigorous proofs of combinatorial bounds, probabilistic arguments and algebraic structures used in cryptography and verification."
+      expert: "Contribute new combinatorial or algebraic results, or apply them to establish previously unknown limits of a computational method."
+    prerequisites: []
+    sources:
+      - name: Mathematics for Computer Science (Lehman, Leighton, Meyer)
+        kind: open-textbook
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
+      - name: Concrete Mathematics (Graham, Knuth, Patashnik)
+        kind: textbook
+
+  - id: cs.complexity-theory
+    title: Complexity Theory
+    levels:
+      basic: "Distinguish P, NP, NP-complete and undecidable problems and explain what a reduction demonstrates."
+      intermediate: "Construct polynomial-time reductions, classify a new problem, and recognise when approximation or heuristics are the honest answer."
+      advanced: "Work with parameterised, average-case and communication complexity, and use hardness results to rule out architectures before building them."
+      expert: "Prove new separations, tight bounds or unconditional lower bounds, or resolve an open problem in the field."
+    prerequisites: [cs.discrete-mathematics, cs.algorithms]
+    sources:
+      - name: Introduction to the Theory of Computation (Sipser)
+        kind: textbook
+      - name: "Computational Complexity: A Modern Approach (Arora, Barak)"
+        kind: textbook
+
+  - id: cs.programming-languages
+    title: Programming Languages
+    levels:
+      basic: "Read and write idiomatic code in at least two paradigms, and explain static vs dynamic typing, scope and memory ownership."
+      intermediate: "Implement a parser, interpreter or type checker for a small language, and justify language design choices against use cases."
+      advanced: "Design type systems or IRs, reason about semantics and soundness, and evaluate language/runtime trade-offs for a production domain."
+      expert: "Create a language, formal semantics or verification technique adopted beyond a toy, with proofs or measured productivity gains."
+    prerequisites: [cs.discrete-mathematics]
+    sources:
+      - name: Crafting Interpreters (Nystrom)
+        kind: open-textbook
+        url: https://craftinginterpreters.com/
+      - name: Types and Programming Languages (Pierce)
+        kind: textbook
+
+  - id: cs.concurrency
+    title: Concurrency and Parallelism
+    levels:
+      basic: "Explain threads, processes, races, deadlock and atomicity, and use a mutex or channel correctly in a small program."
+      intermediate: "Build a correct producer/consumer or worker pool, reason about memory ordering, and test for races under load."
+      advanced: "Design lock-free or wait-free structures, prove linearisability, and diagnose contention and false sharing on real hardware."
+      expert: "Develop new concurrency models or verification tools, demonstrated on systems where existing approaches fail."
+    prerequisites: [cs.data-structures]
+    sources:
+      - name: The Art of Multiprocessor Programming (Herlihy, Shavit)
+        kind: textbook
+      - name: Java Concurrency in Practice (Goetz et al.)
+        kind: textbook
+
+  - id: cs.cryptography
+    title: Cryptography
+    levels:
+      basic: "Explain hashing, symmetric/asymmetric encryption, signatures and MACs, and use a vetted library without inventing primitives."
+      intermediate: "Apply authenticated encryption, key derivation, TLS and signature verification correctly, and identify common misuse."
+      advanced: "Analyse protocols for replay, downgrade and side-channel weaknesses, and design threat models for a real system."
+      expert: "Prove security of a construction, break a deployed scheme, or contribute a primitive or protocol with peer-reviewed analysis."
+    prerequisites: [cs.discrete-mathematics, cs.complexity-theory]
+    sources:
+      - name: Serious Cryptography (Aumasson)
+        kind: textbook
+      - name: NIST FIPS 140-3 and SP 800-57
+        kind: standard

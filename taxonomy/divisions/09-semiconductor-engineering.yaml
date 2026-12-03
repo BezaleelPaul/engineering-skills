@@ -1,0 +1,123 @@
+division: 9
+slug: semiconductor-engineering
+title: Semiconductor Engineering
+summary: >
+  From device physics to a packaged, tested die: process technology, RTL,
+  verification, physical design, DFT, packaging and yield. The discipline is
+  unforgiving — a mask set is expensive, so correctness must be established
+  before fabrication, not after.
+
+subdomains:
+  - id: semi.device-physics
+    title: Device Physics
+    levels:
+      basic: "Explain band structure, doping, p-n junctions, MOS capacitors and threshold voltage qualitatively."
+      intermediate: "Derive I-V behaviour for diodes and MOSFETs, explain short-channel effects, and relate process parameters to device metrics."
+      advanced: "Model leakage, variability, reliability and thermal effects; choose device architectures for a target node and application."
+      expert: "Propose new device concepts or publish measured results that advance a technology node's capability."
+    prerequisites: [xd.applied-physics, mat.semiconductor-materials]
+    sources:
+      - name: Physics of Semiconductor Devices (Sze, Ng)
+        kind: textbook
+      - name: Semiconductor Device Fundamentals (Pierret)
+        kind: textbook
+
+  - id: semi.cmos-process
+    title: CMOS Process Technology
+    levels:
+      basic: "Describe the CMOS flow (lithography, etch, deposition, implant, CMP) and explain design rules."
+      intermediate: "Read a process design kit, apply layout rules correctly, and explain how a process change affects yield and performance."
+      advanced: "Reason about advanced nodes (FinFET/GAA), multi-patterning, strain and interconnect scaling, and evaluate process options."
+      expert: "Develop process modules or integration schemes with measured yield or performance impact."
+    prerequisites: [semi.device-physics]
+    sources:
+      - name: CMOS VLSI Design (Weste, Harris)
+        kind: textbook
+      - name: Silicon VLSI Technology (Plummer, Deal, Griffin)
+        kind: textbook
+
+  - id: semi.rtl-design
+    title: RTL Design
+    levels:
+      basic: "Write synthesizable Verilog/SystemVerilog for combinational and sequential logic with a clear module interface."
+      intermediate: "Design FSMs, pipelines and bus interfaces; use parameters, resets and clocking conventions that synthesise correctly."
+      advanced: "Design for timing, power and area targets, handle CDC and asynchronous interfaces, and write microarchitecture specifications."
+      expert: "Create RTL architectures or design methodologies with measured PPA gains and reusable verification evidence."
+    prerequisites: [el.digital-logic]
+    sources:
+      - name: RTL Modeling with SystemVerilog (Sutherland, Mills)
+        kind: textbook
+      - name: OpenROAD — open-source RTL-to-GDS flow
+        kind: repository
+        url: https://github.com/The-OpenROAD-Project/OpenROAD
+
+  - id: semi.verification
+    title: Functional Verification
+    levels:
+      basic: "Write directed tests and check expected outputs for a module, and read simulation waveforms."
+      intermediate: "Build self-checking testbenches with assertions and coverage; isolate and minimise failing cases."
+      advanced: "Plan constrained-random and formal verification, close coverage, and define sign-off criteria with quantified risk."
+      expert: "Develop verification methods or formal techniques that find bugs existing flows miss, with measured escape rates."
+    prerequisites: [semi.rtl-design, el.hardware-verification]
+    sources:
+      - name: SystemVerilog for Verification (Spear, Tumbush)
+        kind: textbook
+      - name: UVM User's Guide (Accellera)
+        kind: standard
+
+  - id: semi.physical-design
+    title: Physical Design
+    levels:
+      basic: "Explain floorplanning, placement, clock-tree synthesis and routing, and read a timing report."
+      intermediate: "Run a small RTL-to-GDS flow, fix setup/hold violations, and check DRC/LVS cleanly."
+      advanced: "Optimise PPA across corners, handle congestion and IR drop, and make sign-off decisions with margin analysis."
+      expert: "Develop physical-design methods or tools that improve PPA or turnaround on real blocks."
+    prerequisites: [semi.cmos-process, semi.rtl-design]
+    sources:
+      - name: OpenROAD flow documentation
+        kind: documentation
+        url: https://openroad.readthedocs.io/
+      - name: Digital Integrated Circuits (Rabaey, Chandrakasan, Nikolic)
+        kind: textbook
+
+  - id: semi.dft
+    title: Design for Test
+    levels:
+      basic: "Explain stuck-at faults, scan chains and why test coverage matters for manufacturing."
+      intermediate: "Insert and verify scan chains, generate ATPG patterns, and interpret coverage and failure reports."
+      advanced: "Plan DFT for a block (scan, compression, MBIST, boundary scan) and balance coverage against area and test time."
+      expert: "Develop DFT architectures or diagnosis methods that measurably improve defect screening."
+    prerequisites: [semi.verification]
+    sources:
+      - name: Essentials of Electronic Testing (Bushnell, Agrawal)
+        kind: textbook
+      - name: IEEE 1149.1 (JTAG) and IEEE 1500 standards
+        kind: standard
+
+  - id: semi.packaging
+    title: Packaging and Assembly
+    levels:
+      basic: "Explain wire bond vs flip-chip, package types, thermal paths and the purpose of underfill."
+      intermediate: "Select a package for power, thermal and signal requirements, and read a package datasheet and footprint."
+      advanced: "Design for thermal cycling, warpage and high-speed signal escape; validate with thermal and mechanical measurement."
+      expert: "Develop packaging or heterogeneous-integration approaches with measured reliability or density gains."
+    prerequisites: [semi.cmos-process, hw.thermal-mechanical]
+    sources:
+      - name: Fundamentals of Microsystems Packaging (Tummala)
+        kind: textbook
+      - name: JEDEC package and reliability standards (JESD22)
+        kind: standard
+
+  - id: semi.yield-reliability
+    title: Yield and Reliability
+    levels:
+      basic: "Explain defect density, yield models and common failure mechanisms (electromigration, TDDB, HCI)."
+      intermediate: "Analyse yield data, identify systematic vs random failures, and apply burn-in or screening appropriately."
+      advanced: "Model reliability over lifetime and mission profile, design experiments for failure acceleration, and set qualification plans."
+      expert: "Develop reliability models or yield-improvement methods adopted in production, with measured ppm impact."
+    prerequisites: [semi.cmos-process, res.statistics]
+    sources:
+      - name: Reliability of Semiconductor Devices (application notes, JEDEC)
+        kind: standard
+      - name: JEDEC JESD47 — stress-test-driven qualification
+        kind: standard

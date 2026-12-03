@@ -1,0 +1,130 @@
+division: 3
+slug: ai-machine-learning
+title: AI and Machine Learning
+summary: >
+  Systems that improve from data or experience: the mathematics that makes
+  learning possible, the model families, the evaluation that keeps claims
+  honest, and the operations that keep them running. Emphasis on measured
+  generalisation, not benchmark theatre.
+
+subdomains:
+  - id: ai.math-foundations
+    title: Mathematical Foundations
+    levels:
+      basic: "Use vectors, matrices, derivatives and probability distributions to describe a model and compute a simple gradient."
+      intermediate: "Derive backpropagation for a feed-forward network, apply Bayes' rule and maximum likelihood, and reason about variance and bias."
+      advanced: "Work with measure-theoretic probability, information theory, optimisation convergence and the linear algebra of attention."
+      expert: "Develop new theoretical tools or prove properties (generalisation bounds, convergence, identifiability) that change practice."
+    prerequisites: [cs.discrete-mathematics]
+    sources:
+      - name: Mathematics for Machine Learning (Deisenroth, Faisal, Ong)
+        kind: open-textbook
+        url: https://mml-book.github.io/
+      - name: Deep Learning (Goodfellow, Bengio, Courville) — Part I
+        kind: textbook
+
+  - id: ai.classical-ml
+    title: Classical Machine Learning
+    levels:
+      basic: "Train and evaluate linear/logistic regression, decision trees and k-NN, and explain overfitting and a train/test split."
+      intermediate: "Build a leakage-free pipeline with cross-validation, class imbalance handling and the right metric for the task."
+      advanced: "Choose and tune ensembles, calibrate probabilities, and diagnose failures from learning curves and error slices."
+      expert: "Contribute new estimators or evaluation methods, or show a rigorous result about when a family of methods fails."
+    prerequisites: [ai.math-foundations]
+    sources:
+      - name: The Elements of Statistical Learning (Hastie, Tibshirani, Friedman)
+        kind: textbook
+      - name: scikit-learn user guide
+        kind: documentation
+        url: https://scikit-learn.org/stable/user_guide.html
+
+  - id: ai.deep-learning
+    title: Deep Learning
+    levels:
+      basic: "Implement a small network from scratch, train it with SGD, and explain epochs, batches, loss and activation functions."
+      intermediate: "Build and train CNNs/RNNs/transformers with regularisation, mixed precision and correct data augmentation, and read learning curves."
+      advanced: "Design architectures and training regimes for a constrained budget, diagnose instability, and reason about scaling laws and compute trade-offs."
+      expert: "Propose new architectures, objectives or training methods that improve measured capability, with ablations and released code."
+    prerequisites: [ai.math-foundations, cs.algorithms]
+    sources:
+      - name: Deep Learning (Goodfellow, Bengio, Courville)
+        kind: textbook
+      - name: nanoGPT (Karpathy) — minimal GPT training reference
+        kind: repository
+        url: https://github.com/karpathy/nanoGPT
+
+  - id: ai.nlp-llms
+    title: NLP and Large Language Models
+    levels:
+      basic: "Explain tokenisation, embeddings, attention and next-token prediction, and call a hosted or local model safely."
+      intermediate: "Fine-tune or prompt a model for a task, build retrieval augmentation, and evaluate outputs with task-specific metrics and human review."
+      advanced: "Design training/fine-tuning pipelines (LoRA, preference optimisation), control hallucination and cost, and evaluate robustness and safety."
+      expert: "Advance the field through new objectives, architectures, evaluation methods or interpretability results that replicate."
+    prerequisites: [ai.deep-learning]
+    sources:
+      - name: Attention Is All You Need (Vaswani et al.)
+        kind: paper
+      - name: Hugging Face Transformers documentation
+        kind: documentation
+        url: https://huggingface.co/docs/transformers
+
+  - id: ai.computer-vision
+    title: Computer Vision
+    levels:
+      basic: "Load and preprocess images, train a small classifier, and explain convolution, pooling and augmentation."
+      intermediate: "Build detection/segmentation pipelines with transfer learning, handle domain shift, and evaluate with the correct IoU/mAP metrics."
+      advanced: "Design real-time or embedded vision systems under latency/power budgets, and diagnose failure modes with slice analysis."
+      expert: "Create new architectures, self-supervised objectives or evaluation benchmarks that are adopted by others."
+    prerequisites: [ai.deep-learning]
+    sources:
+      - name: Deep Learning for Vision Systems (Elgendy)
+        kind: textbook
+      - name: torchvision reference examples
+        kind: repository
+        url: https://github.com/pytorch/vision
+
+  - id: ai.reinforcement-learning
+    title: Reinforcement Learning
+    levels:
+      basic: "Explain states, actions, rewards, policies and value functions, and run a tabular Q-learning agent on a small environment."
+      intermediate: "Implement policy-gradient and actor-critic methods, tune exploration and reward shaping, and evaluate with multiple seeds."
+      advanced: "Design training for continuous control or sparse rewards, handle sim-to-real and distribution shift, and report variance honestly."
+      expert: "Produce new algorithms or benchmarks, or demonstrate a capability previously out of reach in a real environment."
+    prerequisites: [ai.math-foundations, ai.deep-learning]
+    sources:
+      - name: "Reinforcement Learning: An Introduction (Sutton, Barto)"
+        kind: open-textbook
+        url: http://incompleteideas.net/book/the-book-2nd.html
+      - name: Spinning Up in Deep RL (OpenAI)
+        kind: course
+        url: https://spinningup.openai.com/
+
+  - id: ai.agents
+    title: Agents and Tool Use
+    levels:
+      basic: "Explain the loop of observation, reasoning, action and verification, and run a tool-calling agent with bounded steps."
+      intermediate: "Design tool schemas, context management and retries, and evaluate task success rate rather than response quality in isolation."
+      advanced: "Design multi-step autonomous systems with sandboxing, budgets, memory and independent verification gates; measure cost per successful task."
+      expert: "Define new agent architectures or evaluation methods whose gains survive adversarial and production conditions."
+    prerequisites: [ai.nlp-llms, se.testing]
+    sources:
+      - name: "ReAct: Synergizing Reasoning and Acting in Language Models"
+        kind: paper
+      - name: Anthropic, Building effective agents
+        kind: article
+        url: https://www.anthropic.com/research/building-effective-agents
+
+  - id: ai.mlops
+    title: MLOps and Model Operations
+    levels:
+      basic: "Version data and code, log experiments, and serve a trained model behind a health-checked endpoint."
+      intermediate: "Build reproducible training pipelines, model registries and monitored deployments with drift detection."
+      advanced: "Design retraining, evaluation gates and rollback for production models, and control inference cost and latency under load."
+      expert: "Define platform practices or tooling that measurably improve reliability and iteration speed across model teams."
+    prerequisites: [ai.classical-ml, se.delivery-devops]
+    sources:
+      - name: Designing Machine Learning Systems (Huyen)
+        kind: textbook
+      - name: MLflow documentation
+        kind: documentation
+        url: https://mlflow.org/docs/latest/index.html

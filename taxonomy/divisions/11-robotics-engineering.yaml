@@ -1,0 +1,140 @@
+division: 11
+slug: robotics-engineering
+title: Robotics Engineering
+summary: >
+  Machines that sense, decide and act in the physical world: kinematics,
+  dynamics and control, state estimation, SLAM, planning, middleware,
+  actuation, learning and safety. A robot is only as good as its weakest
+  physical assumption.
+
+subdomains:
+  - id: rob.kinematics
+    title: Kinematics
+    levels:
+      basic: "Describe position, orientation and frames; perform 2D/3D transforms and compute forward kinematics for a simple arm."
+      intermediate: "Derive DH parameters, solve inverse kinematics, and handle singularities and joint limits."
+      advanced: "Analyse workspace, redundancy and calibration; implement numerical IK for a real manipulator."
+      expert: "Develop kinematic formulations or calibration methods with measured accuracy improvements."
+    prerequisites: [mech.statics-dynamics, ai.math-foundations]
+    sources:
+      - name: "Introduction to Robotics: Mechanics and Control (Craig)"
+        kind: textbook
+      - name: Modern Robotics (Lynch, Park)
+        kind: open-textbook
+        url: http://modernrobotics.org/
+
+  - id: rob.dynamics-control
+    title: Dynamics and Control
+    levels:
+      basic: "Explain PID control, error, stability and feedforward, and tune a controller on a simple plant."
+      intermediate: "Model a robot's dynamics, design state feedback or PID with anti-windup, and validate step/ramp response."
+      advanced: "Design model-predictive, adaptive or robust controllers, and analyse stability margins under real disturbances."
+      expert: "Develop control methods with proven stability and measured performance on physical robots."
+    prerequisites: [rob.kinematics, ee.electric-machines]
+    sources:
+      - name: Modern Control Engineering (Ogata)
+        kind: textbook
+      - name: "Robotics: Modelling, Planning and Control (Siciliano et al.)"
+        kind: textbook
+
+  - id: rob.sensors-estimation
+    title: Sensors and State Estimation
+    levels:
+      basic: "Explain encoders, IMUs, cameras and range sensors, and convert raw readings into calibrated units."
+      intermediate: "Implement a Kalman filter for a linear system, calibrate sensors, and characterise noise and drift."
+      advanced: "Design EKF/UKF or factor-graph estimators, handle outliers and latency, and validate against ground truth."
+      expert: "Develop estimation methods or sensor fusion architectures with measured accuracy/robustness gains."
+    prerequisites: [res.statistics, ee.measurement]
+    sources:
+      - name: Probabilistic Robotics (Thrun, Burgard, Fox)
+        kind: textbook
+      - name: State Estimation for Robotics (Barfoot)
+        kind: textbook
+
+  - id: rob.slam
+    title: SLAM
+    levels:
+      basic: "Explain mapping, localisation and loop closure, and run an off-the-shelf SLAM system on a dataset."
+      intermediate: "Tune a visual/LiDAR SLAM pipeline, evaluate trajectory error with ATE/RPE, and diagnose tracking loss."
+      advanced: "Design a SLAM architecture for a sensor suite and environment, and analyse drift, scale and failure modes."
+      expert: "Contribute SLAM algorithms or datasets that improve accuracy/robustness in published benchmarks."
+    prerequisites: [rob.sensors-estimation, cs.algorithms]
+    sources:
+      - name: Probabilistic Robotics (Thrun, Burgard, Fox)
+        kind: textbook
+      - name: ORB-SLAM3 paper and repository
+        kind: repository
+        url: https://github.com/UZ-SLAMLab/ORB_SLAM3
+
+  - id: rob.motion-planning
+    title: Motion Planning
+    levels:
+      basic: "Explain configuration space, obstacles and the difference between global and local planning."
+      intermediate: "Implement A* and RRT on a grid or arm, and validate paths for collision and feasibility."
+      advanced: "Design planning for high-dimensional or dynamic environments, and optimise trajectories under kinodynamic constraints."
+      expert: "Develop planners or benchmarks with demonstrated success-rate or latency improvements."
+    prerequisites: [cs.algorithms, rob.kinematics]
+    sources:
+      - name: Planning Algorithms (LaValle)
+        kind: open-textbook
+        url: http://lavalle.pl/planning/
+      - name: Principles of Robot Motion (Choset et al.)
+        kind: textbook
+
+  - id: rob.ros-middleware
+    title: ROS 2 and Robot Middleware
+    levels:
+      basic: "Create a ROS 2 package with nodes, topics and parameters, and launch a multi-node system."
+      intermediate: "Design services/actions, configure QoS, and build a reproducible workspace with tests and launch files."
+      advanced: "Design multi-robot or real-time systems, profile DDS traffic, and harden lifecycle and failure handling."
+      expert: "Contribute middleware or tooling adopted by the ROS community, with measured reliability gains."
+    prerequisites: [sys.linux-administration, cs.concurrency]
+    sources:
+      - name: ROS 2 documentation
+        kind: documentation
+        url: https://docs.ros.org/en/rolling/
+      - name: ROS 2 Design (index.ros.org design papers)
+        kind: reference
+
+  - id: rob.actuators
+    title: Actuators and Drives
+    levels:
+      basic: "Explain how DC motors, steppers and servos produce motion, and read torque/speed/current ratings."
+      intermediate: "Select a motor, gearbox and driver for a load, implement current/torque control, and measure thermal rise."
+      advanced: "Design actuation for backdrivability, efficiency and safety; model transmission compliance and friction."
+      expert: "Develop actuator or drive designs with measured torque-density or efficiency improvements."
+    prerequisites: [ee.electric-machines, mech.machine-design]
+    sources:
+      - name: Electric Motors and Drives (Hughes, Drury)
+        kind: textbook
+      - name: Handbook of Modern Sensors (Fraden) — actuation context
+        kind: textbook
+
+  - id: rob.robot-learning
+    title: Robot Learning
+    levels:
+      basic: "Explain imitation and reinforcement learning for robots, and run a policy in simulation."
+      intermediate: "Train a visuomotor policy on demonstrations, evaluate success rate across seeds, and diagnose distribution shift."
+      advanced: "Design sim-to-real pipelines, domain randomisation and data collection strategies; measure real-world transfer."
+      expert: "Publish methods or benchmarks that advance real-world manipulation or locomotion capability."
+    prerequisites: [ai.reinforcement-learning, rob.dynamics-control]
+    sources:
+      - name: "Reinforcement Learning: An Introduction (Sutton, Barto)"
+        kind: open-textbook
+        url: http://incompleteideas.net/book/the-book-2nd.html
+      - name: ACT / ALOHA — Learning Fine-Grained Bimanual Manipulation
+        kind: paper
+
+  - id: rob.safety-standards
+    title: Robot Safety and Standards
+    levels:
+      basic: "Identify pinch, crush, electrical and kinetic hazards, and explain an emergency stop and safety-rated input."
+      intermediate: "Perform a risk assessment, implement protective stops and limits, and document residual risk."
+      advanced: "Design safety functions to ISO 13849/ISO 10218, choose performance levels, and validate with fault injection."
+      expert: "Contribute to safety standards or certification methods with auditable evidence."
+    prerequisites: [rob.dynamics-control, ee.electrical-safety]
+    sources:
+      - name: ISO 10218-1/2 — Industrial robots and robot systems safety
+        kind: standard
+      - name: ISO 13849-1 — Safety-related parts of control systems
+        kind: standard

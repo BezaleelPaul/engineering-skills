@@ -1,0 +1,120 @@
+division: 12
+slug: aerospace-engineering
+title: Aerospace Engineering
+summary: >
+  Flight and space systems: aerodynamics, propulsion, structures, flight
+  dynamics, guidance and control, avionics, space systems and certification.
+  Mass, safety margins and failure consequences define the discipline.
+
+subdomains:
+  - id: aero.aerodynamics
+    title: Aerodynamics
+    levels:
+      basic: "Explain lift, drag, boundary layers and the standard atmosphere, and compute lift from a lift coefficient."
+      intermediate: "Analyse airfoils and finite wings, estimate drag polars, and validate with wind-tunnel or CFD data."
+      advanced: "Design for transonic/supersonic regimes, analyse stability derivatives, and judge CFD fidelity against test."
+      expert: "Develop aerodynamic methods or configurations with measured performance gains and validated prediction."
+    prerequisites: [mech.fluid-mechanics]
+    sources:
+      - name: Fundamentals of Aerodynamics (Anderson)
+        kind: textbook
+      - name: Abbott & von Doenhoff, Theory of Wing Sections
+        kind: textbook
+
+  - id: aero.propulsion
+    title: Propulsion
+    levels:
+      basic: "Explain thrust, specific impulse, bypass ratio and the Brayton cycle for jet and rocket engines."
+      intermediate: "Compute nozzle and cycle performance, select a propulsion type for a mission, and analyse thrust lapse with altitude."
+      advanced: "Design a propulsion cycle or test campaign, and analyse stability, cooling and structural limits."
+      expert: "Develop propulsion concepts or test methods with measured performance or reliability improvements."
+    prerequisites: [mech.thermodynamics, aero.aerodynamics]
+    sources:
+      - name: "Elements of Propulsion: Gas Turbines and Rockets (Mattingly)"
+        kind: textbook
+      - name: Rocket Propulsion Elements (Sutton, Biblarz)
+        kind: textbook
+
+  - id: aero.structures
+    title: Aerospace Structures
+    levels:
+      basic: "Compute stress in thin-walled and beam structures, and explain buckling and fatigue in aircraft structures."
+      intermediate: "Analyse a wing or fuselage section under load, apply safety factors, and design a lightweight structure."
+      advanced: "Design for damage tolerance, flutter and aeroelasticity; run certification-style static and fatigue analyses."
+      expert: "Develop structural concepts or analysis methods with validated weight or life improvements."
+    prerequisites: [mech.materials-mechanics, mech.statics-dynamics]
+    sources:
+      - name: Aircraft Structures for Engineering Students (Megginson)
+        kind: textbook
+      - name: Bruhn, Analysis and Design of Flight Vehicle Structures
+        kind: reference
+
+  - id: aero.flight-dynamics
+    title: Flight Dynamics
+    levels:
+      basic: "Explain the six degrees of freedom, stability axes, and the effect of control surfaces on motion."
+      intermediate: "Linearise the equations of motion, compute modes (phugoid, short-period, Dutch roll), and simulate a flight condition."
+      advanced: "Analyse stability across the envelope, handle nonlinear and flexible dynamics, and design handling-quality criteria."
+      expert: "Develop flight-dynamics models or control concepts validated in flight test."
+    prerequisites: [aero.aerodynamics, rob.dynamics-control]
+    sources:
+      - name: Flight Stability and Automatic Control (Nelson)
+        kind: textbook
+      - name: "Dynamics of Flight: Stability and Control (Etkin, Reid)"
+        kind: textbook
+
+  - id: aero.gnc
+    title: Guidance, Navigation and Control
+    levels:
+      basic: "Explain the guidance/navigation/control split, and implement a PID attitude controller in simulation."
+      intermediate: "Design a navigation solution from IMU/GPS, tune attitude and path-following controllers, and verify in Monte Carlo."
+      advanced: "Design guidance laws and fault-tolerant navigation, analyse robustness to sensor failure and wind, and validate with hardware-in-the-loop."
+      expert: "Develop GNC architectures or algorithms demonstrated in flight or high-fidelity test."
+    prerequisites: [aero.flight-dynamics, rob.sensors-estimation]
+    sources:
+      - name: "Small Unmanned Aircraft: Theory and Practice (Beard, McLain)"
+        kind: textbook
+      - name: Optimal State Estimation (Simon)
+        kind: textbook
+
+  - id: aero.avionics
+    title: Avionics and Embedded Systems
+    levels:
+      basic: "Explain avionics buses (ARINC 429, CAN, Ethernet), redundancy and why determinism matters."
+      intermediate: "Build a flight-computer prototype with sensor acquisition, logging and failsafe behaviour."
+      advanced: "Design redundant, partitioned avionics with timing and fault containment; verify against DO-178C objectives."
+      expert: "Develop avionics platforms or certification evidence accepted by authorities."
+    prerequisites: [el.embedded-c, sys.networking]
+    sources:
+      - name: RTCA DO-178C — Software considerations in airborne systems
+        kind: standard
+      - name: ARINC 429 and ARINC 653 specifications
+        kind: standard
+
+  - id: aero.space-systems
+    title: Space Systems
+    levels:
+      basic: "Explain orbital mechanics, delta-v, staging and the space environment (vacuum, radiation, thermal)."
+      intermediate: "Compute a mission delta-v budget, size a propulsion and power system, and analyse a thermal-vacuum requirement."
+      advanced: "Design a spacecraft subsystem for launch loads and orbital environment; plan AIT and mission assurance."
+      expert: "Develop mission architectures or technologies with flown or flight-qualified evidence."
+    prerequisites: [aero.propulsion, aero.structures]
+    sources:
+      - name: Space Mission Analysis and Design (Wertz, Larson)
+        kind: textbook
+      - name: ECSS standards — space engineering
+        kind: standard
+
+  - id: aero.certification
+    title: Certification and Airworthiness
+    levels:
+      basic: "Explain type certification, continued airworthiness and the role of FAA/EASA/ICAO."
+      intermediate: "Map a design to applicable airworthiness requirements and build a compliance matrix."
+      advanced: "Plan certification activities, manage means of compliance, and close findings with defensible evidence."
+      expert: "Lead certification of a novel configuration or contribute to new airworthiness standards."
+    prerequisites: [aero.avionics]
+    sources:
+      - name: FAA 14 CFR Part 23/25 and EASA CS-23/CS-25
+        kind: regulation
+      - name: SAE ARP4754A — Development of civil aircraft and systems
+        kind: standard

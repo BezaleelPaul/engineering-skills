@@ -1,0 +1,125 @@
+division: 4
+slug: data-engineering
+title: Data Engineering
+summary: >
+  Moving and shaping data so it can be trusted: modelling, storage engines,
+  batch and streaming pipelines, distribution, quality and governance. The
+  output is not a dataset, it is a contract that downstream systems can rely on.
+
+subdomains:
+  - id: de.relational-modeling
+    title: Relational Modelling
+    levels:
+      basic: "Create normalised tables with keys and constraints, and explain one-to-many and many-to-many relationships."
+      intermediate: "Model a domain with normalisation and deliberate denormalisation, and protect correctness with constraints and transactions."
+      advanced: "Design schemas for evolution and multi-tenant scale, choose indexing and partitioning strategies, and reason about isolation levels."
+      expert: "Develop modelling methods or storage designs that resolve real scale or consistency problems, with measured outcomes."
+    prerequisites: [cs.data-structures]
+    sources:
+      - name: Database Design and Relational Theory (Date)
+        kind: textbook
+      - name: PostgreSQL documentation — data model and concurrency
+        kind: documentation
+        url: https://www.postgresql.org/docs/current/
+
+  - id: de.sql-querying
+    title: SQL and Analytical Querying
+    prerequisites: [de.relational-modeling]
+    sources:
+      - name: SQL Performance Explained (Winand)
+        kind: textbook
+      - name: PostgreSQL documentation — query planning
+        kind: documentation
+        url: https://www.postgresql.org/docs/current/using-explain.html
+    levels:
+      basic: "Write joins, aggregates, subqueries and window functions, and explain what a query returns."
+      intermediate: "Read an execution plan, add the right index, and rewrite a slow query with measured before/after latency."
+      advanced: "Design analytical schemas (star/snowflake), control cardinality and skew, and tune for warehouse-scale cost."
+      expert: "Develop query-optimisation techniques or modelling patterns adopted across an organisation's data platform."
+
+  - id: de.storage-engines
+    title: Storage Engines and File Formats
+    levels:
+      basic: "Distinguish row vs columnar storage and choose a format (CSV, JSON, Parquet) for a task."
+      intermediate: "Use Parquet/ORC with partitioning and compression effectively, and explain B-trees vs LSM-trees and their write amplification."
+      advanced: "Design tiered storage and compaction strategies, reason about durability and cost, and evaluate engine choices with measurements."
+      expert: "Create storage formats, index structures or engines with demonstrated advantages over established designs."
+    prerequisites: [de.relational-modeling, sys.linux-administration]
+    sources:
+      - name: Designing Data-Intensive Applications (Kleppmann) — storage chapters
+        kind: textbook
+      - name: Apache Parquet documentation
+        kind: documentation
+        url: https://parquet.apache.org/docs/
+
+  - id: de.pipelines-etl
+    title: Batch Pipelines and Orchestration
+    levels:
+      basic: "Write an idempotent script that extracts, transforms and loads data on a schedule."
+      intermediate: "Build a dependency-aware pipeline with retries, backfills and data-quality checks, and make reruns safe."
+      advanced: "Design orchestration for many pipelines: lineage, SLAs, partial failure, and cost control; choose batch vs micro-batch deliberately."
+      expert: "Define pipeline architectures or frameworks that improve reliability and developer throughput with measured evidence."
+    prerequisites: [de.sql-querying]
+    sources:
+      - name: Fundamentals of Data Engineering (Reis, Housley)
+        kind: textbook
+      - name: Apache Airflow documentation
+        kind: documentation
+        url: https://airflow.apache.org/docs/
+
+  - id: de.streaming
+    title: Streaming and Event Processing
+    levels:
+      basic: "Explain topics, partitions, offsets and at-least-once delivery, and consume a stream with a simple handler."
+      intermediate: "Build an idempotent consumer with schema validation, offset management and consumer-group scaling."
+      advanced: "Design exactly-once or effectively-once pipelines, handle late/out-of-order events with watermarks, and plan for replay."
+      expert: "Develop streaming semantics or tooling that solve real ordering/duplication problems at scale, with measured results."
+    prerequisites: [de.pipelines-etl, cs.concurrency]
+    sources:
+      - name: Designing Data-Intensive Applications (Kleppmann) — stream processing
+        kind: textbook
+      - name: Apache Kafka documentation
+        kind: documentation
+        url: https://kafka.apache.org/documentation/
+
+  - id: de.distributed-data
+    title: Distributed Data Systems
+    levels:
+      basic: "Explain replication, partitioning and the CAP trade-off in concrete terms."
+      intermediate: "Operate a replicated store, reason about quorum reads/writes and conflict resolution, and test failover."
+      advanced: "Design for consistency, partition tolerance and multi-region latency; diagnose split-brain and stale-read incidents."
+      expert: "Propose consensus, replication or sharding designs, or publish an evaluation that changes how systems are built."
+    prerequisites: [de.storage-engines, sys.networking]
+    sources:
+      - name: Designing Data-Intensive Applications (Kleppmann)
+        kind: textbook
+      - name: Raft paper — In Search of an Understandable Consensus Algorithm
+        kind: paper
+
+  - id: de.data-quality-governance
+    title: Data Quality and Governance
+    levels:
+      basic: "Define freshness, completeness and uniqueness checks, and fail a pipeline when they break."
+      intermediate: "Instrument pipeline tests and lineage, classify sensitive data, and apply retention and access policy."
+      advanced: "Design organisation-wide quality contracts, incident response for bad data, and privacy-preserving access controls."
+      expert: "Develop governance or quality frameworks adopted beyond one company, with auditable evidence."
+    prerequisites: [de.pipelines-etl, se.application-security]
+    sources:
+      - name: "Data Quality: The Accuracy Dimension (Olson)"
+        kind: textbook
+      - name: GDPR and India DPDP Act — data-handling obligations
+        kind: regulation
+
+  - id: de.analytics-modeling
+    title: Analytics Modelling and Metrics
+    levels:
+      basic: "Write correct aggregations and distinguish additive, semi-additive and non-additive measures."
+      intermediate: "Design a star schema and a metric layer with tested definitions, and reconcile dashboards against source data."
+      advanced: "Design experiment analysis and cohort/retention models, handle seasonality, and prevent metric drift across teams."
+      expert: "Define measurement frameworks or causal methods that change decisions, with defensible statistical evidence."
+    prerequisites: [de.sql-querying, res.statistics]
+    sources:
+      - name: The Data Warehouse Toolkit (Kimball, Ross)
+        kind: textbook
+      - name: Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)
+        kind: textbook

@@ -1,0 +1,107 @@
+division: 6
+slug: electrical-engineering
+title: Electrical Engineering
+summary: >
+  Charge, voltage and current as engineering quantities: circuit analysis,
+  analog design, power conversion, magnetics, machines and measurement. Safety
+  is not a section here, it is a constraint on every procedure.
+
+subdomains:
+  - id: ee.circuit-fundamentals
+    title: Circuit Fundamentals
+    levels:
+      basic: "Apply Ohm's law, Kirchhoff's laws and power formulas; analyse series/parallel resistive circuits and RC/RL transients."
+      intermediate: "Analyse AC circuits with phasors and impedance, use Thevenin/Norton equivalents, and verify a design with a simulator and a breadboard."
+      advanced: "Design for tolerance, temperature, noise and stability; reason about feedback and non-ideal components."
+      expert: "Develop new analysis or design techniques, or establish limits of a circuit topology with rigorous proof and measurement."
+    prerequisites: [xd.applied-physics]
+    sources:
+      - name: The Art of Electronics (Horowitz, Hill, 3rd ed.)
+        kind: textbook
+      - name: MIT OCW 6.002 Circuits and Electronics
+        kind: course
+
+  - id: ee.analog-electronics
+    title: Analog Electronics
+    levels:
+      basic: "Bias a diode, BJT and MOSFET, and explain operating regions, gain and the purpose of decoupling."
+      intermediate: "Design and build single/multi-stage amplifiers and filters to a specification, and measure gain, bandwidth and distortion."
+      advanced: "Design low-noise, low-power or high-speed analog blocks, and analyse stability, offset, PSRR and thermal effects."
+      expert: "Create analog topologies or design methods with measured performance beyond published state of the art."
+    prerequisites: [ee.circuit-fundamentals]
+    sources:
+      - name: Microelectronic Circuits (Sedra, Smith)
+        kind: textbook
+      - name: Analog Integrated Circuit Design (Carusone, Johns, Martin)
+        kind: textbook
+
+  - id: ee.power-electronics
+    title: Power Electronics
+    levels:
+      basic: "Explain switching converters (buck, boost), duty cycle, ripple and the role of inductors and capacitors."
+      intermediate: "Design and test a DC-DC converter or inverter stage, select switches and magnetics, and measure efficiency and thermal rise."
+      advanced: "Design for EMC, transient response, isolation and fault tolerance; model losses and validate with measurement."
+      expert: "Develop converter topologies or control methods with peer-reviewed efficiency or density gains."
+    prerequisites: [ee.analog-electronics, ee.magnetics]
+    sources:
+      - name: Fundamentals of Power Electronics (Erickson, Maksimovic)
+        kind: textbook
+      - name: TI Power Supply Design resources
+        kind: reference
+        url: https://www.ti.com/power-management/overview.html
+
+  - id: ee.magnetics
+    title: Magnetics and Transformers
+    levels:
+      basic: "Explain magnetic flux, inductance, permeability and saturation, and compute an inductor from core geometry."
+      intermediate: "Design an inductor/transformer for a converter, select core material and wire, and measure core and copper loss."
+      advanced: "Optimise for loss, size and thermal limits, model parasitics, and design for high-frequency or high-isolation constraints."
+      expert: "Develop magnetic component designs or materials that set new performance benchmarks."
+    prerequisites: [ee.circuit-fundamentals]
+    sources:
+      - name: Fundamentals of Power Electronics (Erickson, Maksimovic) — magnetics
+        kind: textbook
+      - name: Magnetic Components for Power Electronics (Goldman)
+        kind: textbook
+
+  - id: ee.electric-machines
+    title: Electric Machines and Drives
+    levels:
+      basic: "Explain how DC and induction motors produce torque, and read a motor datasheet (torque, current, speed)."
+      intermediate: "Select a motor and drive for a load, implement basic speed/current control, and measure torque-speed behaviour."
+      advanced: "Design field-oriented control, model losses and thermal limits, and tune a drive for efficiency and dynamic response."
+      expert: "Contribute new machine designs or control strategies with measured efficiency or power-density improvements."
+    prerequisites: [ee.magnetics, ee.power-electronics]
+    sources:
+      - name: Electric Machinery (Fitzgerald, Kingsley, Umans)
+        kind: textbook
+      - name: Modern Power Electronics and AC Drives (Bose)
+        kind: textbook
+
+  - id: ee.measurement
+    title: Measurement and Instrumentation
+    levels:
+      basic: "Use a multimeter, oscilloscope and power supply correctly, and record a measurement with units and uncertainty."
+      intermediate: "Design a measurement setup with correct probing, grounding and filtering; quantify noise, offset and bandwidth limits."
+      advanced: "Design sensor conditioning and calibration chains, and validate against a reference standard with an uncertainty budget."
+      expert: "Develop instrumentation or metrology methods adopted as a reference by others."
+    prerequisites: [ee.circuit-fundamentals]
+    sources:
+      - name: The Art of Electronics (Horowitz, Hill) — measurement chapters
+        kind: textbook
+      - name: NIST calibration and uncertainty guidance (GUM)
+        kind: standard
+
+  - id: ee.electrical-safety
+    title: Electrical Safety
+    levels:
+      basic: "Identify shock, arc-flash and thermal hazards, and explain earthing, fuses, isolation and lock-out/tag-out."
+      intermediate: "Work safely on low-voltage systems, select protective devices, and follow a documented energised-work procedure."
+      advanced: "Perform arc-flash and fault-current analysis, design protective coordination, and audit a facility against a standard."
+      expert: "Contribute to safety standards or forensic methods, and demonstrate reduced incident risk with evidence."
+    prerequisites: [ee.circuit-fundamentals, ee.power-electronics]
+    sources:
+      - name: NFPA 70E — Standard for Electrical Safety in the Workplace
+        kind: standard
+      - name: IEEE 1584 — Guide for Performing Arc-Flash Hazard Calculations
+        kind: standard

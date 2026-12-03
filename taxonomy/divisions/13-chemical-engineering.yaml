@@ -1,0 +1,121 @@
+division: 13
+slug: chemical-engineering
+title: Chemical Engineering
+summary: >
+  Turning chemistry into production at scale: balances, reaction engineering,
+  transport, separations, process control, safety and scale-up. The central
+  skill is predicting whether a process will still work when it is a thousand
+  times larger and someone else is operating it.
+
+subdomains:
+  - id: chem.mass-energy-balances
+    title: Mass and Energy Balances
+    levels:
+      basic: "Apply conservation of mass and energy to steady-state unit operations, and convert units and compositions correctly."
+      intermediate: "Solve recycle, purge and bypass balances, and build an energy balance with heats of reaction and phase change."
+      advanced: "Close balances on an entire process with uncertainty, and use them to diagnose plant data inconsistencies."
+      expert: "Develop balance methods or reconciliation techniques adopted in process design or operations."
+    prerequisites: [mech.thermodynamics]
+    sources:
+      - name: Elementary Principles of Chemical Processes (Felder, Rousseau)
+        kind: textbook
+      - name: Basic Principles and Calculations in Chemical Engineering (Himmelblau)
+        kind: textbook
+
+  - id: chem.reaction-engineering
+    title: Reaction Engineering
+    levels:
+      basic: "Explain reaction rate, order, conversion, selectivity and the difference between batch and continuous reactors."
+      intermediate: "Size CSTR/PFR reactors from kinetic data, account for heat effects, and test a rate law against experiment."
+      advanced: "Design for selectivity, catalyst deactivation and non-isothermal stability; model transport-limited reactions."
+      expert: "Develop kinetic models or reactor designs with measured yield or selectivity improvements."
+    prerequisites: [chem.mass-energy-balances, chem.thermodynamics]
+    sources:
+      - name: Elements of Chemical Reaction Engineering (Fogler)
+        kind: textbook
+      - name: Chemical Reactor Analysis and Design (Froment, Bischoff, De Wilde)
+        kind: textbook
+
+  - id: chem.thermodynamics
+    title: Chemical Thermodynamics
+    levels:
+      basic: "Explain enthalpy, entropy, Gibbs free energy and phase equilibrium qualitatively, and read a phase diagram."
+      intermediate: "Compute equilibrium compositions and activity coefficients, and use an equation of state within its validity."
+      advanced: "Model non-ideal mixtures, chemical equilibrium at high pressure, and phase behaviour for process design."
+      expert: "Develop thermodynamic models or measurements that improve prediction of real mixtures."
+    prerequisites: [xd.applied-physics]
+    sources:
+      - name: Introduction to Chemical Engineering Thermodynamics (Smith, Van Ness, Abbott)
+        kind: textbook
+      - name: Molecular Thermodynamics of Fluid-Phase Equilibria (Prausnitz et al.)
+        kind: textbook
+
+  - id: chem.transport-phenomena
+    title: Transport Phenomena
+    levels:
+      basic: "Explain diffusion, conduction, convection and the analogy between momentum, heat and mass transfer."
+      intermediate: "Solve 1D transport problems, estimate transfer coefficients, and size a heat exchanger or packed bed."
+      advanced: "Solve coupled multi-dimensional transport with reaction, and validate against experiment or CFD."
+      expert: "Develop transport models or correlations adopted for a class of systems, with measured accuracy."
+    prerequisites: [mech.fluid-mechanics, chem.thermodynamics]
+    sources:
+      - name: Transport Phenomena (Bird, Stewart, Lightfoot)
+        kind: textbook
+      - name: Heat Transfer (Incropera et al.) — chemical process context
+        kind: textbook
+
+  - id: chem.separations
+    title: Separation Processes
+    levels:
+      basic: "Explain distillation, absorption, extraction and drying, and compute a simple stage or theoretical plate count."
+      intermediate: "Design a distillation column with McCabe-Thiele or rigorous simulation, and select a separation route for a mixture."
+      advanced: "Optimise a separation train for energy and cost, handle azeotropes, and design membrane or adsorption processes."
+      expert: "Develop separation schemes or intensification methods with measured energy or purity gains."
+    prerequisites: [chem.thermodynamics, chem.transport-phenomena]
+    sources:
+      - name: Separation Process Principles (Seader, Henley, Roper)
+        kind: textbook
+      - name: Perry's Chemical Engineers' Handbook — distillation
+        kind: reference
+
+  - id: chem.process-control
+    title: Process Control
+    levels:
+      basic: "Explain feedback, setpoint, error and PID, and tune a loop on a simulated process."
+      intermediate: "Design cascade and feedforward control, identify a process model from step tests, and evaluate loop stability."
+      advanced: "Design plant-wide control and model predictive control, and handle dead time, interaction and constraint handling."
+      expert: "Develop control strategies or identification methods with measured plant performance improvement."
+    prerequisites: [res.statistics, sys.linux-administration]
+    sources:
+      - name: Process Dynamics and Control (Seborg, Edgar, Mellichamp)
+        kind: textbook
+      - name: Chemical Process Control (Stephanopoulos)
+        kind: textbook
+
+  - id: chem.process-safety
+    title: Process Safety
+    levels:
+      basic: "Identify flammability, toxicity, reactivity and pressure hazards, and explain relief and isolation."
+      intermediate: "Run a HAZOP on a simple process, size a relief device, and read an MSDS/SDS critically."
+      advanced: "Lead layer-of-protection analysis, model consequence and frequency, and design inherently safer processes."
+      expert: "Develop safety methods or incident-analysis techniques accepted by regulators or industry."
+    prerequisites: [chem.mass-energy-balances, ee.electrical-safety]
+    sources:
+      - name: "Chemical Process Safety: Fundamentals with Applications (Crowl, Louvar)"
+        kind: textbook
+      - name: "IEC 61511 — Functional safety: safety instrumented systems"
+        kind: standard
+
+  - id: chem.scale-up
+    title: Scale-Up and Process Design
+    levels:
+      basic: "Explain why mixing, heat removal and residence time change with scale, and list the main scale-up risks."
+      intermediate: "Produce a process flow diagram and mass/energy balance for a pilot unit, and identify critical scale-up parameters."
+      advanced: "Design a pilot-to-plant scale-up with dimensional analysis and validated mixing/heat-transfer models."
+      expert: "Deliver a scale-up that meets throughput, purity and safety targets, with published methodology."
+    prerequisites: [chem.reaction-engineering, chem.separations]
+    sources:
+      - name: Chemical Engineering Design (Towler, Sinnott)
+        kind: textbook
+      - name: Analysis, Synthesis, and Design of Chemical Processes (Turton et al.)
+        kind: textbook

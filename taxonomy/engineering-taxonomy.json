@@ -1,0 +1,3661 @@
+{
+  "schema": "esr-taxonomy/1",
+  "stats": {
+    "divisions": 19,
+    "subdomains": 146,
+    "competencies": 584,
+    "sources": 292,
+    "prerequisite_edges": 218,
+    "expert_competencies": 146
+  },
+  "levels": [
+    "basic",
+    "intermediate",
+    "advanced",
+    "expert"
+  ],
+  "divisions": [
+    {
+      "division": 1,
+      "slug": "computer-science",
+      "title": "Computer Science",
+      "summary": "The theory and practice of computation: how problems are modelled, which algorithms and data structures solve them within which resource bounds, and what can and cannot be computed efficiently. This division supplies the mathematical spine that software, systems, AI and hardware all depend on.",
+      "subdomains": [
+        {
+          "id": "cs.algorithms",
+          "title": "Algorithms",
+          "levels": {
+            "basic": "Trace and implement core algorithms (linear/binary search, sorting, traversal, recursion) and state their time and space complexity in Big-O.",
+            "intermediate": "Select and adapt algorithms for a stated problem, prove correctness on edge cases, and justify the complexity trade-off against a simpler alternative.",
+            "advanced": "Design problem-specific algorithms and data structures, prove asymptotic bounds, and analyse worst-case and amortised behaviour under production constraints.",
+            "expert": "Publish new algorithmic techniques or lower bounds with proofs and reproducible experimental evaluation against the best known methods."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics",
+            "cs.data-structures"
+          ],
+          "sources": [
+            {
+              "name": "CLRS, Introduction to Algorithms (4th ed.)",
+              "kind": "textbook"
+            },
+            {
+              "name": "MIT OCW 6.006 Introduction to Algorithms",
+              "kind": "course"
+            }
+          ]
+        },
+        {
+          "id": "cs.data-structures",
+          "title": "Data Structures",
+          "levels": {
+            "basic": "Implement arrays, linked lists, stacks, queues, hash tables and binary trees, and choose one for a simple task.",
+            "intermediate": "Implement balanced trees, heaps, tries and graphs, reason about locality and cache behaviour, and measure the real cost of an operation.",
+            "advanced": "Design concurrent, persistent or cache-oblivious structures, and justify invariants and failure behaviour under real workloads.",
+            "expert": "Invent new structures or prove lower bounds for dynamic operations, validated by implementation and benchmark."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics"
+          ],
+          "sources": [
+            {
+              "name": "Open Data Structures (Morin)",
+              "kind": "open-textbook",
+              "url": "https://opendatastructures.org/"
+            },
+            {
+              "name": "MIT OCW 6.006 Introduction to Algorithms",
+              "kind": "course"
+            }
+          ]
+        },
+        {
+          "id": "cs.discrete-mathematics",
+          "title": "Discrete Mathematics",
+          "levels": {
+            "basic": "Use sets, relations, functions, propositional logic, proof by induction and basic counting correctly.",
+            "intermediate": "Apply graph theory, recurrences, generating functions and modular arithmetic to model concrete engineering problems.",
+            "advanced": "Build rigorous proofs of combinatorial bounds, probabilistic arguments and algebraic structures used in cryptography and verification.",
+            "expert": "Contribute new combinatorial or algebraic results, or apply them to establish previously unknown limits of a computational method."
+          },
+          "prerequisites": [],
+          "sources": [
+            {
+              "name": "Mathematics for Computer Science (Lehman, Leighton, Meyer)",
+              "kind": "open-textbook",
+              "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+            },
+            {
+              "name": "Concrete Mathematics (Graham, Knuth, Patashnik)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "cs.complexity-theory",
+          "title": "Complexity Theory",
+          "levels": {
+            "basic": "Distinguish P, NP, NP-complete and undecidable problems and explain what a reduction demonstrates.",
+            "intermediate": "Construct polynomial-time reductions, classify a new problem, and recognise when approximation or heuristics are the honest answer.",
+            "advanced": "Work with parameterised, average-case and communication complexity, and use hardness results to rule out architectures before building them.",
+            "expert": "Prove new separations, tight bounds or unconditional lower bounds, or resolve an open problem in the field."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to the Theory of Computation (Sipser)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Computational Complexity: A Modern Approach (Arora, Barak)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "cs.programming-languages",
+          "title": "Programming Languages",
+          "levels": {
+            "basic": "Read and write idiomatic code in at least two paradigms, and explain static vs dynamic typing, scope and memory ownership.",
+            "intermediate": "Implement a parser, interpreter or type checker for a small language, and justify language design choices against use cases.",
+            "advanced": "Design type systems or IRs, reason about semantics and soundness, and evaluate language/runtime trade-offs for a production domain.",
+            "expert": "Create a language, formal semantics or verification technique adopted beyond a toy, with proofs or measured productivity gains."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics"
+          ],
+          "sources": [
+            {
+              "name": "Crafting Interpreters (Nystrom)",
+              "kind": "open-textbook",
+              "url": "https://craftinginterpreters.com/"
+            },
+            {
+              "name": "Types and Programming Languages (Pierce)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "cs.concurrency",
+          "title": "Concurrency and Parallelism",
+          "levels": {
+            "basic": "Explain threads, processes, races, deadlock and atomicity, and use a mutex or channel correctly in a small program.",
+            "intermediate": "Build a correct producer/consumer or worker pool, reason about memory ordering, and test for races under load.",
+            "advanced": "Design lock-free or wait-free structures, prove linearisability, and diagnose contention and false sharing on real hardware.",
+            "expert": "Develop new concurrency models or verification tools, demonstrated on systems where existing approaches fail."
+          },
+          "prerequisites": [
+            "cs.data-structures"
+          ],
+          "sources": [
+            {
+              "name": "The Art of Multiprocessor Programming (Herlihy, Shavit)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Java Concurrency in Practice (Goetz et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "cs.cryptography",
+          "title": "Cryptography",
+          "levels": {
+            "basic": "Explain hashing, symmetric/asymmetric encryption, signatures and MACs, and use a vetted library without inventing primitives.",
+            "intermediate": "Apply authenticated encryption, key derivation, TLS and signature verification correctly, and identify common misuse.",
+            "advanced": "Analyse protocols for replay, downgrade and side-channel weaknesses, and design threat models for a real system.",
+            "expert": "Prove security of a construction, break a deployed scheme, or contribute a primitive or protocol with peer-reviewed analysis."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics",
+            "cs.complexity-theory"
+          ],
+          "sources": [
+            {
+              "name": "Serious Cryptography (Aumasson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "NIST FIPS 140-3 and SP 800-57",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 2,
+      "slug": "software-engineering",
+      "title": "Software Engineering",
+      "summary": "Building software that other people can change safely: architecture, design, testing, debugging, version control, API contracts, security and delivery. The discipline is defined by evidence \u2014 a change is done when a check proves it, not when it compiles.",
+      "subdomains": [
+        {
+          "id": "se.architecture",
+          "title": "Software Architecture",
+          "levels": {
+            "basic": "Separate concerns into modules with clear responsibilities and explain coupling and cohesion in a small codebase.",
+            "intermediate": "Design a layered or modular system with documented boundaries, data ownership and failure behaviour, and defend it in review.",
+            "advanced": "Make architectural trade-offs under real constraints (latency, cost, team topology, migration risk) and record decisions as ADRs.",
+            "expert": "Define architectures that survive scale and organisational change, or publish an evaluated pattern with measured outcomes."
+          },
+          "prerequisites": [
+            "cs.data-structures",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Software Architecture (Richards, Ford)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Documenting Architecture Decisions (Nygard)",
+              "kind": "article"
+            }
+          ]
+        },
+        {
+          "id": "se.design-patterns",
+          "title": "Design and Code Quality",
+          "levels": {
+            "basic": "Apply naming, small functions, error handling and the single-responsibility principle to new code.",
+            "intermediate": "Refactor duplicated or tangled code safely behind tests, and choose patterns only where they remove a demonstrated pressure.",
+            "advanced": "Set code-quality standards for a team, design extension points, and remove accidental complexity without breaking consumers.",
+            "expert": "Develop new design techniques or empirically show which practices reduce defect and change cost in a given context."
+          },
+          "prerequisites": [
+            "se.architecture"
+          ],
+          "sources": [
+            {
+              "name": "A Philosophy of Software Design (Ousterhout)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Refactoring (Fowler, 2nd ed.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "se.testing",
+          "title": "Testing and Verification",
+          "levels": {
+            "basic": "Write unit tests with arrange/act/assert, cover edge cases, and run them in CI.",
+            "intermediate": "Design a test pyramid with integration and end-to-end layers, isolate flaky sources, and use coverage as a signal rather than a goal.",
+            "advanced": "Design property-based, mutation and performance tests, and decide what not to test based on risk and cost.",
+            "expert": "Develop testing methods or tooling that find real defects in production-scale systems, with measured detection rates."
+          },
+          "prerequisites": [
+            "se.design-patterns"
+          ],
+          "sources": [
+            {
+              "name": "The Art of Software Testing (Myers, Sandler, Badgett)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Google Testing Blog \u2014 test sizes and the test pyramid",
+              "kind": "article"
+            }
+          ]
+        },
+        {
+          "id": "se.debugging",
+          "title": "Debugging and Diagnosis",
+          "levels": {
+            "basic": "Read a stack trace, reproduce a bug reliably, and use logging or a debugger to locate the failing line.",
+            "intermediate": "Form and falsify hypotheses systematically, bisect regressions, and isolate environment, data and concurrency causes.",
+            "advanced": "Diagnose production incidents from partial evidence (metrics, traces, profiles), and design observability that shortens time-to-cause.",
+            "expert": "Create debugging methodologies or tooling that materially reduce mean time to resolution across teams."
+          },
+          "prerequisites": [
+            "se.testing"
+          ],
+          "sources": [
+            {
+              "name": "Debugging (Agans)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Google SRE Book \u2014 effective troubleshooting",
+              "kind": "open-book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ]
+        },
+        {
+          "id": "se.version-control",
+          "title": "Version Control and Collaboration",
+          "levels": {
+            "basic": "Commit coherent changes, write useful messages, branch and merge without losing work.",
+            "intermediate": "Rebase and resolve conflicts deliberately, review diffs for correctness and scope, and keep history bisectable.",
+            "advanced": "Design branching and release strategies for a team, recover from history mistakes safely, and automate policy checks.",
+            "expert": "Build tooling or workflows adopted across projects that measurably reduce integration failures."
+          },
+          "prerequisites": [],
+          "sources": [
+            {
+              "name": "Pro Git (Chacon, Straub)",
+              "kind": "open-book",
+              "url": "https://git-scm.com/book/en/v2"
+            },
+            {
+              "name": "Conventional Commits specification",
+              "kind": "standard",
+              "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+            }
+          ]
+        },
+        {
+          "id": "se.api-design",
+          "title": "API and Interface Design",
+          "levels": {
+            "basic": "Expose a function or endpoint with clear inputs, outputs and error cases, and validate untrusted input.",
+            "intermediate": "Design a versioned REST or RPC interface with consistent errors, pagination and idempotency, and write a usable reference.",
+            "advanced": "Design contracts for backward compatibility and evolution, choose sync vs async boundaries, and model failure and rate limits explicitly.",
+            "expert": "Define interface standards adopted beyond one product, with measured developer-experience and reliability outcomes."
+          },
+          "prerequisites": [
+            "se.architecture"
+          ],
+          "sources": [
+            {
+              "name": "Google API Design Guide",
+              "kind": "guide",
+              "url": "https://cloud.google.com/apis/design"
+            },
+            {
+              "name": "Stripe API reference \u2014 idempotency and error design",
+              "kind": "reference",
+              "url": "https://docs.stripe.com/api"
+            }
+          ]
+        },
+        {
+          "id": "se.application-security",
+          "title": "Application Security",
+          "levels": {
+            "basic": "Avoid injection, XSS and hard-coded secrets; hash passwords with a modern KDF and validate input at trust boundaries.",
+            "intermediate": "Threat-model a feature, apply authentication/authorisation correctly, and handle dependency and supply-chain risk.",
+            "advanced": "Design secure multi-tenant systems, audit for authorisation bypass and injection at depth, and run a vulnerability response process.",
+            "expert": "Find and responsibly disclose novel classes of vulnerability, or build security tooling with measured detection impact."
+          },
+          "prerequisites": [
+            "se.api-design",
+            "cs.cryptography"
+          ],
+          "sources": [
+            {
+              "name": "OWASP Application Security Verification Standard",
+              "kind": "standard",
+              "url": "https://owasp.org/www-project-application-security-verification-standard/"
+            },
+            {
+              "name": "OWASP Top 10",
+              "kind": "standard",
+              "url": "https://owasp.org/www-project-top-ten/"
+            }
+          ]
+        },
+        {
+          "id": "se.delivery-devops",
+          "title": "Delivery and Operations",
+          "levels": {
+            "basic": "Build reproducibly, run the test suite in CI, and deploy a change with a documented rollback.",
+            "intermediate": "Automate build/test/deploy pipelines, manage configuration and secrets, and instrument logs, metrics and health checks.",
+            "advanced": "Design progressive delivery (canaries, feature flags), capacity and failure-domain strategy, and measurable SLOs.",
+            "expert": "Define delivery platforms or reliability practices that change how an organisation ships, with measured lead time and error-budget outcomes."
+          },
+          "prerequisites": [
+            "se.testing",
+            "se.version-control"
+          ],
+          "sources": [
+            {
+              "name": "Accelerate (Forsgren, Humble, Kim)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Google SRE Workbook \u2014 SLOs and error budgets",
+              "kind": "open-book",
+              "url": "https://sre.google/workbook/table-of-contents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 3,
+      "slug": "ai-machine-learning",
+      "title": "AI and Machine Learning",
+      "summary": "Systems that improve from data or experience: the mathematics that makes learning possible, the model families, the evaluation that keeps claims honest, and the operations that keep them running. Emphasis on measured generalisation, not benchmark theatre.",
+      "subdomains": [
+        {
+          "id": "ai.math-foundations",
+          "title": "Mathematical Foundations",
+          "levels": {
+            "basic": "Use vectors, matrices, derivatives and probability distributions to describe a model and compute a simple gradient.",
+            "intermediate": "Derive backpropagation for a feed-forward network, apply Bayes' rule and maximum likelihood, and reason about variance and bias.",
+            "advanced": "Work with measure-theoretic probability, information theory, optimisation convergence and the linear algebra of attention.",
+            "expert": "Develop new theoretical tools or prove properties (generalisation bounds, convergence, identifiability) that change practice."
+          },
+          "prerequisites": [
+            "cs.discrete-mathematics"
+          ],
+          "sources": [
+            {
+              "name": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+              "kind": "open-textbook",
+              "url": "https://mml-book.github.io/"
+            },
+            {
+              "name": "Deep Learning (Goodfellow, Bengio, Courville) \u2014 Part I",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ai.classical-ml",
+          "title": "Classical Machine Learning",
+          "levels": {
+            "basic": "Train and evaluate linear/logistic regression, decision trees and k-NN, and explain overfitting and a train/test split.",
+            "intermediate": "Build a leakage-free pipeline with cross-validation, class imbalance handling and the right metric for the task.",
+            "advanced": "Choose and tune ensembles, calibrate probabilities, and diagnose failures from learning curves and error slices.",
+            "expert": "Contribute new estimators or evaluation methods, or show a rigorous result about when a family of methods fails."
+          },
+          "prerequisites": [
+            "ai.math-foundations"
+          ],
+          "sources": [
+            {
+              "name": "The Elements of Statistical Learning (Hastie, Tibshirani, Friedman)",
+              "kind": "textbook"
+            },
+            {
+              "name": "scikit-learn user guide",
+              "kind": "documentation",
+              "url": "https://scikit-learn.org/stable/user_guide.html"
+            }
+          ]
+        },
+        {
+          "id": "ai.deep-learning",
+          "title": "Deep Learning",
+          "levels": {
+            "basic": "Implement a small network from scratch, train it with SGD, and explain epochs, batches, loss and activation functions.",
+            "intermediate": "Build and train CNNs/RNNs/transformers with regularisation, mixed precision and correct data augmentation, and read learning curves.",
+            "advanced": "Design architectures and training regimes for a constrained budget, diagnose instability, and reason about scaling laws and compute trade-offs.",
+            "expert": "Propose new architectures, objectives or training methods that improve measured capability, with ablations and released code."
+          },
+          "prerequisites": [
+            "ai.math-foundations",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Deep Learning (Goodfellow, Bengio, Courville)",
+              "kind": "textbook"
+            },
+            {
+              "name": "nanoGPT (Karpathy) \u2014 minimal GPT training reference",
+              "kind": "repository",
+              "url": "https://github.com/karpathy/nanoGPT"
+            }
+          ]
+        },
+        {
+          "id": "ai.nlp-llms",
+          "title": "NLP and Large Language Models",
+          "levels": {
+            "basic": "Explain tokenisation, embeddings, attention and next-token prediction, and call a hosted or local model safely.",
+            "intermediate": "Fine-tune or prompt a model for a task, build retrieval augmentation, and evaluate outputs with task-specific metrics and human review.",
+            "advanced": "Design training/fine-tuning pipelines (LoRA, preference optimisation), control hallucination and cost, and evaluate robustness and safety.",
+            "expert": "Advance the field through new objectives, architectures, evaluation methods or interpretability results that replicate."
+          },
+          "prerequisites": [
+            "ai.deep-learning"
+          ],
+          "sources": [
+            {
+              "name": "Attention Is All You Need (Vaswani et al.)",
+              "kind": "paper"
+            },
+            {
+              "name": "Hugging Face Transformers documentation",
+              "kind": "documentation",
+              "url": "https://huggingface.co/docs/transformers"
+            }
+          ]
+        },
+        {
+          "id": "ai.computer-vision",
+          "title": "Computer Vision",
+          "levels": {
+            "basic": "Load and preprocess images, train a small classifier, and explain convolution, pooling and augmentation.",
+            "intermediate": "Build detection/segmentation pipelines with transfer learning, handle domain shift, and evaluate with the correct IoU/mAP metrics.",
+            "advanced": "Design real-time or embedded vision systems under latency/power budgets, and diagnose failure modes with slice analysis.",
+            "expert": "Create new architectures, self-supervised objectives or evaluation benchmarks that are adopted by others."
+          },
+          "prerequisites": [
+            "ai.deep-learning"
+          ],
+          "sources": [
+            {
+              "name": "Deep Learning for Vision Systems (Elgendy)",
+              "kind": "textbook"
+            },
+            {
+              "name": "torchvision reference examples",
+              "kind": "repository",
+              "url": "https://github.com/pytorch/vision"
+            }
+          ]
+        },
+        {
+          "id": "ai.reinforcement-learning",
+          "title": "Reinforcement Learning",
+          "levels": {
+            "basic": "Explain states, actions, rewards, policies and value functions, and run a tabular Q-learning agent on a small environment.",
+            "intermediate": "Implement policy-gradient and actor-critic methods, tune exploration and reward shaping, and evaluate with multiple seeds.",
+            "advanced": "Design training for continuous control or sparse rewards, handle sim-to-real and distribution shift, and report variance honestly.",
+            "expert": "Produce new algorithms or benchmarks, or demonstrate a capability previously out of reach in a real environment."
+          },
+          "prerequisites": [
+            "ai.math-foundations",
+            "ai.deep-learning"
+          ],
+          "sources": [
+            {
+              "name": "Reinforcement Learning: An Introduction (Sutton, Barto)",
+              "kind": "open-textbook",
+              "url": "http://incompleteideas.net/book/the-book-2nd.html"
+            },
+            {
+              "name": "Spinning Up in Deep RL (OpenAI)",
+              "kind": "course",
+              "url": "https://spinningup.openai.com/"
+            }
+          ]
+        },
+        {
+          "id": "ai.agents",
+          "title": "Agents and Tool Use",
+          "levels": {
+            "basic": "Explain the loop of observation, reasoning, action and verification, and run a tool-calling agent with bounded steps.",
+            "intermediate": "Design tool schemas, context management and retries, and evaluate task success rate rather than response quality in isolation.",
+            "advanced": "Design multi-step autonomous systems with sandboxing, budgets, memory and independent verification gates; measure cost per successful task.",
+            "expert": "Define new agent architectures or evaluation methods whose gains survive adversarial and production conditions."
+          },
+          "prerequisites": [
+            "ai.nlp-llms",
+            "se.testing"
+          ],
+          "sources": [
+            {
+              "name": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "kind": "paper"
+            },
+            {
+              "name": "Anthropic, Building effective agents",
+              "kind": "article",
+              "url": "https://www.anthropic.com/research/building-effective-agents"
+            }
+          ]
+        },
+        {
+          "id": "ai.mlops",
+          "title": "MLOps and Model Operations",
+          "levels": {
+            "basic": "Version data and code, log experiments, and serve a trained model behind a health-checked endpoint.",
+            "intermediate": "Build reproducible training pipelines, model registries and monitored deployments with drift detection.",
+            "advanced": "Design retraining, evaluation gates and rollback for production models, and control inference cost and latency under load.",
+            "expert": "Define platform practices or tooling that measurably improve reliability and iteration speed across model teams."
+          },
+          "prerequisites": [
+            "ai.classical-ml",
+            "se.delivery-devops"
+          ],
+          "sources": [
+            {
+              "name": "Designing Machine Learning Systems (Huyen)",
+              "kind": "textbook"
+            },
+            {
+              "name": "MLflow documentation",
+              "kind": "documentation",
+              "url": "https://mlflow.org/docs/latest/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 4,
+      "slug": "data-engineering",
+      "title": "Data Engineering",
+      "summary": "Moving and shaping data so it can be trusted: modelling, storage engines, batch and streaming pipelines, distribution, quality and governance. The output is not a dataset, it is a contract that downstream systems can rely on.",
+      "subdomains": [
+        {
+          "id": "de.relational-modeling",
+          "title": "Relational Modelling",
+          "levels": {
+            "basic": "Create normalised tables with keys and constraints, and explain one-to-many and many-to-many relationships.",
+            "intermediate": "Model a domain with normalisation and deliberate denormalisation, and protect correctness with constraints and transactions.",
+            "advanced": "Design schemas for evolution and multi-tenant scale, choose indexing and partitioning strategies, and reason about isolation levels.",
+            "expert": "Develop modelling methods or storage designs that resolve real scale or consistency problems, with measured outcomes."
+          },
+          "prerequisites": [
+            "cs.data-structures"
+          ],
+          "sources": [
+            {
+              "name": "Database Design and Relational Theory (Date)",
+              "kind": "textbook"
+            },
+            {
+              "name": "PostgreSQL documentation \u2014 data model and concurrency",
+              "kind": "documentation",
+              "url": "https://www.postgresql.org/docs/current/"
+            }
+          ]
+        },
+        {
+          "id": "de.sql-querying",
+          "title": "SQL and Analytical Querying",
+          "levels": {
+            "basic": "Write joins, aggregates, subqueries and window functions, and explain what a query returns.",
+            "intermediate": "Read an execution plan, add the right index, and rewrite a slow query with measured before/after latency.",
+            "advanced": "Design analytical schemas (star/snowflake), control cardinality and skew, and tune for warehouse-scale cost.",
+            "expert": "Develop query-optimisation techniques or modelling patterns adopted across an organisation's data platform."
+          },
+          "prerequisites": [
+            "de.relational-modeling"
+          ],
+          "sources": [
+            {
+              "name": "SQL Performance Explained (Winand)",
+              "kind": "textbook"
+            },
+            {
+              "name": "PostgreSQL documentation \u2014 query planning",
+              "kind": "documentation",
+              "url": "https://www.postgresql.org/docs/current/using-explain.html"
+            }
+          ]
+        },
+        {
+          "id": "de.storage-engines",
+          "title": "Storage Engines and File Formats",
+          "levels": {
+            "basic": "Distinguish row vs columnar storage and choose a format (CSV, JSON, Parquet) for a task.",
+            "intermediate": "Use Parquet/ORC with partitioning and compression effectively, and explain B-trees vs LSM-trees and their write amplification.",
+            "advanced": "Design tiered storage and compaction strategies, reason about durability and cost, and evaluate engine choices with measurements.",
+            "expert": "Create storage formats, index structures or engines with demonstrated advantages over established designs."
+          },
+          "prerequisites": [
+            "de.relational-modeling",
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Designing Data-Intensive Applications (Kleppmann) \u2014 storage chapters",
+              "kind": "textbook"
+            },
+            {
+              "name": "Apache Parquet documentation",
+              "kind": "documentation",
+              "url": "https://parquet.apache.org/docs/"
+            }
+          ]
+        },
+        {
+          "id": "de.pipelines-etl",
+          "title": "Batch Pipelines and Orchestration",
+          "levels": {
+            "basic": "Write an idempotent script that extracts, transforms and loads data on a schedule.",
+            "intermediate": "Build a dependency-aware pipeline with retries, backfills and data-quality checks, and make reruns safe.",
+            "advanced": "Design orchestration for many pipelines: lineage, SLAs, partial failure, and cost control; choose batch vs micro-batch deliberately.",
+            "expert": "Define pipeline architectures or frameworks that improve reliability and developer throughput with measured evidence."
+          },
+          "prerequisites": [
+            "de.sql-querying"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Data Engineering (Reis, Housley)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Apache Airflow documentation",
+              "kind": "documentation",
+              "url": "https://airflow.apache.org/docs/"
+            }
+          ]
+        },
+        {
+          "id": "de.streaming",
+          "title": "Streaming and Event Processing",
+          "levels": {
+            "basic": "Explain topics, partitions, offsets and at-least-once delivery, and consume a stream with a simple handler.",
+            "intermediate": "Build an idempotent consumer with schema validation, offset management and consumer-group scaling.",
+            "advanced": "Design exactly-once or effectively-once pipelines, handle late/out-of-order events with watermarks, and plan for replay.",
+            "expert": "Develop streaming semantics or tooling that solve real ordering/duplication problems at scale, with measured results."
+          },
+          "prerequisites": [
+            "de.pipelines-etl",
+            "cs.concurrency"
+          ],
+          "sources": [
+            {
+              "name": "Designing Data-Intensive Applications (Kleppmann) \u2014 stream processing",
+              "kind": "textbook"
+            },
+            {
+              "name": "Apache Kafka documentation",
+              "kind": "documentation",
+              "url": "https://kafka.apache.org/documentation/"
+            }
+          ]
+        },
+        {
+          "id": "de.distributed-data",
+          "title": "Distributed Data Systems",
+          "levels": {
+            "basic": "Explain replication, partitioning and the CAP trade-off in concrete terms.",
+            "intermediate": "Operate a replicated store, reason about quorum reads/writes and conflict resolution, and test failover.",
+            "advanced": "Design for consistency, partition tolerance and multi-region latency; diagnose split-brain and stale-read incidents.",
+            "expert": "Propose consensus, replication or sharding designs, or publish an evaluation that changes how systems are built."
+          },
+          "prerequisites": [
+            "de.storage-engines",
+            "sys.networking"
+          ],
+          "sources": [
+            {
+              "name": "Designing Data-Intensive Applications (Kleppmann)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Raft paper \u2014 In Search of an Understandable Consensus Algorithm",
+              "kind": "paper"
+            }
+          ]
+        },
+        {
+          "id": "de.data-quality-governance",
+          "title": "Data Quality and Governance",
+          "levels": {
+            "basic": "Define freshness, completeness and uniqueness checks, and fail a pipeline when they break.",
+            "intermediate": "Instrument pipeline tests and lineage, classify sensitive data, and apply retention and access policy.",
+            "advanced": "Design organisation-wide quality contracts, incident response for bad data, and privacy-preserving access controls.",
+            "expert": "Develop governance or quality frameworks adopted beyond one company, with auditable evidence."
+          },
+          "prerequisites": [
+            "de.pipelines-etl",
+            "se.application-security"
+          ],
+          "sources": [
+            {
+              "name": "Data Quality: The Accuracy Dimension (Olson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "GDPR and India DPDP Act \u2014 data-handling obligations",
+              "kind": "regulation"
+            }
+          ]
+        },
+        {
+          "id": "de.analytics-modeling",
+          "title": "Analytics Modelling and Metrics",
+          "levels": {
+            "basic": "Write correct aggregations and distinguish additive, semi-additive and non-additive measures.",
+            "intermediate": "Design a star schema and a metric layer with tested definitions, and reconcile dashboards against source data.",
+            "advanced": "Design experiment analysis and cohort/retention models, handle seasonality, and prevent metric drift across teams.",
+            "expert": "Define measurement frameworks or causal methods that change decisions, with defensible statistical evidence."
+          },
+          "prerequisites": [
+            "de.sql-querying",
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "The Data Warehouse Toolkit (Kimball, Ross)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)",
+              "kind": "textbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 5,
+      "slug": "systems-engineering",
+      "title": "Systems Engineering",
+      "summary": "The layer beneath applications: Linux, kernels, drivers, networking, compilers, virtualisation and performance. Systems work is judged by behaviour under load, failure and hardware that does not cooperate.",
+      "subdomains": [
+        {
+          "id": "sys.linux-administration",
+          "title": "Linux Administration",
+          "levels": {
+            "basic": "Navigate the filesystem, manage users, permissions and services, read logs, and install packages safely.",
+            "intermediate": "Configure networking, storage, systemd units and firewalling; troubleshoot boot and resource problems from evidence.",
+            "advanced": "Harden and automate fleets, reason about cgroups/namespaces and SELinux/AppArmor, and design for failure and recovery.",
+            "expert": "Contribute to distribution or platform engineering practices, or build tooling adopted at fleet scale."
+          },
+          "prerequisites": [
+            "cs.concurrency"
+          ],
+          "sources": [
+            {
+              "name": "Linux kernel documentation",
+              "kind": "documentation",
+              "url": "https://docs.kernel.org/"
+            },
+            {
+              "name": "UNIX and Linux System Administration Handbook (Nemeth et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "sys.kernel-development",
+          "title": "Kernel Development",
+          "levels": {
+            "basic": "Explain user vs kernel space, system calls, modules and the scheduler, and build the kernel from source.",
+            "intermediate": "Write and load a kernel module, use kernel APIs safely, and debug with dmesg, ftrace and dynamic debug.",
+            "advanced": "Modify scheduler, memory or filesystem paths with correctness and performance evidence; handle locking, RCU and preemption.",
+            "expert": "Land accepted upstream changes or publish kernel-level research that changes subsystem behaviour."
+          },
+          "prerequisites": [
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Linux Device Drivers (3rd ed., Corbet, Rubini, Kroah-Hartman)",
+              "kind": "open-book",
+              "url": "https://lwn.net/Kernel/LDD3/"
+            },
+            {
+              "name": "Linux kernel documentation \u2014 development process",
+              "kind": "documentation",
+              "url": "https://docs.kernel.org/process/development-process.html"
+            }
+          ]
+        },
+        {
+          "id": "sys.device-drivers",
+          "title": "Device Drivers and Hardware Interfaces",
+          "levels": {
+            "basic": "Explain memory-mapped I/O, interrupts and the driver model, and load a simple character driver.",
+            "intermediate": "Write a driver for a real peripheral using the correct subsystem (I2C, SPI, USB, PCI), with DMA and error handling.",
+            "advanced": "Handle concurrency, hotplug, power management and real-time constraints; diagnose with traces and hardware measurement.",
+            "expert": "Author upstream drivers or new subsystem abstractions adopted by maintainers."
+          },
+          "prerequisites": [
+            "sys.kernel-development",
+            "el.microcontrollers"
+          ],
+          "sources": [
+            {
+              "name": "Linux Device Drivers (3rd ed.)",
+              "kind": "open-book",
+              "url": "https://lwn.net/Kernel/LDD3/"
+            },
+            {
+              "name": "Linux kernel documentation \u2014 driver API",
+              "kind": "documentation",
+              "url": "https://docs.kernel.org/driver-api/"
+            }
+          ]
+        },
+        {
+          "id": "sys.networking",
+          "title": "Networking",
+          "levels": {
+            "basic": "Explain IP, TCP/UDP, DNS, NAT and ports, and debug connectivity with ping, dig, ss and tcpdump.",
+            "intermediate": "Design and secure a small network, configure routing/firewalls, and diagnose loss, latency and MTU problems from captures.",
+            "advanced": "Tune congestion control, analyse TLS and QUIC behaviour, and design for failure, QoS and high availability.",
+            "expert": "Contribute protocol implementations, congestion-control research or measurement studies that change deployed practice."
+          },
+          "prerequisites": [
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "TCP/IP Illustrated, Volume 1 (Stevens)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Computer Networking: A Top-Down Approach (Kurose, Ross)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "sys.compilers",
+          "title": "Compilers and Toolchains",
+          "levels": {
+            "basic": "Explain lexing, parsing, ASTs, IR and code generation, and build a working expression compiler.",
+            "intermediate": "Implement a typed front end and optimising back end for a small language, with tests and correct calling conventions.",
+            "advanced": "Design IRs, implement optimisation passes, and reason about register allocation, instruction selection and ABI stability.",
+            "expert": "Land upstream compiler changes (LLVM/GCC/Rust) or publish techniques with measured code-quality or performance gains."
+          },
+          "prerequisites": [
+            "cs.programming-languages",
+            "cs.data-structures"
+          ],
+          "sources": [
+            {
+              "name": "Engineering a Compiler (Cooper, Torczon)",
+              "kind": "textbook"
+            },
+            {
+              "name": "LLVM documentation \u2014 LangRef and writing an LLVM pass",
+              "kind": "documentation",
+              "url": "https://llvm.org/docs/"
+            }
+          ]
+        },
+        {
+          "id": "sys.virtualization",
+          "title": "Virtualisation and Emulation",
+          "levels": {
+            "basic": "Explain hypervisors, virtual machines versus containers, and create and manage a VM.",
+            "intermediate": "Configure CPU/memory/device passthrough, networking and storage for VMs, and measure isolation overhead.",
+            "advanced": "Design virtualisation for performance isolation and live migration, and reason about security boundaries and escape risks.",
+            "expert": "Develop new virtualisation mechanisms or significantly improve isolation/performance, with measured evidence."
+          },
+          "prerequisites": [
+            "sys.kernel-development"
+          ],
+          "sources": [
+            {
+              "name": "KVM documentation",
+              "kind": "documentation",
+              "url": "https://www.linux-kvm.org/page/Documents"
+            },
+            {
+              "name": "QEMU documentation",
+              "kind": "documentation",
+              "url": "https://www.qemu.org/docs/master/"
+            }
+          ]
+        },
+        {
+          "id": "sys.containers",
+          "title": "Containers and Orchestration",
+          "levels": {
+            "basic": "Build an image from a Dockerfile, run a container with volumes and ports, and read its logs.",
+            "intermediate": "Write minimal, reproducible multi-stage images, manage secrets and health checks, and run multi-service stacks.",
+            "advanced": "Design Kubernetes workloads with resource limits, autoscaling, and safe rollout; debug scheduling and networking failures.",
+            "expert": "Build runtime or orchestration tooling with measured improvements in density, startup or reliability."
+          },
+          "prerequisites": [
+            "sys.virtualization",
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Docker documentation",
+              "kind": "documentation",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "name": "Kubernetes documentation",
+              "kind": "documentation",
+              "url": "https://kubernetes.io/docs/home/"
+            }
+          ]
+        },
+        {
+          "id": "sys.performance-engineering",
+          "title": "Performance Engineering",
+          "levels": {
+            "basic": "Measure elapsed time and memory, identify an obvious hotspot, and state a baseline.",
+            "intermediate": "Profile CPU, memory and I/O with real tools, form a bottleneck hypothesis, and show a before/after improvement.",
+            "advanced": "Model systems with queueing or roofline reasoning, eliminate contention and tail latency, and set performance budgets.",
+            "expert": "Create measurement methods or optimisations with reproducible, peer-reviewed impact on real systems."
+          },
+          "prerequisites": [
+            "sys.linux-administration",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Systems Performance (Gregg, 2nd ed.)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Brendan Gregg \u2014 performance tools and methodology",
+              "kind": "reference",
+              "url": "https://www.brendangregg.com/linuxperf.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 6,
+      "slug": "electrical-engineering",
+      "title": "Electrical Engineering",
+      "summary": "Charge, voltage and current as engineering quantities: circuit analysis, analog design, power conversion, magnetics, machines and measurement. Safety is not a section here, it is a constraint on every procedure.",
+      "subdomains": [
+        {
+          "id": "ee.circuit-fundamentals",
+          "title": "Circuit Fundamentals",
+          "levels": {
+            "basic": "Apply Ohm's law, Kirchhoff's laws and power formulas; analyse series/parallel resistive circuits and RC/RL transients.",
+            "intermediate": "Analyse AC circuits with phasors and impedance, use Thevenin/Norton equivalents, and verify a design with a simulator and a breadboard.",
+            "advanced": "Design for tolerance, temperature, noise and stability; reason about feedback and non-ideal components.",
+            "expert": "Develop new analysis or design techniques, or establish limits of a circuit topology with rigorous proof and measurement."
+          },
+          "prerequisites": [
+            "xd.applied-physics"
+          ],
+          "sources": [
+            {
+              "name": "The Art of Electronics (Horowitz, Hill, 3rd ed.)",
+              "kind": "textbook"
+            },
+            {
+              "name": "MIT OCW 6.002 Circuits and Electronics",
+              "kind": "course"
+            }
+          ]
+        },
+        {
+          "id": "ee.analog-electronics",
+          "title": "Analog Electronics",
+          "levels": {
+            "basic": "Bias a diode, BJT and MOSFET, and explain operating regions, gain and the purpose of decoupling.",
+            "intermediate": "Design and build single/multi-stage amplifiers and filters to a specification, and measure gain, bandwidth and distortion.",
+            "advanced": "Design low-noise, low-power or high-speed analog blocks, and analyse stability, offset, PSRR and thermal effects.",
+            "expert": "Create analog topologies or design methods with measured performance beyond published state of the art."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals"
+          ],
+          "sources": [
+            {
+              "name": "Microelectronic Circuits (Sedra, Smith)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Analog Integrated Circuit Design (Carusone, Johns, Martin)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ee.power-electronics",
+          "title": "Power Electronics",
+          "levels": {
+            "basic": "Explain switching converters (buck, boost), duty cycle, ripple and the role of inductors and capacitors.",
+            "intermediate": "Design and test a DC-DC converter or inverter stage, select switches and magnetics, and measure efficiency and thermal rise.",
+            "advanced": "Design for EMC, transient response, isolation and fault tolerance; model losses and validate with measurement.",
+            "expert": "Develop converter topologies or control methods with peer-reviewed efficiency or density gains."
+          },
+          "prerequisites": [
+            "ee.analog-electronics",
+            "ee.magnetics"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Power Electronics (Erickson, Maksimovic)",
+              "kind": "textbook"
+            },
+            {
+              "name": "TI Power Supply Design resources",
+              "kind": "reference",
+              "url": "https://www.ti.com/power-management/overview.html"
+            }
+          ]
+        },
+        {
+          "id": "ee.magnetics",
+          "title": "Magnetics and Transformers",
+          "levels": {
+            "basic": "Explain magnetic flux, inductance, permeability and saturation, and compute an inductor from core geometry.",
+            "intermediate": "Design an inductor/transformer for a converter, select core material and wire, and measure core and copper loss.",
+            "advanced": "Optimise for loss, size and thermal limits, model parasitics, and design for high-frequency or high-isolation constraints.",
+            "expert": "Develop magnetic component designs or materials that set new performance benchmarks."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Power Electronics (Erickson, Maksimovic) \u2014 magnetics",
+              "kind": "textbook"
+            },
+            {
+              "name": "Magnetic Components for Power Electronics (Goldman)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ee.electric-machines",
+          "title": "Electric Machines and Drives",
+          "levels": {
+            "basic": "Explain how DC and induction motors produce torque, and read a motor datasheet (torque, current, speed).",
+            "intermediate": "Select a motor and drive for a load, implement basic speed/current control, and measure torque-speed behaviour.",
+            "advanced": "Design field-oriented control, model losses and thermal limits, and tune a drive for efficiency and dynamic response.",
+            "expert": "Contribute new machine designs or control strategies with measured efficiency or power-density improvements."
+          },
+          "prerequisites": [
+            "ee.magnetics",
+            "ee.power-electronics"
+          ],
+          "sources": [
+            {
+              "name": "Electric Machinery (Fitzgerald, Kingsley, Umans)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Modern Power Electronics and AC Drives (Bose)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ee.measurement",
+          "title": "Measurement and Instrumentation",
+          "levels": {
+            "basic": "Use a multimeter, oscilloscope and power supply correctly, and record a measurement with units and uncertainty.",
+            "intermediate": "Design a measurement setup with correct probing, grounding and filtering; quantify noise, offset and bandwidth limits.",
+            "advanced": "Design sensor conditioning and calibration chains, and validate against a reference standard with an uncertainty budget.",
+            "expert": "Develop instrumentation or metrology methods adopted as a reference by others."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals"
+          ],
+          "sources": [
+            {
+              "name": "The Art of Electronics (Horowitz, Hill) \u2014 measurement chapters",
+              "kind": "textbook"
+            },
+            {
+              "name": "NIST calibration and uncertainty guidance (GUM)",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "ee.electrical-safety",
+          "title": "Electrical Safety",
+          "levels": {
+            "basic": "Identify shock, arc-flash and thermal hazards, and explain earthing, fuses, isolation and lock-out/tag-out.",
+            "intermediate": "Work safely on low-voltage systems, select protective devices, and follow a documented energised-work procedure.",
+            "advanced": "Perform arc-flash and fault-current analysis, design protective coordination, and audit a facility against a standard.",
+            "expert": "Contribute to safety standards or forensic methods, and demonstrate reduced incident risk with evidence."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals",
+            "ee.power-electronics"
+          ],
+          "sources": [
+            {
+              "name": "NFPA 70E \u2014 Standard for Electrical Safety in the Workplace",
+              "kind": "standard"
+            },
+            {
+              "name": "IEEE 1584 \u2014 Guide for Performing Arc-Flash Hazard Calculations",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 7,
+      "slug": "electronics-engineering",
+      "title": "Electronics Engineering",
+      "summary": "From logic gate to manufactured board: digital design, microcontrollers, embedded software, PCB layout, FPGAs, signal integrity, EMC and verification. The unit of delivery is a board that works in the real environment, not a schematic that simulates.",
+      "subdomains": [
+        {
+          "id": "el.digital-logic",
+          "title": "Digital Logic",
+          "levels": {
+            "basic": "Convert between number bases, design combinational circuits with truth tables and Karnaugh maps, and explain flip-flops.",
+            "intermediate": "Design clocked state machines, handle metastability and reset strategy, and simulate with a testbench.",
+            "advanced": "Design for timing closure, pipelining and clock-domain crossing; prove equivalence between RTL and specification.",
+            "expert": "Develop new logic families, verification methods or timing techniques with published results."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals"
+          ],
+          "sources": [
+            {
+              "name": "Digital Design and Computer Architecture (Harris, Harris)",
+              "kind": "textbook"
+            },
+            {
+              "name": "nand2tetris \u2014 From NAND to Tetris",
+              "kind": "course",
+              "url": "https://www.nand2tetris.org/"
+            }
+          ]
+        },
+        {
+          "id": "el.microcontrollers",
+          "title": "Microcontrollers",
+          "levels": {
+            "basic": "Blink an LED, read a button and ADC, and explain GPIO, timers, interrupts and UART on one MCU family.",
+            "intermediate": "Build a connected device with I2C/SPI peripherals, DMA, low-power modes and a debuggable firmware layout.",
+            "advanced": "Design for real-time determinism, power budgets and fault recovery; debug with a logic analyser and on-target tracing.",
+            "expert": "Develop MCU platforms, RTOS ports or silicon-level techniques adopted by other engineers."
+          },
+          "prerequisites": [
+            "el.digital-logic"
+          ],
+          "sources": [
+            {
+              "name": "Making Embedded Systems (White)",
+              "kind": "textbook"
+            },
+            {
+              "name": "STM32 reference manuals",
+              "kind": "documentation",
+              "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"
+            }
+          ]
+        },
+        {
+          "id": "el.embedded-c",
+          "title": "Embedded C and C++",
+          "levels": {
+            "basic": "Write correct C for an MCU using fixed-width types, volatile for MMIO, and interrupt-safe flags.",
+            "intermediate": "Structure firmware into drivers, HAL and application layers; manage memory statically and use a build with warnings-as-errors.",
+            "advanced": "Write lock-free ISR/main communication, reason about undefined behaviour and optimisation, and use static analysis in CI.",
+            "expert": "Contribute language/runtime techniques for constrained systems, or demonstrate formally verified firmware behaviour."
+          },
+          "prerequisites": [
+            "el.microcontrollers",
+            "cs.programming-languages"
+          ],
+          "sources": [
+            {
+              "name": "MISRA C:2012 \u2014 guidelines for safety-critical C",
+              "kind": "standard"
+            },
+            {
+              "name": "Embedded C Coding Standard (Barr)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "el.pcb-design",
+          "title": "PCB Design",
+          "levels": {
+            "basic": "Create a schematic and two-layer board in KiCad, place decoupling, route power/ground, and generate fabrication outputs.",
+            "intermediate": "Design a manufacturable multi-layer board with controlled impedance, proper stackup, DFM/DRC checks and a BOM.",
+            "advanced": "Design high-speed or mixed-signal boards with length matching, return-path control, and validated SI/PI simulation.",
+            "expert": "Develop board-design methods or reference designs that achieve measured performance beyond typical practice."
+          },
+          "prerequisites": [
+            "ee.circuit-fundamentals",
+            "el.digital-logic"
+          ],
+          "sources": [
+            {
+              "name": "KiCad documentation",
+              "kind": "documentation",
+              "url": "https://docs.kicad.org/"
+            },
+            {
+              "name": "IPC-2221/2222 \u2014 Generic and high-speed board design standards",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "el.fpga-development",
+          "title": "FPGA Development",
+          "levels": {
+            "basic": "Write synthesizable Verilog/VHDL for combinational and clocked logic, and run synthesis and simulation.",
+            "intermediate": "Build a design with constraints, timing analysis, block RAM and a simple interface; close timing at a modest clock.",
+            "advanced": "Design pipelined high-throughput datapaths, CDC, DDR interfaces, and verify with constrained-random testbenches.",
+            "expert": "Create architectures or tooling that achieve new performance/Watt or productivity results, with reproducible benchmarks."
+          },
+          "prerequisites": [
+            "el.digital-logic"
+          ],
+          "sources": [
+            {
+              "name": "FPGA Prototyping by Verilog Examples (Chu)",
+              "kind": "textbook"
+            },
+            {
+              "name": "AMD/Xilinx Vivado design flows",
+              "kind": "documentation",
+              "url": "https://docs.amd.com/"
+            }
+          ]
+        },
+        {
+          "id": "el.signal-integrity",
+          "title": "Signal Integrity and Power Integrity",
+          "levels": {
+            "basic": "Explain rise time, transmission lines, reflections and why ground return matters.",
+            "intermediate": "Terminate a line correctly, choose stackup and routing for impedance, and measure overshoot/ringing on a scope.",
+            "advanced": "Model and simulate SI/PI (S-parameters, eye diagrams), design for jitter and crosstalk margins, and correlate simulation with measurement.",
+            "expert": "Develop SI/PI methods or models adopted in industry, with validated correlation to hardware."
+          },
+          "prerequisites": [
+            "el.pcb-design",
+            "ee.magnetics"
+          ],
+          "sources": [
+            {
+              "name": "High-Speed Digital Design (Johnson, Graham)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Signal and Power Integrity \u2014 Simplified (Bogatin)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "el.emc",
+          "title": "EMC and Compliance",
+          "levels": {
+            "basic": "Explain radiated/conducted emissions and immunity, and why shielding, filtering and layout affect compliance.",
+            "intermediate": "Pre-scan a design, identify an emission source, and apply filtering/shielding with measured improvement.",
+            "advanced": "Design to CISPR/FCC limits from the start, plan a compliance campaign, and fix marginal failures without over-design.",
+            "expert": "Develop EMC mitigation techniques or measurement methods accepted by certification bodies."
+          },
+          "prerequisites": [
+            "el.signal-integrity"
+          ],
+          "sources": [
+            {
+              "name": "CISPR 32 / FCC Part 15 \u2014 emission limits",
+              "kind": "standard"
+            },
+            {
+              "name": "EMC for Product Designers (Williams)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "el.hardware-verification",
+          "title": "Hardware Verification",
+          "levels": {
+            "basic": "Write directed tests for RTL, check outputs against expected vectors, and read a waveform.",
+            "intermediate": "Build a self-checking testbench with coverage, randomisation and assertions; reproduce and minimise failures.",
+            "advanced": "Design constrained-random or formal verification plans, measure coverage closure, and gate tape-out on evidence.",
+            "expert": "Develop verification methodologies or formal techniques that find bugs existing flows miss, with measured escape rates."
+          },
+          "prerequisites": [
+            "el.digital-logic",
+            "se.testing"
+          ],
+          "sources": [
+            {
+              "name": "SystemVerilog for Verification (Spear, Tumbush)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Writing Testbenches (Bergeron)",
+              "kind": "textbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 8,
+      "slug": "computer-hardware",
+      "title": "Computer Hardware",
+      "summary": "The machine itself: instruction-set architecture, CPU and GPU microarchitecture, memory hierarchies, board-level integration, I/O, thermals and bring-up. This is where performance and reliability are decided physically, not in software.",
+      "subdomains": [
+        {
+          "id": "hw.computer-architecture",
+          "title": "Computer Architecture",
+          "levels": {
+            "basic": "Explain ISA, registers, pipelining and the memory hierarchy, and trace a program through fetch-decode-execute.",
+            "intermediate": "Design a simple pipelined processor in RTL, handle hazards, and measure CPI on a benchmark.",
+            "advanced": "Evaluate out-of-order, superscalar and multi-core designs; reason about Amdahl's law, coherence and consistency models.",
+            "expert": "Propose new ISA or microarchitectural mechanisms with simulation and silicon evidence."
+          },
+          "prerequisites": [
+            "el.digital-logic",
+            "cs.data-structures"
+          ],
+          "sources": [
+            {
+              "name": "Computer Organization and Design (Patterson, Hennessy)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Computer Architecture: A Quantitative Approach (Hennessy, Patterson)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "hw.cpu-microarchitecture",
+          "title": "CPU Microarchitecture",
+          "levels": {
+            "basic": "Explain pipeline stages, branch prediction, caches and speculative execution at a block-diagram level.",
+            "intermediate": "Implement or modify a pipeline with forwarding, branch prediction and cache; verify with unit tests and cycle counts.",
+            "advanced": "Design for IPC, power and area targets; analyse critical paths and validate with RTL simulation against reference models.",
+            "expert": "Create microarchitectural techniques that improve measured performance or efficiency beyond published designs."
+          },
+          "prerequisites": [
+            "hw.computer-architecture"
+          ],
+          "sources": [
+            {
+              "name": "Computer Architecture: A Quantitative Approach (Hennessy, Patterson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "tiny-gpu \u2014 minimal GPU/CPU microarchitecture reference",
+              "kind": "repository",
+              "url": "https://github.com/adam-maj/tiny-gpu"
+            }
+          ]
+        },
+        {
+          "id": "hw.gpu-architecture",
+          "title": "GPU and Accelerator Architecture",
+          "levels": {
+            "basic": "Explain SIMT execution, warps, threads, blocks and the difference between latency and throughput optimisation.",
+            "intermediate": "Write a kernel that achieves good occupancy and memory coalescing, and profile it for bottlenecks.",
+            "advanced": "Design accelerator datapaths and memory systems, reason about roofline limits, and optimise for a target workload.",
+            "expert": "Propose accelerator architectures with measured gains on real workloads and an analysis of generality limits."
+          },
+          "prerequisites": [
+            "hw.computer-architecture",
+            "cs.concurrency"
+          ],
+          "sources": [
+            {
+              "name": "Programming Massively Parallel Processors (Kirk, Hwu)",
+              "kind": "textbook"
+            },
+            {
+              "name": "CUDA C Programming Guide",
+              "kind": "documentation",
+              "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/"
+            }
+          ]
+        },
+        {
+          "id": "hw.memory-systems",
+          "title": "Memory Systems",
+          "levels": {
+            "basic": "Explain SRAM, DRAM, cache levels and virtual memory, and compute effective access time.",
+            "intermediate": "Design a cache with a replacement policy, measure hit/miss behaviour, and reason about DRAM timing and refresh.",
+            "advanced": "Design memory controllers and coherence protocols, and optimise for bandwidth, latency and energy under real traces.",
+            "expert": "Develop memory architectures or protocols with measured improvements adopted in silicon or standards."
+          },
+          "prerequisites": [
+            "hw.computer-architecture",
+            "ee.circuit-fundamentals"
+          ],
+          "sources": [
+            {
+              "name": "Memory Systems: Cache, DRAM, Disk (Jacobs, Ng, Wang)",
+              "kind": "textbook"
+            },
+            {
+              "name": "JEDEC DDR standards",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "hw.motherboard-design",
+          "title": "Motherboard and System Integration",
+          "levels": {
+            "basic": "Identify major blocks (VRM, chipset, DIMM slots, I/O), read a board block diagram, and explain power sequencing.",
+            "intermediate": "Design a carrier board or evaluation platform with correct power delivery, decoupling and high-speed routing rules.",
+            "advanced": "Integrate multi-rail power, high-speed I/O and thermal constraints; debug board bring-up with measurement and firmware.",
+            "expert": "Define platform architectures or reference designs adopted by other product teams."
+          },
+          "prerequisites": [
+            "el.pcb-design",
+            "hw.memory-systems",
+            "ee.power-electronics"
+          ],
+          "sources": [
+            {
+              "name": "High Speed Digital Design (Johnson, Graham)",
+              "kind": "textbook"
+            },
+            {
+              "name": "PCIe and USB-IF specification overviews",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "hw.io-buses",
+          "title": "I/O Buses and Interconnects",
+          "levels": {
+            "basic": "Explain how PCIe, USB, I2C and SPI move data, including lanes, packets, addressing and error handling.",
+            "intermediate": "Bring up and debug a device on a bus with a protocol analyser, and implement a driver or firmware endpoint.",
+            "advanced": "Design high-bandwidth links with equalisation and signal integrity margins, and analyse protocol-level latency and errors.",
+            "expert": "Contribute to interconnect specifications or develop link technology with measured bandwidth/efficiency gains."
+          },
+          "prerequisites": [
+            "hw.computer-architecture",
+            "el.signal-integrity"
+          ],
+          "sources": [
+            {
+              "name": "PCI Express Base Specification",
+              "kind": "standard"
+            },
+            {
+              "name": "USB 3.2 and USB4 specifications",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "hw.thermal-mechanical",
+          "title": "Thermal and Mechanical Design",
+          "levels": {
+            "basic": "Explain heat transfer modes, thermal resistance and why airflow and mounting matter.",
+            "intermediate": "Size a heatsink/fan for a power budget, measure junction temperature, and design a chassis that meets thermal limits.",
+            "advanced": "Model thermal paths and mechanical stress, design for shock/vibration and validate with environmental testing.",
+            "expert": "Develop cooling or packaging approaches that set new density or reliability benchmarks."
+          },
+          "prerequisites": [
+            "mech.thermodynamics",
+            "mech.fluid-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Heat and Mass Transfer (Incropera et al.)",
+              "kind": "textbook"
+            },
+            {
+              "name": "JEDEC thermal measurement standards (JESD51)",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "hw.bring-up-validation",
+          "title": "Board Bring-Up and Validation",
+          "levels": {
+            "basic": "Power a board safely, check rails with a multimeter, and connect a debugger to read device IDs.",
+            "intermediate": "Bring up clocks, memory and a console from scratch; write a test plan covering power, buses and thermal limits.",
+            "advanced": "Debug marginal failures (signal integrity, timing, power sequencing) and design production test coverage.",
+            "expert": "Create bring-up methodologies or validation platforms that cut time-to-first-boot and field escapes with measured evidence."
+          },
+          "prerequisites": [
+            "hw.motherboard-design",
+            "el.hardware-verification"
+          ],
+          "sources": [
+            {
+              "name": "Hardware Bring-up and Debug (application notes, TI/NXP)",
+              "kind": "reference"
+            },
+            {
+              "name": "IPC-A-610 \u2014 acceptability of electronic assemblies",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 9,
+      "slug": "semiconductor-engineering",
+      "title": "Semiconductor Engineering",
+      "summary": "From device physics to a packaged, tested die: process technology, RTL, verification, physical design, DFT, packaging and yield. The discipline is unforgiving \u2014 a mask set is expensive, so correctness must be established before fabrication, not after.",
+      "subdomains": [
+        {
+          "id": "semi.device-physics",
+          "title": "Device Physics",
+          "levels": {
+            "basic": "Explain band structure, doping, p-n junctions, MOS capacitors and threshold voltage qualitatively.",
+            "intermediate": "Derive I-V behaviour for diodes and MOSFETs, explain short-channel effects, and relate process parameters to device metrics.",
+            "advanced": "Model leakage, variability, reliability and thermal effects; choose device architectures for a target node and application.",
+            "expert": "Propose new device concepts or publish measured results that advance a technology node's capability."
+          },
+          "prerequisites": [
+            "xd.applied-physics",
+            "mat.semiconductor-materials"
+          ],
+          "sources": [
+            {
+              "name": "Physics of Semiconductor Devices (Sze, Ng)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Semiconductor Device Fundamentals (Pierret)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "semi.cmos-process",
+          "title": "CMOS Process Technology",
+          "levels": {
+            "basic": "Describe the CMOS flow (lithography, etch, deposition, implant, CMP) and explain design rules.",
+            "intermediate": "Read a process design kit, apply layout rules correctly, and explain how a process change affects yield and performance.",
+            "advanced": "Reason about advanced nodes (FinFET/GAA), multi-patterning, strain and interconnect scaling, and evaluate process options.",
+            "expert": "Develop process modules or integration schemes with measured yield or performance impact."
+          },
+          "prerequisites": [
+            "semi.device-physics"
+          ],
+          "sources": [
+            {
+              "name": "CMOS VLSI Design (Weste, Harris)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Silicon VLSI Technology (Plummer, Deal, Griffin)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "semi.rtl-design",
+          "title": "RTL Design",
+          "levels": {
+            "basic": "Write synthesizable Verilog/SystemVerilog for combinational and sequential logic with a clear module interface.",
+            "intermediate": "Design FSMs, pipelines and bus interfaces; use parameters, resets and clocking conventions that synthesise correctly.",
+            "advanced": "Design for timing, power and area targets, handle CDC and asynchronous interfaces, and write microarchitecture specifications.",
+            "expert": "Create RTL architectures or design methodologies with measured PPA gains and reusable verification evidence."
+          },
+          "prerequisites": [
+            "el.digital-logic"
+          ],
+          "sources": [
+            {
+              "name": "RTL Modeling with SystemVerilog (Sutherland, Mills)",
+              "kind": "textbook"
+            },
+            {
+              "name": "OpenROAD \u2014 open-source RTL-to-GDS flow",
+              "kind": "repository",
+              "url": "https://github.com/The-OpenROAD-Project/OpenROAD"
+            }
+          ]
+        },
+        {
+          "id": "semi.verification",
+          "title": "Functional Verification",
+          "levels": {
+            "basic": "Write directed tests and check expected outputs for a module, and read simulation waveforms.",
+            "intermediate": "Build self-checking testbenches with assertions and coverage; isolate and minimise failing cases.",
+            "advanced": "Plan constrained-random and formal verification, close coverage, and define sign-off criteria with quantified risk.",
+            "expert": "Develop verification methods or formal techniques that find bugs existing flows miss, with measured escape rates."
+          },
+          "prerequisites": [
+            "semi.rtl-design",
+            "el.hardware-verification"
+          ],
+          "sources": [
+            {
+              "name": "SystemVerilog for Verification (Spear, Tumbush)",
+              "kind": "textbook"
+            },
+            {
+              "name": "UVM User's Guide (Accellera)",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "semi.physical-design",
+          "title": "Physical Design",
+          "levels": {
+            "basic": "Explain floorplanning, placement, clock-tree synthesis and routing, and read a timing report.",
+            "intermediate": "Run a small RTL-to-GDS flow, fix setup/hold violations, and check DRC/LVS cleanly.",
+            "advanced": "Optimise PPA across corners, handle congestion and IR drop, and make sign-off decisions with margin analysis.",
+            "expert": "Develop physical-design methods or tools that improve PPA or turnaround on real blocks."
+          },
+          "prerequisites": [
+            "semi.cmos-process",
+            "semi.rtl-design"
+          ],
+          "sources": [
+            {
+              "name": "OpenROAD flow documentation",
+              "kind": "documentation",
+              "url": "https://openroad.readthedocs.io/"
+            },
+            {
+              "name": "Digital Integrated Circuits (Rabaey, Chandrakasan, Nikolic)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "semi.dft",
+          "title": "Design for Test",
+          "levels": {
+            "basic": "Explain stuck-at faults, scan chains and why test coverage matters for manufacturing.",
+            "intermediate": "Insert and verify scan chains, generate ATPG patterns, and interpret coverage and failure reports.",
+            "advanced": "Plan DFT for a block (scan, compression, MBIST, boundary scan) and balance coverage against area and test time.",
+            "expert": "Develop DFT architectures or diagnosis methods that measurably improve defect screening."
+          },
+          "prerequisites": [
+            "semi.verification"
+          ],
+          "sources": [
+            {
+              "name": "Essentials of Electronic Testing (Bushnell, Agrawal)",
+              "kind": "textbook"
+            },
+            {
+              "name": "IEEE 1149.1 (JTAG) and IEEE 1500 standards",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "semi.packaging",
+          "title": "Packaging and Assembly",
+          "levels": {
+            "basic": "Explain wire bond vs flip-chip, package types, thermal paths and the purpose of underfill.",
+            "intermediate": "Select a package for power, thermal and signal requirements, and read a package datasheet and footprint.",
+            "advanced": "Design for thermal cycling, warpage and high-speed signal escape; validate with thermal and mechanical measurement.",
+            "expert": "Develop packaging or heterogeneous-integration approaches with measured reliability or density gains."
+          },
+          "prerequisites": [
+            "semi.cmos-process",
+            "hw.thermal-mechanical"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Microsystems Packaging (Tummala)",
+              "kind": "textbook"
+            },
+            {
+              "name": "JEDEC package and reliability standards (JESD22)",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "semi.yield-reliability",
+          "title": "Yield and Reliability",
+          "levels": {
+            "basic": "Explain defect density, yield models and common failure mechanisms (electromigration, TDDB, HCI).",
+            "intermediate": "Analyse yield data, identify systematic vs random failures, and apply burn-in or screening appropriately.",
+            "advanced": "Model reliability over lifetime and mission profile, design experiments for failure acceleration, and set qualification plans.",
+            "expert": "Develop reliability models or yield-improvement methods adopted in production, with measured ppm impact."
+          },
+          "prerequisites": [
+            "semi.cmos-process",
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Reliability of Semiconductor Devices (application notes, JEDEC)",
+              "kind": "standard"
+            },
+            {
+              "name": "JEDEC JESD47 \u2014 stress-test-driven qualification",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 10,
+      "slug": "mechanical-engineering",
+      "title": "Mechanical Engineering",
+      "summary": "Force, motion, heat and fluids turned into machines that hold together: statics and dynamics, materials behaviour, thermodynamics, fluid mechanics, machine elements, CAD, manufacturing and simulation. Calculations must close against measurement, not just against a model.",
+      "subdomains": [
+        {
+          "id": "mech.statics-dynamics",
+          "title": "Statics and Dynamics",
+          "levels": {
+            "basic": "Draw free-body diagrams, solve equilibrium problems, and compute motion under constant acceleration.",
+            "intermediate": "Analyse multi-body systems, trusses and frames, and solve dynamics problems with energy and momentum methods.",
+            "advanced": "Model vibrations, damping and transient loads; derive equations of motion for coupled systems.",
+            "expert": "Develop new analytical or experimental methods in mechanics, validated against physical measurement."
+          },
+          "prerequisites": [
+            "xd.applied-physics"
+          ],
+          "sources": [
+            {
+              "name": "Engineering Mechanics: Statics and Dynamics (Hibbeler)",
+              "kind": "textbook"
+            },
+            {
+              "name": "MIT OCW 8.01 Classical Mechanics",
+              "kind": "course"
+            }
+          ]
+        },
+        {
+          "id": "mech.materials-mechanics",
+          "title": "Mechanics of Materials",
+          "levels": {
+            "basic": "Compute stress, strain and elastic deformation under axial, bending and torsional loads, and read a stress-strain curve.",
+            "intermediate": "Apply failure theories, analyse combined loading, and select a material and safety factor for a real part.",
+            "advanced": "Analyse fatigue, creep, buckling and fracture; design for a target life with quantified uncertainty.",
+            "expert": "Develop constitutive models or validated design methods for new materials or extreme conditions."
+          },
+          "prerequisites": [
+            "mech.statics-dynamics",
+            "mat.mechanical-behavior"
+          ],
+          "sources": [
+            {
+              "name": "Mechanics of Materials (Hibbeler)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Shigley's Mechanical Engineering Design",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mech.thermodynamics",
+          "title": "Thermodynamics and Heat Transfer",
+          "levels": {
+            "basic": "Apply the first law to closed and open systems, and compute conduction, convection and radiation heat rates.",
+            "intermediate": "Analyse cycles (Rankine, Brayton, refrigeration), size heat exchangers, and compute thermal resistance networks.",
+            "advanced": "Model transient and coupled heat transfer, evaluate exergy and efficiency limits, and design for thermal management.",
+            "expert": "Develop thermodynamic models or heat-transfer techniques with measured performance improvements."
+          },
+          "prerequisites": [
+            "xd.applied-physics"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Engineering Thermodynamics (Moran, Shapiro)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Fundamentals of Heat and Mass Transfer (Incropera et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mech.fluid-mechanics",
+          "title": "Fluid Mechanics",
+          "levels": {
+            "basic": "Apply continuity and Bernoulli, compute Reynolds number, and distinguish laminar from turbulent flow.",
+            "intermediate": "Design pipe networks and pumps, estimate losses, and measure flow rate and pressure drop.",
+            "advanced": "Analyse boundary layers, compressible flow and CFD results critically; validate against experiment.",
+            "expert": "Develop flow models, devices or measurement techniques with peer-reviewed validation."
+          },
+          "prerequisites": [
+            "mech.thermodynamics",
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "Fluid Mechanics (White)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Boundary Layer Theory (Schlichting)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mech.machine-design",
+          "title": "Machine Design",
+          "levels": {
+            "basic": "Select bearings, shafts and fasteners for a load, and explain fits, tolerances and standard parts.",
+            "intermediate": "Design a gearbox, linkage or frame to a specification, check strength and deflection, and produce a drawing set.",
+            "advanced": "Design for fatigue, wear, vibration and manufacturability; run tolerance stack-ups and failure-mode analysis.",
+            "expert": "Create machine elements or design methodologies with measured reliability or efficiency gains."
+          },
+          "prerequisites": [
+            "mech.materials-mechanics",
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "Shigley's Mechanical Engineering Design",
+              "kind": "textbook"
+            },
+            {
+              "name": "Machine Design: An Integrated Approach (Norton)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mech.cad",
+          "title": "CAD and Technical Drawing",
+          "levels": {
+            "basic": "Model a part and assembly with correct dimensions, and export a manufacturable drawing.",
+            "intermediate": "Produce parametric models, assemblies with mates, and drawings with GD&T that a shop can build from.",
+            "advanced": "Design complex assemblies with tolerance analysis, design-for-manufacture rules and configuration control.",
+            "expert": "Develop CAD methodologies or automation that measurably reduce design time and errors."
+          },
+          "prerequisites": [
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "ASME Y14.5 \u2014 Dimensioning and Tolerancing",
+              "kind": "standard"
+            },
+            {
+              "name": "FreeCAD documentation",
+              "kind": "documentation",
+              "url": "https://wiki.freecad.org/"
+            }
+          ]
+        },
+        {
+          "id": "mech.manufacturing",
+          "title": "Manufacturing Processes",
+          "levels": {
+            "basic": "Explain machining, casting, molding, sheet metal and additive processes, and their tolerances and cost drivers.",
+            "intermediate": "Choose a process for a part, design for it, and specify inspection criteria that match the process capability.",
+            "advanced": "Design for production volume, tooling and assembly; analyse cost, cycle time and defect modes.",
+            "expert": "Develop manufacturing processes or DFM methods with measured yield, cost or lead-time improvements."
+          },
+          "prerequisites": [
+            "mech.cad",
+            "mech.materials-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Manufacturing Engineering and Technology (Kalpakjian, Schmid)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ASM Handbook \u2014 Volume 16: Machining",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "id": "mech.fea",
+          "title": "Finite Element Analysis",
+          "levels": {
+            "basic": "Explain discretisation, elements, boundary conditions and mesh convergence at a conceptual level.",
+            "intermediate": "Build a linear static model, apply realistic loads and constraints, check convergence, and validate against a hand calculation.",
+            "advanced": "Run nonlinear, modal or transient analyses, judge model error, and correlate simulation with physical test.",
+            "expert": "Develop FE methods or material models adopted beyond a single project, with validation evidence."
+          },
+          "prerequisites": [
+            "mech.materials-mechanics",
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "A First Course in Finite Elements (Fish, Belytschko)",
+              "kind": "textbook"
+            },
+            {
+              "name": "NASTRAN/CalculiX user documentation",
+              "kind": "documentation",
+              "url": "https://www.dhondt.de/ccx_d02.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 11,
+      "slug": "robotics-engineering",
+      "title": "Robotics Engineering",
+      "summary": "Machines that sense, decide and act in the physical world: kinematics, dynamics and control, state estimation, SLAM, planning, middleware, actuation, learning and safety. A robot is only as good as its weakest physical assumption.",
+      "subdomains": [
+        {
+          "id": "rob.kinematics",
+          "title": "Kinematics",
+          "levels": {
+            "basic": "Describe position, orientation and frames; perform 2D/3D transforms and compute forward kinematics for a simple arm.",
+            "intermediate": "Derive DH parameters, solve inverse kinematics, and handle singularities and joint limits.",
+            "advanced": "Analyse workspace, redundancy and calibration; implement numerical IK for a real manipulator.",
+            "expert": "Develop kinematic formulations or calibration methods with measured accuracy improvements."
+          },
+          "prerequisites": [
+            "mech.statics-dynamics",
+            "ai.math-foundations"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to Robotics: Mechanics and Control (Craig)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Modern Robotics (Lynch, Park)",
+              "kind": "open-textbook",
+              "url": "http://modernrobotics.org/"
+            }
+          ]
+        },
+        {
+          "id": "rob.dynamics-control",
+          "title": "Dynamics and Control",
+          "levels": {
+            "basic": "Explain PID control, error, stability and feedforward, and tune a controller on a simple plant.",
+            "intermediate": "Model a robot's dynamics, design state feedback or PID with anti-windup, and validate step/ramp response.",
+            "advanced": "Design model-predictive, adaptive or robust controllers, and analyse stability margins under real disturbances.",
+            "expert": "Develop control methods with proven stability and measured performance on physical robots."
+          },
+          "prerequisites": [
+            "rob.kinematics",
+            "ee.electric-machines"
+          ],
+          "sources": [
+            {
+              "name": "Modern Control Engineering (Ogata)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Robotics: Modelling, Planning and Control (Siciliano et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "rob.sensors-estimation",
+          "title": "Sensors and State Estimation",
+          "levels": {
+            "basic": "Explain encoders, IMUs, cameras and range sensors, and convert raw readings into calibrated units.",
+            "intermediate": "Implement a Kalman filter for a linear system, calibrate sensors, and characterise noise and drift.",
+            "advanced": "Design EKF/UKF or factor-graph estimators, handle outliers and latency, and validate against ground truth.",
+            "expert": "Develop estimation methods or sensor fusion architectures with measured accuracy/robustness gains."
+          },
+          "prerequisites": [
+            "res.statistics",
+            "ee.measurement"
+          ],
+          "sources": [
+            {
+              "name": "Probabilistic Robotics (Thrun, Burgard, Fox)",
+              "kind": "textbook"
+            },
+            {
+              "name": "State Estimation for Robotics (Barfoot)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "rob.slam",
+          "title": "SLAM",
+          "levels": {
+            "basic": "Explain mapping, localisation and loop closure, and run an off-the-shelf SLAM system on a dataset.",
+            "intermediate": "Tune a visual/LiDAR SLAM pipeline, evaluate trajectory error with ATE/RPE, and diagnose tracking loss.",
+            "advanced": "Design a SLAM architecture for a sensor suite and environment, and analyse drift, scale and failure modes.",
+            "expert": "Contribute SLAM algorithms or datasets that improve accuracy/robustness in published benchmarks."
+          },
+          "prerequisites": [
+            "rob.sensors-estimation",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Probabilistic Robotics (Thrun, Burgard, Fox)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ORB-SLAM3 paper and repository",
+              "kind": "repository",
+              "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+            }
+          ]
+        },
+        {
+          "id": "rob.motion-planning",
+          "title": "Motion Planning",
+          "levels": {
+            "basic": "Explain configuration space, obstacles and the difference between global and local planning.",
+            "intermediate": "Implement A* and RRT on a grid or arm, and validate paths for collision and feasibility.",
+            "advanced": "Design planning for high-dimensional or dynamic environments, and optimise trajectories under kinodynamic constraints.",
+            "expert": "Develop planners or benchmarks with demonstrated success-rate or latency improvements."
+          },
+          "prerequisites": [
+            "cs.algorithms",
+            "rob.kinematics"
+          ],
+          "sources": [
+            {
+              "name": "Planning Algorithms (LaValle)",
+              "kind": "open-textbook",
+              "url": "http://lavalle.pl/planning/"
+            },
+            {
+              "name": "Principles of Robot Motion (Choset et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "rob.ros-middleware",
+          "title": "ROS 2 and Robot Middleware",
+          "levels": {
+            "basic": "Create a ROS 2 package with nodes, topics and parameters, and launch a multi-node system.",
+            "intermediate": "Design services/actions, configure QoS, and build a reproducible workspace with tests and launch files.",
+            "advanced": "Design multi-robot or real-time systems, profile DDS traffic, and harden lifecycle and failure handling.",
+            "expert": "Contribute middleware or tooling adopted by the ROS community, with measured reliability gains."
+          },
+          "prerequisites": [
+            "sys.linux-administration",
+            "cs.concurrency"
+          ],
+          "sources": [
+            {
+              "name": "ROS 2 documentation",
+              "kind": "documentation",
+              "url": "https://docs.ros.org/en/rolling/"
+            },
+            {
+              "name": "ROS 2 Design (index.ros.org design papers)",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "id": "rob.actuators",
+          "title": "Actuators and Drives",
+          "levels": {
+            "basic": "Explain how DC motors, steppers and servos produce motion, and read torque/speed/current ratings.",
+            "intermediate": "Select a motor, gearbox and driver for a load, implement current/torque control, and measure thermal rise.",
+            "advanced": "Design actuation for backdrivability, efficiency and safety; model transmission compliance and friction.",
+            "expert": "Develop actuator or drive designs with measured torque-density or efficiency improvements."
+          },
+          "prerequisites": [
+            "ee.electric-machines",
+            "mech.machine-design"
+          ],
+          "sources": [
+            {
+              "name": "Electric Motors and Drives (Hughes, Drury)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Handbook of Modern Sensors (Fraden) \u2014 actuation context",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "rob.robot-learning",
+          "title": "Robot Learning",
+          "levels": {
+            "basic": "Explain imitation and reinforcement learning for robots, and run a policy in simulation.",
+            "intermediate": "Train a visuomotor policy on demonstrations, evaluate success rate across seeds, and diagnose distribution shift.",
+            "advanced": "Design sim-to-real pipelines, domain randomisation and data collection strategies; measure real-world transfer.",
+            "expert": "Publish methods or benchmarks that advance real-world manipulation or locomotion capability."
+          },
+          "prerequisites": [
+            "ai.reinforcement-learning",
+            "rob.dynamics-control"
+          ],
+          "sources": [
+            {
+              "name": "Reinforcement Learning: An Introduction (Sutton, Barto)",
+              "kind": "open-textbook",
+              "url": "http://incompleteideas.net/book/the-book-2nd.html"
+            },
+            {
+              "name": "ACT / ALOHA \u2014 Learning Fine-Grained Bimanual Manipulation",
+              "kind": "paper"
+            }
+          ]
+        },
+        {
+          "id": "rob.safety-standards",
+          "title": "Robot Safety and Standards",
+          "levels": {
+            "basic": "Identify pinch, crush, electrical and kinetic hazards, and explain an emergency stop and safety-rated input.",
+            "intermediate": "Perform a risk assessment, implement protective stops and limits, and document residual risk.",
+            "advanced": "Design safety functions to ISO 13849/ISO 10218, choose performance levels, and validate with fault injection.",
+            "expert": "Contribute to safety standards or certification methods with auditable evidence."
+          },
+          "prerequisites": [
+            "rob.dynamics-control",
+            "ee.electrical-safety"
+          ],
+          "sources": [
+            {
+              "name": "ISO 10218-1/2 \u2014 Industrial robots and robot systems safety",
+              "kind": "standard"
+            },
+            {
+              "name": "ISO 13849-1 \u2014 Safety-related parts of control systems",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 12,
+      "slug": "aerospace-engineering",
+      "title": "Aerospace Engineering",
+      "summary": "Flight and space systems: aerodynamics, propulsion, structures, flight dynamics, guidance and control, avionics, space systems and certification. Mass, safety margins and failure consequences define the discipline.",
+      "subdomains": [
+        {
+          "id": "aero.aerodynamics",
+          "title": "Aerodynamics",
+          "levels": {
+            "basic": "Explain lift, drag, boundary layers and the standard atmosphere, and compute lift from a lift coefficient.",
+            "intermediate": "Analyse airfoils and finite wings, estimate drag polars, and validate with wind-tunnel or CFD data.",
+            "advanced": "Design for transonic/supersonic regimes, analyse stability derivatives, and judge CFD fidelity against test.",
+            "expert": "Develop aerodynamic methods or configurations with measured performance gains and validated prediction."
+          },
+          "prerequisites": [
+            "mech.fluid-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Fundamentals of Aerodynamics (Anderson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Abbott & von Doenhoff, Theory of Wing Sections",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "aero.propulsion",
+          "title": "Propulsion",
+          "levels": {
+            "basic": "Explain thrust, specific impulse, bypass ratio and the Brayton cycle for jet and rocket engines.",
+            "intermediate": "Compute nozzle and cycle performance, select a propulsion type for a mission, and analyse thrust lapse with altitude.",
+            "advanced": "Design a propulsion cycle or test campaign, and analyse stability, cooling and structural limits.",
+            "expert": "Develop propulsion concepts or test methods with measured performance or reliability improvements."
+          },
+          "prerequisites": [
+            "mech.thermodynamics",
+            "aero.aerodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Elements of Propulsion: Gas Turbines and Rockets (Mattingly)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Rocket Propulsion Elements (Sutton, Biblarz)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "aero.structures",
+          "title": "Aerospace Structures",
+          "levels": {
+            "basic": "Compute stress in thin-walled and beam structures, and explain buckling and fatigue in aircraft structures.",
+            "intermediate": "Analyse a wing or fuselage section under load, apply safety factors, and design a lightweight structure.",
+            "advanced": "Design for damage tolerance, flutter and aeroelasticity; run certification-style static and fatigue analyses.",
+            "expert": "Develop structural concepts or analysis methods with validated weight or life improvements."
+          },
+          "prerequisites": [
+            "mech.materials-mechanics",
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "Aircraft Structures for Engineering Students (Megginson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Bruhn, Analysis and Design of Flight Vehicle Structures",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "id": "aero.flight-dynamics",
+          "title": "Flight Dynamics",
+          "levels": {
+            "basic": "Explain the six degrees of freedom, stability axes, and the effect of control surfaces on motion.",
+            "intermediate": "Linearise the equations of motion, compute modes (phugoid, short-period, Dutch roll), and simulate a flight condition.",
+            "advanced": "Analyse stability across the envelope, handle nonlinear and flexible dynamics, and design handling-quality criteria.",
+            "expert": "Develop flight-dynamics models or control concepts validated in flight test."
+          },
+          "prerequisites": [
+            "aero.aerodynamics",
+            "rob.dynamics-control"
+          ],
+          "sources": [
+            {
+              "name": "Flight Stability and Automatic Control (Nelson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Dynamics of Flight: Stability and Control (Etkin, Reid)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "aero.gnc",
+          "title": "Guidance, Navigation and Control",
+          "levels": {
+            "basic": "Explain the guidance/navigation/control split, and implement a PID attitude controller in simulation.",
+            "intermediate": "Design a navigation solution from IMU/GPS, tune attitude and path-following controllers, and verify in Monte Carlo.",
+            "advanced": "Design guidance laws and fault-tolerant navigation, analyse robustness to sensor failure and wind, and validate with hardware-in-the-loop.",
+            "expert": "Develop GNC architectures or algorithms demonstrated in flight or high-fidelity test."
+          },
+          "prerequisites": [
+            "aero.flight-dynamics",
+            "rob.sensors-estimation"
+          ],
+          "sources": [
+            {
+              "name": "Small Unmanned Aircraft: Theory and Practice (Beard, McLain)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Optimal State Estimation (Simon)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "aero.avionics",
+          "title": "Avionics and Embedded Systems",
+          "levels": {
+            "basic": "Explain avionics buses (ARINC 429, CAN, Ethernet), redundancy and why determinism matters.",
+            "intermediate": "Build a flight-computer prototype with sensor acquisition, logging and failsafe behaviour.",
+            "advanced": "Design redundant, partitioned avionics with timing and fault containment; verify against DO-178C objectives.",
+            "expert": "Develop avionics platforms or certification evidence accepted by authorities."
+          },
+          "prerequisites": [
+            "el.embedded-c",
+            "sys.networking"
+          ],
+          "sources": [
+            {
+              "name": "RTCA DO-178C \u2014 Software considerations in airborne systems",
+              "kind": "standard"
+            },
+            {
+              "name": "ARINC 429 and ARINC 653 specifications",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "aero.space-systems",
+          "title": "Space Systems",
+          "levels": {
+            "basic": "Explain orbital mechanics, delta-v, staging and the space environment (vacuum, radiation, thermal).",
+            "intermediate": "Compute a mission delta-v budget, size a propulsion and power system, and analyse a thermal-vacuum requirement.",
+            "advanced": "Design a spacecraft subsystem for launch loads and orbital environment; plan AIT and mission assurance.",
+            "expert": "Develop mission architectures or technologies with flown or flight-qualified evidence."
+          },
+          "prerequisites": [
+            "aero.propulsion",
+            "aero.structures"
+          ],
+          "sources": [
+            {
+              "name": "Space Mission Analysis and Design (Wertz, Larson)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ECSS standards \u2014 space engineering",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "aero.certification",
+          "title": "Certification and Airworthiness",
+          "levels": {
+            "basic": "Explain type certification, continued airworthiness and the role of FAA/EASA/ICAO.",
+            "intermediate": "Map a design to applicable airworthiness requirements and build a compliance matrix.",
+            "advanced": "Plan certification activities, manage means of compliance, and close findings with defensible evidence.",
+            "expert": "Lead certification of a novel configuration or contribute to new airworthiness standards."
+          },
+          "prerequisites": [
+            "aero.avionics"
+          ],
+          "sources": [
+            {
+              "name": "FAA 14 CFR Part 23/25 and EASA CS-23/CS-25",
+              "kind": "regulation"
+            },
+            {
+              "name": "SAE ARP4754A \u2014 Development of civil aircraft and systems",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 13,
+      "slug": "chemical-engineering",
+      "title": "Chemical Engineering",
+      "summary": "Turning chemistry into production at scale: balances, reaction engineering, transport, separations, process control, safety and scale-up. The central skill is predicting whether a process will still work when it is a thousand times larger and someone else is operating it.",
+      "subdomains": [
+        {
+          "id": "chem.mass-energy-balances",
+          "title": "Mass and Energy Balances",
+          "levels": {
+            "basic": "Apply conservation of mass and energy to steady-state unit operations, and convert units and compositions correctly.",
+            "intermediate": "Solve recycle, purge and bypass balances, and build an energy balance with heats of reaction and phase change.",
+            "advanced": "Close balances on an entire process with uncertainty, and use them to diagnose plant data inconsistencies.",
+            "expert": "Develop balance methods or reconciliation techniques adopted in process design or operations."
+          },
+          "prerequisites": [
+            "mech.thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Elementary Principles of Chemical Processes (Felder, Rousseau)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Basic Principles and Calculations in Chemical Engineering (Himmelblau)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "chem.reaction-engineering",
+          "title": "Reaction Engineering",
+          "levels": {
+            "basic": "Explain reaction rate, order, conversion, selectivity and the difference between batch and continuous reactors.",
+            "intermediate": "Size CSTR/PFR reactors from kinetic data, account for heat effects, and test a rate law against experiment.",
+            "advanced": "Design for selectivity, catalyst deactivation and non-isothermal stability; model transport-limited reactions.",
+            "expert": "Develop kinetic models or reactor designs with measured yield or selectivity improvements."
+          },
+          "prerequisites": [
+            "chem.mass-energy-balances",
+            "chem.thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Elements of Chemical Reaction Engineering (Fogler)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Chemical Reactor Analysis and Design (Froment, Bischoff, De Wilde)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "chem.thermodynamics",
+          "title": "Chemical Thermodynamics",
+          "levels": {
+            "basic": "Explain enthalpy, entropy, Gibbs free energy and phase equilibrium qualitatively, and read a phase diagram.",
+            "intermediate": "Compute equilibrium compositions and activity coefficients, and use an equation of state within its validity.",
+            "advanced": "Model non-ideal mixtures, chemical equilibrium at high pressure, and phase behaviour for process design.",
+            "expert": "Develop thermodynamic models or measurements that improve prediction of real mixtures."
+          },
+          "prerequisites": [
+            "xd.applied-physics"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to Chemical Engineering Thermodynamics (Smith, Van Ness, Abbott)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Molecular Thermodynamics of Fluid-Phase Equilibria (Prausnitz et al.)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "chem.transport-phenomena",
+          "title": "Transport Phenomena",
+          "levels": {
+            "basic": "Explain diffusion, conduction, convection and the analogy between momentum, heat and mass transfer.",
+            "intermediate": "Solve 1D transport problems, estimate transfer coefficients, and size a heat exchanger or packed bed.",
+            "advanced": "Solve coupled multi-dimensional transport with reaction, and validate against experiment or CFD.",
+            "expert": "Develop transport models or correlations adopted for a class of systems, with measured accuracy."
+          },
+          "prerequisites": [
+            "mech.fluid-mechanics",
+            "chem.thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Transport Phenomena (Bird, Stewart, Lightfoot)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Heat Transfer (Incropera et al.) \u2014 chemical process context",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "chem.separations",
+          "title": "Separation Processes",
+          "levels": {
+            "basic": "Explain distillation, absorption, extraction and drying, and compute a simple stage or theoretical plate count.",
+            "intermediate": "Design a distillation column with McCabe-Thiele or rigorous simulation, and select a separation route for a mixture.",
+            "advanced": "Optimise a separation train for energy and cost, handle azeotropes, and design membrane or adsorption processes.",
+            "expert": "Develop separation schemes or intensification methods with measured energy or purity gains."
+          },
+          "prerequisites": [
+            "chem.thermodynamics",
+            "chem.transport-phenomena"
+          ],
+          "sources": [
+            {
+              "name": "Separation Process Principles (Seader, Henley, Roper)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Perry's Chemical Engineers' Handbook \u2014 distillation",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "id": "chem.process-control",
+          "title": "Process Control",
+          "levels": {
+            "basic": "Explain feedback, setpoint, error and PID, and tune a loop on a simulated process.",
+            "intermediate": "Design cascade and feedforward control, identify a process model from step tests, and evaluate loop stability.",
+            "advanced": "Design plant-wide control and model predictive control, and handle dead time, interaction and constraint handling.",
+            "expert": "Develop control strategies or identification methods with measured plant performance improvement."
+          },
+          "prerequisites": [
+            "res.statistics",
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Process Dynamics and Control (Seborg, Edgar, Mellichamp)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Chemical Process Control (Stephanopoulos)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "chem.process-safety",
+          "title": "Process Safety",
+          "levels": {
+            "basic": "Identify flammability, toxicity, reactivity and pressure hazards, and explain relief and isolation.",
+            "intermediate": "Run a HAZOP on a simple process, size a relief device, and read an MSDS/SDS critically.",
+            "advanced": "Lead layer-of-protection analysis, model consequence and frequency, and design inherently safer processes.",
+            "expert": "Develop safety methods or incident-analysis techniques accepted by regulators or industry."
+          },
+          "prerequisites": [
+            "chem.mass-energy-balances",
+            "ee.electrical-safety"
+          ],
+          "sources": [
+            {
+              "name": "Chemical Process Safety: Fundamentals with Applications (Crowl, Louvar)",
+              "kind": "textbook"
+            },
+            {
+              "name": "IEC 61511 \u2014 Functional safety: safety instrumented systems",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "chem.scale-up",
+          "title": "Scale-Up and Process Design",
+          "levels": {
+            "basic": "Explain why mixing, heat removal and residence time change with scale, and list the main scale-up risks.",
+            "intermediate": "Produce a process flow diagram and mass/energy balance for a pilot unit, and identify critical scale-up parameters.",
+            "advanced": "Design a pilot-to-plant scale-up with dimensional analysis and validated mixing/heat-transfer models.",
+            "expert": "Deliver a scale-up that meets throughput, purity and safety targets, with published methodology."
+          },
+          "prerequisites": [
+            "chem.reaction-engineering",
+            "chem.separations"
+          ],
+          "sources": [
+            {
+              "name": "Chemical Engineering Design (Towler, Sinnott)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Analysis, Synthesis, and Design of Chemical Processes (Turton et al.)",
+              "kind": "textbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 14,
+      "slug": "civil-engineering",
+      "title": "Civil Engineering",
+      "summary": "Structures and infrastructure that must stand for decades under loads nobody will supervise: structural analysis and design, geotechnics, materials, hydraulics, transport, construction and surveying. Codes are the floor, not the ceiling.",
+      "subdomains": [
+        {
+          "id": "civ.structural-analysis",
+          "title": "Structural Analysis",
+          "levels": {
+            "basic": "Compute reactions and internal forces in determinate beams, trusses and frames using equilibrium.",
+            "intermediate": "Analyse indeterminate structures with force or stiffness methods, and draw shear/moment diagrams correctly.",
+            "advanced": "Model three-dimensional structures, account for second-order effects and dynamic loads, and validate against software and hand checks.",
+            "expert": "Develop analysis methods or validated models for complex structures beyond standard code cases."
+          },
+          "prerequisites": [
+            "mech.statics-dynamics"
+          ],
+          "sources": [
+            {
+              "name": "Structural Analysis (Hibbeler)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Matrix Analysis of Framed Structures (Weaver, Gere)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "civ.structural-design",
+          "title": "Structural Design",
+          "levels": {
+            "basic": "Design a reinforced concrete beam or steel member for bending and shear to a code, and read a design chart.",
+            "intermediate": "Design a complete frame element set (slab, beam, column, foundation connection) and check serviceability.",
+            "advanced": "Design for seismic, wind and progressive collapse; optimise material use while meeting ductility requirements.",
+            "expert": "Develop design approaches or structural systems adopted in practice or standards."
+          },
+          "prerequisites": [
+            "civ.structural-analysis",
+            "civ.construction-materials"
+          ],
+          "sources": [
+            {
+              "name": "ACI 318 \u2014 Building Code Requirements for Structural Concrete",
+              "kind": "standard"
+            },
+            {
+              "name": "AISC Steel Construction Manual",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "civ.geotechnical",
+          "title": "Geotechnical Engineering",
+          "levels": {
+            "basic": "Classify soils, read a borehole log, and compute effective stress and basic bearing capacity.",
+            "intermediate": "Design shallow and pile foundations, analyse slope stability and retaining walls, and specify site investigation.",
+            "advanced": "Analyse consolidation settlement, liquefaction and soil-structure interaction, and design ground improvement.",
+            "expert": "Develop geotechnical methods or validated models for difficult ground conditions."
+          },
+          "prerequisites": [
+            "civ.structural-analysis",
+            "mech.fluid-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Principles of Geotechnical Engineering (Das)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Soil Mechanics and Foundations (Budhu)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "civ.construction-materials",
+          "title": "Construction Materials",
+          "levels": {
+            "basic": "Explain concrete mix design, aggregate grading, cement hydration and basic steel properties.",
+            "intermediate": "Design a concrete mix for strength and durability, interpret test results, and specify quality control.",
+            "advanced": "Select materials for aggressive environments, analyse failure and durability, and design for a target service life.",
+            "expert": "Develop material specifications or testing methods that improve durability or sustainability."
+          },
+          "prerequisites": [
+            "mech.materials-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Concrete: Microstructure, Properties, and Materials (Mehta, Monteiro)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ASTM C31/C39 \u2014 concrete sampling and strength testing",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "civ.hydraulics",
+          "title": "Hydraulics and Water Systems",
+          "levels": {
+            "basic": "Apply continuity and energy equations to pipes and open channels, and compute head loss.",
+            "intermediate": "Design a water distribution or drainage system, size pumps and channels, and check flood capacity.",
+            "advanced": "Model unsteady flow and urban drainage, design for storm events, and evaluate resilience.",
+            "expert": "Develop hydraulic models or designs with validated performance under real events."
+          },
+          "prerequisites": [
+            "mech.fluid-mechanics"
+          ],
+          "sources": [
+            {
+              "name": "Open-Channel Hydraulics (Chow)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Water Supply and Pollution Control (Viessman, Hammer)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "civ.transportation",
+          "title": "Transportation Engineering",
+          "levels": {
+            "basic": "Explain traffic flow, level of service and geometric design fundamentals for roads.",
+            "intermediate": "Design an intersection or corridor, analyse capacity with standard methods, and justify the chosen geometry.",
+            "advanced": "Model demand and network performance, evaluate safety and multimodal trade-offs, and plan for growth.",
+            "expert": "Develop transport models or policy evaluations with measured mobility or safety outcomes."
+          },
+          "prerequisites": [
+            "res.statistics",
+            "civ.hydraulics"
+          ],
+          "sources": [
+            {
+              "name": "Highway Capacity Manual (TRB)",
+              "kind": "standard"
+            },
+            {
+              "name": "Traffic Engineering (Roess, Prassas, McShane)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "civ.construction-management",
+          "title": "Construction Management",
+          "levels": {
+            "basic": "Read a drawing set, produce a bill of quantities, and build a simple schedule with dependencies.",
+            "intermediate": "Plan a project with critical-path scheduling, cost control and safety planning, and manage procurement.",
+            "advanced": "Manage risk, claims and multi-contractor coordination, and optimise cost/time/quality under constraints.",
+            "expert": "Develop delivery methods or management systems with measured schedule and cost improvements."
+          },
+          "prerequisites": [
+            "xd.engineering-economics"
+          ],
+          "sources": [
+            {
+              "name": "Construction Project Management (Gould, Joyce)",
+              "kind": "textbook"
+            },
+            {
+              "name": "PMI PMBOK Guide",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "civ.surveying",
+          "title": "Surveying and Geomatics",
+          "levels": {
+            "basic": "Use a level and total station to measure distances, angles and elevations, and reduce a traverse.",
+            "intermediate": "Establish control, compute coordinates, and produce a topographic survey within a stated accuracy.",
+            "advanced": "Design a survey network, and use GNSS/photogrammetry/LiDAR with error analysis and datum control.",
+            "expert": "Develop geodetic or remote-sensing methods with validated positional accuracy."
+          },
+          "prerequisites": [
+            "ee.measurement"
+          ],
+          "sources": [
+            {
+              "name": "Surveying: Principles and Applications (Kavanagh)",
+              "kind": "textbook"
+            },
+            {
+              "name": "FGDC Geospatial Positioning Accuracy Standards",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 15,
+      "slug": "materials-engineering",
+      "title": "Materials Engineering",
+      "summary": "Why things break, conduct, corrode or hold their shape: structure from the atomic to the macroscopic, phase behaviour, mechanical properties, and the families \u2014 metals, polymers, ceramics and semiconductors \u2014 plus the characterisation that proves a claim.",
+      "subdomains": [
+        {
+          "id": "mat.crystal-structure",
+          "title": "Structure and Bonding",
+          "levels": {
+            "basic": "Describe atomic bonding, crystal lattices, Miller indices and the difference between crystalline and amorphous materials.",
+            "intermediate": "Relate crystal structure and defects (vacancies, dislocations, grain boundaries) to observed properties.",
+            "advanced": "Analyse texture, defects and interfaces, and predict how processing changes structure and behaviour.",
+            "expert": "Establish new structure-property relationships with experimental evidence."
+          },
+          "prerequisites": [
+            "xd.applied-physics"
+          ],
+          "sources": [
+            {
+              "name": "Materials Science and Engineering: An Introduction (Callister, Rethwisch)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Introduction to Materials Science for Engineers (Shackelford)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.phase-thermodynamics",
+          "title": "Phase Equilibria and Transformations",
+          "levels": {
+            "basic": "Read binary phase diagrams, identify phases and apply the lever rule.",
+            "intermediate": "Interpret TTT/CCT diagrams, predict microstructures from cooling paths, and compute driving forces for transformation.",
+            "advanced": "Model multicomponent equilibria, diffusion-controlled transformations and precipitation kinetics.",
+            "expert": "Develop thermodynamic/kinetic models or new alloy design rules validated by experiment."
+          },
+          "prerequisites": [
+            "mat.crystal-structure",
+            "chem.thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Phase Transformations in Metals and Alloys (Porter, Easterling, Sherif)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Thermodynamics of Materials (Gaskell)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.mechanical-behavior",
+          "title": "Mechanical Behaviour",
+          "levels": {
+            "basic": "Explain stress, strain, elastic modulus, yield, ultimate strength and hardness, and read a tensile test.",
+            "intermediate": "Analyse fatigue, creep and fracture data, apply fracture mechanics, and select a material for a load case.",
+            "advanced": "Design against fatigue and fracture with damage tolerance, and relate microstructure to toughening mechanisms.",
+            "expert": "Develop failure-prediction models or new toughening strategies with validated test data."
+          },
+          "prerequisites": [
+            "mat.phase-thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Mechanical Behavior of Materials (Courtney)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Deformation and Fracture Mechanics of Engineering Materials (Hertzberg)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.metals-alloys",
+          "title": "Metals and Alloys",
+          "levels": {
+            "basic": "Identify common steels, aluminium and copper alloys and their typical properties and applications.",
+            "intermediate": "Select and heat-treat an alloy for a property target, and explain strengthening mechanisms.",
+            "advanced": "Design alloys or processing routes for strength, corrosion or high-temperature service, and qualify them.",
+            "expert": "Develop new alloys or processing methods adopted in production, with measured property gains."
+          },
+          "prerequisites": [
+            "mat.phase-thermodynamics",
+            "mat.mechanical-behavior"
+          ],
+          "sources": [
+            {
+              "name": "ASM Metals Handbook \u2014 Properties and Selection",
+              "kind": "reference"
+            },
+            {
+              "name": "Physical Metallurgy Principles (Reed-Hill, Abbaschian)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.polymers",
+          "title": "Polymers and Composites",
+          "levels": {
+            "basic": "Distinguish thermoplastics, thermosets and elastomers, and explain molecular weight, Tg and crystallinity.",
+            "intermediate": "Select a polymer or composite for a application, and relate processing to anisotropy and properties.",
+            "advanced": "Design for viscoelasticity, ageing and fibre-matrix failure; model composite strength and durability.",
+            "expert": "Develop polymer/composite systems or recycling methods with validated performance."
+          },
+          "prerequisites": [
+            "mat.phase-thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Polymer Science and Technology (Fried)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Mechanics of Composite Materials (Jones)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.ceramics",
+          "title": "Ceramics and Glasses",
+          "levels": {
+            "basic": "Explain ionic/covalent bonding in ceramics, brittle behaviour and the role of porosity.",
+            "intermediate": "Select a ceramic for thermal, dielectric or wear duty, and interpret strength statistics (Weibull).",
+            "advanced": "Design for flaw tolerance and thermal shock, and process ceramics with controlled microstructure.",
+            "expert": "Develop ceramic compositions or processing with measured reliability or performance gains."
+          },
+          "prerequisites": [
+            "mat.phase-thermodynamics"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to Ceramics (Kingery, Bowen, Uhlmann)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Ceramic Processing and Sintering (Rahaman)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.semiconductor-materials",
+          "title": "Semiconductor Materials",
+          "levels": {
+            "basic": "Explain silicon crystal growth, doping, carrier concentration and why purity matters.",
+            "intermediate": "Relate wafer specification, epitaxy and defects to device yield, and interpret resistivity/Hall measurements.",
+            "advanced": "Analyse compound semiconductors, strain engineering and defect control for advanced devices.",
+            "expert": "Develop materials or processes that improve device performance or yield, with measured evidence."
+          },
+          "prerequisites": [
+            "mat.crystal-structure"
+          ],
+          "sources": [
+            {
+              "name": "Semiconductor Material and Device Characterization (Schroder)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Silicon VLSI Technology (Plummer, Deal, Griffin)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "mat.characterization",
+          "title": "Materials Characterisation",
+          "levels": {
+            "basic": "Explain what optical microscopy, SEM, XRD and DSC measure, and prepare a sample correctly.",
+            "intermediate": "Select a technique for a question, acquire interpretable data, and quantify uncertainty.",
+            "advanced": "Combine complementary techniques, analyse spectra/diffraction quantitatively, and design a characterisation plan.",
+            "expert": "Develop characterisation methods or standards adopted by the community."
+          },
+          "prerequisites": [
+            "mat.crystal-structure",
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Materials Characterization: Introduction to Microscopic and Spectroscopic Methods (Leng)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Elements of X-ray Diffraction (Cullity, Stock)",
+              "kind": "textbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 16,
+      "slug": "industrial-engineering",
+      "title": "Industrial Engineering",
+      "summary": "Making systems of people, machines and material efficient and predictable: operations research, lean, production planning, quality, supply chain, automation, human factors and simulation. Improvement must be measured, not asserted.",
+      "subdomains": [
+        {
+          "id": "ind.operations-research",
+          "title": "Operations Research",
+          "levels": {
+            "basic": "Formulate a linear program, solve it with a tool, and interpret the objective and constraints.",
+            "intermediate": "Model scheduling, routing and inventory problems, and validate a solution against a baseline.",
+            "advanced": "Use integer, stochastic or multi-objective optimisation, and analyse sensitivity and bounds.",
+            "expert": "Develop new models or algorithms with proven solution-quality or speed improvements."
+          },
+          "prerequisites": [
+            "res.statistics",
+            "cs.algorithms"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to Operations Research (Hillier, Lieberman)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Linear Programming: Foundations and Extensions (Vanderbei)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ind.lean-manufacturing",
+          "title": "Lean and Process Improvement",
+          "levels": {
+            "basic": "Identify the seven wastes, map a value stream, and compute takt time and basic flow metrics.",
+            "intermediate": "Run a kaizen or 5S event, implement pull/kanban, and measure lead-time and WIP reduction.",
+            "advanced": "Design a lean system across a value stream, balance lines, and sustain improvement with standard work.",
+            "expert": "Develop improvement systems or methods with multi-site, measured results."
+          },
+          "prerequisites": [],
+          "sources": [
+            {
+              "name": "Lean Thinking (Womack, Jones)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Learning to See (Rother, Shook) \u2014 value-stream mapping",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ind.production-planning",
+          "title": "Production Planning and Inventory",
+          "levels": {
+            "basic": "Compute demand forecasts, safety stock and reorder points for a single item.",
+            "intermediate": "Build an aggregate plan and MRP run, and balance inventory cost against service level.",
+            "advanced": "Design multi-echelon inventory and capacity plans under uncertainty, and evaluate trade-offs with simulation.",
+            "expert": "Develop planning policies with measured service/cost improvement in a real operation."
+          },
+          "prerequisites": [
+            "ind.operations-research"
+          ],
+          "sources": [
+            {
+              "name": "Factory Physics (Hopp, Spearman)",
+              "kind": "textbook"
+            },
+            {
+              "name": "APICS/ASCM CPIM body of knowledge",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "ind.quality-engineering",
+          "title": "Quality Engineering",
+          "levels": {
+            "basic": "Use control charts and histograms, and distinguish common from special-cause variation.",
+            "intermediate": "Design a sampling plan, run MSA/gauge R&R, and close a corrective action with evidence.",
+            "advanced": "Apply DOE and six-sigma methods, design tolerances and reliability tests, and lead root-cause analysis.",
+            "expert": "Develop quality systems or statistical methods with measured defect reduction."
+          },
+          "prerequisites": [
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Introduction to Statistical Quality Control (Montgomery)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ISO 9001:2015 \u2014 Quality management systems",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "ind.supply-chain",
+          "title": "Supply Chain Management",
+          "levels": {
+            "basic": "Explain procurement, logistics, lead time and the bullwhip effect.",
+            "intermediate": "Design a sourcing and distribution plan, and evaluate supplier risk and total landed cost.",
+            "advanced": "Optimise a network for resilience and cost, model disruption scenarios, and set inventory policy across tiers.",
+            "expert": "Develop supply-chain strategies or models with measured resilience or cost outcomes."
+          },
+          "prerequisites": [
+            "ind.operations-research"
+          ],
+          "sources": [
+            {
+              "name": "Designing and Managing the Supply Chain (Simchi-Levi et al.)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Supply Chain Management (Chopra, Meindl)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "ind.automation",
+          "title": "Industrial Automation",
+          "levels": {
+            "basic": "Explain PLCs, sensors, actuators and the scan cycle, and read a ladder diagram.",
+            "intermediate": "Program a PLC sequence with interlocks and safety, and commission a sensor/actuator loop.",
+            "advanced": "Design a cell with safety-rated controls, HMI and traceability; integrate robots and conveyors.",
+            "expert": "Develop automation architectures or standards with measured throughput and safety gains."
+          },
+          "prerequisites": [
+            "el.microcontrollers",
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Programmable Logic Controllers (Bolton)",
+              "kind": "textbook"
+            },
+            {
+              "name": "IEC 61131-3 \u2014 PLC programming languages",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "ind.ergonomics",
+          "title": "Ergonomics and Human Factors",
+          "levels": {
+            "basic": "Explain anthropometry, posture, repetition and cognitive load, and identify an obvious ergonomic risk.",
+            "intermediate": "Conduct a task analysis and risk assessment (RULA/REBA), and redesign a workstation to reduce strain.",
+            "advanced": "Design human-machine interfaces and shift systems for safety and performance, validated with users.",
+            "expert": "Develop human-factors methods or standards adopted in an industry."
+          },
+          "prerequisites": [
+            "xd.human-factors"
+          ],
+          "sources": [
+            {
+              "name": "Human Factors in Engineering and Design (Sanders, McCormick)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ISO 9241 \u2014 Ergonomics of human-system interaction",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "ind.simulation",
+          "title": "Discrete-Event Simulation",
+          "levels": {
+            "basic": "Explain entities, queues, events and random sampling, and run a simple simulation model.",
+            "intermediate": "Build and validate a model of a process, run replications, and report confidence intervals.",
+            "advanced": "Design experiments on a simulation, calibrate to real data, and support a capacity decision.",
+            "expert": "Develop simulation methods or validation frameworks with measured decision impact."
+          },
+          "prerequisites": [
+            "res.statistics",
+            "ind.operations-research"
+          ],
+          "sources": [
+            {
+              "name": "Simulation Modeling and Analysis (Law)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Discrete-Event System Simulation (Banks et al.)",
+              "kind": "textbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 17,
+      "slug": "cross-disciplinary",
+      "title": "Cross-Disciplinary Engineering",
+      "summary": "Capabilities that no single discipline owns but every real system needs: applied physics, systems thinking, mechatronic integration, engineering economics, technical communication, sustainability and human factors.",
+      "subdomains": [
+        {
+          "id": "xd.applied-physics",
+          "title": "Applied Physics",
+          "levels": {
+            "basic": "Apply mechanics, electromagnetism and thermodynamics at the level needed to reason about a physical design.",
+            "intermediate": "Estimate magnitudes with dimensional analysis, and choose the correct physical model for a design decision.",
+            "advanced": "Derive coupled multi-physics models and identify which approximations dominate the error.",
+            "expert": "Establish new physical models or measurement methods that change engineering practice."
+          },
+          "prerequisites": [],
+          "sources": [
+            {
+              "name": "The Feynman Lectures on Physics, Vol. I\u2013II",
+              "kind": "open-textbook",
+              "url": "https://www.feynmanlectures.caltech.edu/"
+            },
+            {
+              "name": "University Physics (Young, Freedman)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "xd.systems-thinking",
+          "title": "Systems Thinking",
+          "levels": {
+            "basic": "Draw a system boundary, identify inputs/outputs and explain feedback and delay.",
+            "intermediate": "Map stakeholders, interfaces and failure modes; reason about emergent behaviour and unintended consequences.",
+            "advanced": "Model system dynamics, trade-offs and lifecycle costs, and design for resilience and evolvability.",
+            "expert": "Develop systems methods applied to new domains, with documented outcomes."
+          },
+          "prerequisites": [
+            "se.architecture"
+          ],
+          "sources": [
+            {
+              "name": "Thinking in Systems (Meadows)",
+              "kind": "textbook"
+            },
+            {
+              "name": "INCOSE Systems Engineering Handbook",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "xd.mechatronics",
+          "title": "Mechatronic Integration",
+          "levels": {
+            "basic": "Explain how sensors, actuators, electronics and software close a control loop in a physical device.",
+            "intermediate": "Build an integrated prototype with sensing, actuation, control and a user interface.",
+            "advanced": "Design for real-time constraints, noise, power and fault handling across mechanical/electrical/software boundaries.",
+            "expert": "Develop integrated product architectures with measured performance or reliability gains."
+          },
+          "prerequisites": [
+            "el.microcontrollers",
+            "rob.dynamics-control"
+          ],
+          "sources": [
+            {
+              "name": "Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering (Bolton)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Practical Electronics for Inventors (Scherz, Monk)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "xd.engineering-economics",
+          "title": "Engineering Economics",
+          "levels": {
+            "basic": "Compute present value, payback and simple ROI for an engineering option.",
+            "intermediate": "Compare alternatives with NPV/IRR and lifecycle cost, including maintenance and risk.",
+            "advanced": "Model uncertainty and capital structure, and make a defensible build/buy/defer recommendation.",
+            "expert": "Develop valuation or portfolio methods with measured decision quality improvement."
+          },
+          "prerequisites": [
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Engineering Economic Analysis (Newnan, Eschenbach, Lavelle)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Brealey, Myers, Allen, Principles of Corporate Finance",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "xd.technical-writing",
+          "title": "Technical Communication",
+          "levels": {
+            "basic": "Write a clear README or procedure with prerequisites, steps and expected output.",
+            "intermediate": "Write a design document or report with a claim, evidence, limitations and reproducible method.",
+            "advanced": "Write specifications and standards that others implement without asking follow-up questions.",
+            "expert": "Produce documentation adopted as a reference by a community or standards body."
+          },
+          "prerequisites": [
+            "res.scientific-writing"
+          ],
+          "sources": [
+            {
+              "name": "The Elements of Style (Strunk, White)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Google Technical Writing Courses",
+              "kind": "course",
+              "url": "https://developers.google.com/tech-writing"
+            }
+          ]
+        },
+        {
+          "id": "xd.sustainability",
+          "title": "Sustainability and Lifecycle",
+          "levels": {
+            "basic": "Explain energy, emissions and material flows, and identify the dominant lifecycle impact of a product.",
+            "intermediate": "Estimate a carbon/energy footprint with a stated boundary, and compare two design options.",
+            "advanced": "Design for circularity, repairability and end-of-life, and quantify trade-offs against performance and cost.",
+            "expert": "Develop assessment methods or designs with verified impact reductions."
+          },
+          "prerequisites": [
+            "xd.systems-thinking"
+          ],
+          "sources": [
+            {
+              "name": "ISO 14040/14044 \u2014 Life cycle assessment",
+              "kind": "standard"
+            },
+            {
+              "name": "Cradle to Cradle (McDonough, Braungart)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "xd.human-factors",
+          "title": "Human Factors",
+          "levels": {
+            "basic": "Explain perception, workload, error and the difference between a mistake and a slip.",
+            "intermediate": "Apply usability heuristics, run a task-based evaluation, and design an interface that prevents misuse.",
+            "advanced": "Design safety-critical human-machine interaction and validate with users under realistic load.",
+            "expert": "Develop human-factors methods or standards adopted in an industry."
+          },
+          "prerequisites": [
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "The Design of Everyday Things (Norman)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ISO 9241 \u2014 Ergonomics of human-system interaction",
+              "kind": "standard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 18,
+      "slug": "research-methodology",
+      "title": "Research Methodology",
+      "summary": "Turning a question into defensible knowledge: literature review, experiment design, statistics, reproducibility, writing and peer review. This division is what separates a claim from a finding.",
+      "subdomains": [
+        {
+          "id": "res.literature-review",
+          "title": "Literature Review",
+          "levels": {
+            "basic": "Search a database with keywords, distinguish primary from secondary sources, and summarise a paper accurately.",
+            "intermediate": "Build a structured review with inclusion criteria, extract claims and evidence, and identify the gap you will address.",
+            "advanced": "Conduct a systematic review, assess bias and quality, and synthesise conflicting evidence honestly.",
+            "expert": "Produce a review that changes how a field frames a problem, with a reproducible protocol."
+          },
+          "prerequisites": [],
+          "sources": [
+            {
+              "name": "Cochrane Handbook for Systematic Reviews of Interventions",
+              "kind": "standard",
+              "url": "https://training.cochrane.org/handbook"
+            },
+            {
+              "name": "They Say / I Say (Graff, Birkenstein) \u2014 argument framing",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "res.experiment-design",
+          "title": "Experiment Design",
+          "levels": {
+            "basic": "State a hypothesis, define variables and controls, and describe what would falsify the claim.",
+            "intermediate": "Design a controlled experiment with randomisation and blocking, and choose sample sizes from a power calculation.",
+            "advanced": "Design factorial or sequential experiments, handle confounders, and pre-register the analysis.",
+            "expert": "Develop experimental designs or instruments that enable questions previously unanswerable."
+          },
+          "prerequisites": [
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Design and Analysis of Experiments (Montgomery)",
+              "kind": "textbook"
+            },
+            {
+              "name": "Statistics for Experimenters (Box, Hunter, Hunter)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "res.statistics",
+          "title": "Statistics and Inference",
+          "levels": {
+            "basic": "Compute mean, variance and confidence intervals, and interpret a p-value and effect size correctly.",
+            "intermediate": "Choose and run the right test, check assumptions, correct for multiple comparisons, and report uncertainty.",
+            "advanced": "Apply Bayesian, hierarchical or causal methods, and design analyses robust to model misspecification.",
+            "expert": "Develop statistical methods or correct a widespread inferential error with demonstrated impact."
+          },
+          "prerequisites": [
+            "ai.math-foundations"
+          ],
+          "sources": [
+            {
+              "name": "Statistical Inference (Casella, Berger)",
+              "kind": "textbook"
+            },
+            {
+              "name": "All of Statistics (Wasserman)",
+              "kind": "textbook"
+            }
+          ]
+        },
+        {
+          "id": "res.reproducibility",
+          "title": "Reproducibility and Open Science",
+          "levels": {
+            "basic": "Record environment, versions and commands so another person can rerun the work.",
+            "intermediate": "Package code, data and configuration with a one-command reproduction, and archive it with a DOI.",
+            "advanced": "Design reproducible pipelines for large experiments, and audit a result for hidden dependencies.",
+            "expert": "Build reproducibility infrastructure or policy adopted by a community."
+          },
+          "prerequisites": [
+            "res.experiment-design",
+            "tool.git"
+          ],
+          "sources": [
+            {
+              "name": "The Turing Way \u2014 reproducible research handbook",
+              "kind": "open-book",
+              "url": "https://the-turing-way.netlify.app/"
+            },
+            {
+              "name": "ACM Artifact Review and Badging",
+              "kind": "standard",
+              "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current"
+            }
+          ]
+        },
+        {
+          "id": "res.scientific-writing",
+          "title": "Scientific Writing and Publishing",
+          "levels": {
+            "basic": "Write an abstract, methods and results section that a reader can follow without the code.",
+            "intermediate": "Write a paper with a clear contribution, honest limitations and figures that carry the argument.",
+            "advanced": "Frame a contribution for the right venue, respond to reviewers substantively, and handle authorship and conflicts.",
+            "expert": "Author work that changes practice, and mentor others through publication."
+          },
+          "prerequisites": [
+            "res.literature-review"
+          ],
+          "sources": [
+            {
+              "name": "Writing Science (Schimel)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ICMJE Recommendations \u2014 authorship and reporting",
+              "kind": "standard",
+              "url": "https://www.icmje.org/recommendations/"
+            }
+          ]
+        },
+        {
+          "id": "res.peer-review",
+          "title": "Peer Review and Evaluation",
+          "levels": {
+            "basic": "Review a paper for clarity, correctness and whether the evidence supports the claim.",
+            "intermediate": "Write a structured review with major/minor issues and a defensible recommendation.",
+            "advanced": "Evaluate statistical validity, reproducibility and novelty, and detect overclaiming.",
+            "expert": "Serve as an editor or method reviewer, and improve standards for a venue or field."
+          },
+          "prerequisites": [
+            "res.literature-review",
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "COPE Ethical Guidelines for Peer Reviewers",
+              "kind": "standard",
+              "url": "https://publicationethics.org/guidance/Guidelines"
+            },
+            {
+              "name": "Nature Peer Review \u2014 principles and practice",
+              "kind": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "division": 19,
+      "slug": "engineering-tools",
+      "title": "Engineering Tools",
+      "summary": "The instruments of the trade: version control, CAD/CAE, simulation, measurement, lab safety and build systems. Tool fluency is not the skill \u2014 knowing when a tool's answer is trustworthy is.",
+      "subdomains": [
+        {
+          "id": "tool.git",
+          "title": "Version Control Practice",
+          "levels": {
+            "basic": "Initialise a repository, commit coherent changes, branch and merge, and write a message that explains why.",
+            "intermediate": "Use rebase, bisect and tags deliberately; review diffs for scope; automate checks in CI.",
+            "advanced": "Design branching/release policy for a team, recover safely from history errors, and manage large assets or monorepos.",
+            "expert": "Build workflows or tooling adopted across projects with measured integration reliability."
+          },
+          "prerequisites": [
+            "se.version-control"
+          ],
+          "sources": [
+            {
+              "name": "Pro Git (Chacon, Straub)",
+              "kind": "open-book",
+              "url": "https://git-scm.com/book/en/v2"
+            },
+            {
+              "name": "Git documentation",
+              "kind": "documentation",
+              "url": "https://git-scm.com/docs"
+            }
+          ]
+        },
+        {
+          "id": "tool.cad-cae",
+          "title": "CAD/CAE Practice",
+          "levels": {
+            "basic": "Create a parametric part and drawing in a CAD tool, and export STEP/STL for downstream use.",
+            "intermediate": "Build assemblies and run a linear CAE study with realistic constraints, then check mesh convergence.",
+            "advanced": "Automate CAD/CAE workflows with scripts, manage configurations, and validate simulation against test.",
+            "expert": "Develop CAD/CAE automation or validation methods adopted by a team."
+          },
+          "prerequisites": [
+            "mech.cad"
+          ],
+          "sources": [
+            {
+              "name": "FreeCAD documentation",
+              "kind": "documentation",
+              "url": "https://wiki.freecad.org/"
+            },
+            {
+              "name": "CalculiX/PrePoMax documentation",
+              "kind": "documentation",
+              "url": "https://www.preponmax.com/"
+            }
+          ]
+        },
+        {
+          "id": "tool.simulation",
+          "title": "Simulation Practice",
+          "levels": {
+            "basic": "Run a simulation with stated inputs and boundary conditions, and recognise that output is a model, not truth.",
+            "intermediate": "Validate a model against an analytical case or experiment, and report convergence and uncertainty.",
+            "advanced": "Design a simulation campaign, automate parameter sweeps, and quantify model-form and numerical error.",
+            "expert": "Develop simulation methodology or verification standards adopted in a domain."
+          },
+          "prerequisites": [
+            "res.statistics"
+          ],
+          "sources": [
+            {
+              "name": "Verification and Validation in Computational Science (Roache)",
+              "kind": "textbook"
+            },
+            {
+              "name": "ASME V&V 10/20 \u2014 verification and validation standards",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "tool.measurement",
+          "title": "Measurement Instrumentation",
+          "levels": {
+            "basic": "Use a DMM, scope, calipers and a scale correctly, record units, and repeat a measurement.",
+            "intermediate": "Design a measurement plan with calibration, uncertainty and sampling rate appropriate to the phenomenon.",
+            "advanced": "Build automated data acquisition with correct grounding, filtering and time synchronisation.",
+            "expert": "Develop measurement systems or calibration standards adopted by others."
+          },
+          "prerequisites": [
+            "ee.measurement"
+          ],
+          "sources": [
+            {
+              "name": "NIST Guide to the Expression of Uncertainty in Measurement (GUM)",
+              "kind": "standard"
+            },
+            {
+              "name": "Measurement Systems Analysis (AIAG MSA, 4th ed.)",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "tool.lab-safety",
+          "title": "Laboratory and Workshop Safety",
+          "levels": {
+            "basic": "Identify electrical, chemical, mechanical and laser hazards, and use PPE and an emergency stop correctly.",
+            "intermediate": "Write and follow a risk assessment and safe operating procedure for a real setup.",
+            "advanced": "Design a safe lab layout and energy-isolation scheme, and lead incident investigation.",
+            "expert": "Set safety standards or training programs with audited compliance."
+          },
+          "prerequisites": [
+            "ee.electrical-safety"
+          ],
+          "sources": [
+            {
+              "name": "OSHA Laboratory Standard (29 CFR 1910.1450)",
+              "kind": "regulation"
+            },
+            {
+              "name": "IEC 61010-1 \u2014 Safety requirements for electrical equipment",
+              "kind": "standard"
+            }
+          ]
+        },
+        {
+          "id": "tool.build-systems",
+          "title": "Build and Dependency Systems",
+          "levels": {
+            "basic": "Use a package manager and a build tool to install, build and run a project reproducibly.",
+            "intermediate": "Write a reproducible build with pinned dependencies and a lockfile, and cache it in CI.",
+            "advanced": "Design hermetic, cross-platform builds and dependency policies; diagnose supply-chain and toolchain issues.",
+            "expert": "Develop build systems or reproducible-build methods adopted across projects."
+          },
+          "prerequisites": [
+            "sys.linux-administration"
+          ],
+          "sources": [
+            {
+              "name": "Reproducible Builds project",
+              "kind": "documentation",
+              "url": "https://reproducible-builds.org/docs/"
+            },
+            {
+              "name": "Bazel documentation",
+              "kind": "documentation",
+              "url": "https://bazel.build/docs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

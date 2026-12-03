@@ -1,0 +1,24 @@
+name: engineering-skill-quality-assurance
+version: 1.0.0
+level: 3
+division: 00-governance
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.experiment-design, res.statistics, res.peer-review]
+sources:
+  - name: "ESR Master Engineering Taxonomy v1"
+    kind: standard
+    license: CC-BY-4.0
+    used_for: sections 3, 5, 10
+  - name: "ACM Artifact Review and Badging"
+    kind: standard
+    url: https://www.acm.org/publications/policies/artifact-review-and-badging-current
+    license: CC-BY-4.0
+    used_for: independence and reproducibility gates
+  - name: "Google SRE Workbook — postmortem culture"
+    kind: open-book
+    url: https://sre.google/workbook/postmortem-culture/
+    license: CC-BY-4.0
+    used_for: section 7 failure analysis
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

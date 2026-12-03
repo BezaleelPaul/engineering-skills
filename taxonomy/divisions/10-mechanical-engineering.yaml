@@ -1,0 +1,123 @@
+division: 10
+slug: mechanical-engineering
+title: Mechanical Engineering
+summary: >
+  Force, motion, heat and fluids turned into machines that hold together:
+  statics and dynamics, materials behaviour, thermodynamics, fluid mechanics,
+  machine elements, CAD, manufacturing and simulation. Calculations must close
+  against measurement, not just against a model.
+
+subdomains:
+  - id: mech.statics-dynamics
+    title: Statics and Dynamics
+    levels:
+      basic: "Draw free-body diagrams, solve equilibrium problems, and compute motion under constant acceleration."
+      intermediate: "Analyse multi-body systems, trusses and frames, and solve dynamics problems with energy and momentum methods."
+      advanced: "Model vibrations, damping and transient loads; derive equations of motion for coupled systems."
+      expert: "Develop new analytical or experimental methods in mechanics, validated against physical measurement."
+    prerequisites: [xd.applied-physics]
+    sources:
+      - name: "Engineering Mechanics: Statics and Dynamics (Hibbeler)"
+        kind: textbook
+      - name: MIT OCW 8.01 Classical Mechanics
+        kind: course
+
+  - id: mech.materials-mechanics
+    title: Mechanics of Materials
+    levels:
+      basic: "Compute stress, strain and elastic deformation under axial, bending and torsional loads, and read a stress-strain curve."
+      intermediate: "Apply failure theories, analyse combined loading, and select a material and safety factor for a real part."
+      advanced: "Analyse fatigue, creep, buckling and fracture; design for a target life with quantified uncertainty."
+      expert: "Develop constitutive models or validated design methods for new materials or extreme conditions."
+    prerequisites: [mech.statics-dynamics, mat.mechanical-behavior]
+    sources:
+      - name: Mechanics of Materials (Hibbeler)
+        kind: textbook
+      - name: Shigley's Mechanical Engineering Design
+        kind: textbook
+
+  - id: mech.thermodynamics
+    title: Thermodynamics and Heat Transfer
+    levels:
+      basic: "Apply the first law to closed and open systems, and compute conduction, convection and radiation heat rates."
+      intermediate: "Analyse cycles (Rankine, Brayton, refrigeration), size heat exchangers, and compute thermal resistance networks."
+      advanced: "Model transient and coupled heat transfer, evaluate exergy and efficiency limits, and design for thermal management."
+      expert: "Develop thermodynamic models or heat-transfer techniques with measured performance improvements."
+    prerequisites: [xd.applied-physics]
+    sources:
+      - name: Fundamentals of Engineering Thermodynamics (Moran, Shapiro)
+        kind: textbook
+      - name: Fundamentals of Heat and Mass Transfer (Incropera et al.)
+        kind: textbook
+
+  - id: mech.fluid-mechanics
+    title: Fluid Mechanics
+    levels:
+      basic: "Apply continuity and Bernoulli, compute Reynolds number, and distinguish laminar from turbulent flow."
+      intermediate: "Design pipe networks and pumps, estimate losses, and measure flow rate and pressure drop."
+      advanced: "Analyse boundary layers, compressible flow and CFD results critically; validate against experiment."
+      expert: "Develop flow models, devices or measurement techniques with peer-reviewed validation."
+    prerequisites: [mech.thermodynamics, mech.statics-dynamics]
+    sources:
+      - name: Fluid Mechanics (White)
+        kind: textbook
+      - name: Boundary Layer Theory (Schlichting)
+        kind: textbook
+
+  - id: mech.machine-design
+    title: Machine Design
+    levels:
+      basic: "Select bearings, shafts and fasteners for a load, and explain fits, tolerances and standard parts."
+      intermediate: "Design a gearbox, linkage or frame to a specification, check strength and deflection, and produce a drawing set."
+      advanced: "Design for fatigue, wear, vibration and manufacturability; run tolerance stack-ups and failure-mode analysis."
+      expert: "Create machine elements or design methodologies with measured reliability or efficiency gains."
+    prerequisites: [mech.materials-mechanics, mech.statics-dynamics]
+    sources:
+      - name: Shigley's Mechanical Engineering Design
+        kind: textbook
+      - name: "Machine Design: An Integrated Approach (Norton)"
+        kind: textbook
+
+  - id: mech.cad
+    title: CAD and Technical Drawing
+    levels:
+      basic: "Model a part and assembly with correct dimensions, and export a manufacturable drawing."
+      intermediate: "Produce parametric models, assemblies with mates, and drawings with GD&T that a shop can build from."
+      advanced: "Design complex assemblies with tolerance analysis, design-for-manufacture rules and configuration control."
+      expert: "Develop CAD methodologies or automation that measurably reduce design time and errors."
+    prerequisites: [mech.statics-dynamics]
+    sources:
+      - name: ASME Y14.5 — Dimensioning and Tolerancing
+        kind: standard
+      - name: FreeCAD documentation
+        kind: documentation
+        url: https://wiki.freecad.org/
+
+  - id: mech.manufacturing
+    title: Manufacturing Processes
+    levels:
+      basic: "Explain machining, casting, molding, sheet metal and additive processes, and their tolerances and cost drivers."
+      intermediate: "Choose a process for a part, design for it, and specify inspection criteria that match the process capability."
+      advanced: "Design for production volume, tooling and assembly; analyse cost, cycle time and defect modes."
+      expert: "Develop manufacturing processes or DFM methods with measured yield, cost or lead-time improvements."
+    prerequisites: [mech.cad, mech.materials-mechanics]
+    sources:
+      - name: Manufacturing Engineering and Technology (Kalpakjian, Schmid)
+        kind: textbook
+      - name: "ASM Handbook — Volume 16: Machining"
+        kind: reference
+
+  - id: mech.fea
+    title: Finite Element Analysis
+    levels:
+      basic: "Explain discretisation, elements, boundary conditions and mesh convergence at a conceptual level."
+      intermediate: "Build a linear static model, apply realistic loads and constraints, check convergence, and validate against a hand calculation."
+      advanced: "Run nonlinear, modal or transient analyses, judge model error, and correlate simulation with physical test."
+      expert: "Develop FE methods or material models adopted beyond a single project, with validation evidence."
+    prerequisites: [mech.materials-mechanics, mech.statics-dynamics]
+    sources:
+      - name: A First Course in Finite Elements (Fish, Belytschko)
+        kind: textbook
+      - name: NASTRAN/CalculiX user documentation
+        kind: documentation
+        url: https://www.dhondt.de/ccx_d02.pdf
