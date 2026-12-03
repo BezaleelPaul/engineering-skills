@@ -1,0 +1,23 @@
+name: automation
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.automation]
+sources:
+  - name: "Liu & Layland (1973), Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment"
+    kind: paper
+    license: unknown
+    used_for: rate-monotonic bound
+  - name: "Joseph & Pandya (1986), Finding Response Times in a Real-Time System"
+    kind: paper
+    license: unknown
+    used_for: response-time analysis
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/automation.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

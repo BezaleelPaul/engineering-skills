@@ -1,0 +1,27 @@
+name: ergonomics
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.ergonomics]
+sources:
+  - name: "Waters et al. (1993), Revised NIOSH equation for manual lifting"
+    kind: paper
+    license: unknown
+    used_for: lifting equation
+  - name: "McAtamney & Corlett (1993), RULA"
+    kind: paper
+    license: unknown
+    used_for: postural assessment
+  - name: "Pheasant & Haslegrave, Bodyspace"
+    kind: textbook
+    license: unknown
+    used_for: anthropometry
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/ergonomics.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

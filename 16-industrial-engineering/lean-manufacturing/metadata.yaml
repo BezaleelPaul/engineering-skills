@@ -1,0 +1,27 @@
+name: lean-manufacturing
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.lean-manufacturing]
+sources:
+  - name: "Womack & Jones, Lean Thinking"
+    kind: textbook
+    license: unknown
+    used_for: value, flow, pull
+  - name: "Rother & Shook, Learning to See"
+    kind: textbook
+    license: unknown
+    used_for: value-stream mapping
+  - name: "Nakajima, Introduction to TPM"
+    kind: textbook
+    license: unknown
+    used_for: OEE
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/lean.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

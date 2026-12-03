@@ -1,0 +1,23 @@
+name: operations-research
+version: 1.0.0
+level: 2
+division: 16-industrial-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ind.operations-research]
+sources:
+  - name: "Hillier & Lieberman, Introduction to Operations Research"
+    kind: textbook
+    license: unknown
+    used_for: models and methods
+  - name: "Bertsimas & Tsitsiklis, Introduction to Linear Optimization"
+    kind: textbook
+    license: unknown
+    used_for: linear models
+  - name: "Python itertools documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/itertools.html
+    license: PSF-2.0
+    used_for: tools/or.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
