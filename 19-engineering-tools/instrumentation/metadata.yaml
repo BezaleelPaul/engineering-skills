@@ -1,0 +1,23 @@
+name: instrumentation
+version: 1.0.0
+level: 2
+division: 19-engineering-tools
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [tool.measurement]
+sources:
+  - name: "Fluke and Keysight DMM application notes"
+    kind: reference
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Horowitz & Hill, The Art of Electronics"
+    kind: textbook
+    license: unknown
+    used_for: loading and four-wire sensing
+  - name: "JCGM 100:2008 - uncertainty framework"
+    kind: standard
+    url: https://www.bipm.org/en/committees/jc/jcgm/publications
+    license: unknown
+    used_for: error-budget combination
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

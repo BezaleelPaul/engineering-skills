@@ -1,0 +1,24 @@
+name: measurement
+version: 1.0.0
+level: 2
+division: 06-electrical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ee.measurement]
+sources:
+  - name: "JCGM 100:2008 - Guide to the Expression of Uncertainty in Measurement"
+    kind: standard
+    url: https://www.bipm.org/en/committees/jc/jcgm/publications
+    license: unknown
+    used_for: sections 5, 7
+  - name: "NIST SP 811 - Guide for the Use of the SI"
+    kind: standard
+    url: https://www.nist.gov/pubs/sp/811/final
+    license: public-domain
+    used_for: reporting conventions
+  - name: "Horowitz & Hill, The Art of Electronics"
+    kind: textbook
+    license: unknown
+    used_for: loading and measurement practice
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
