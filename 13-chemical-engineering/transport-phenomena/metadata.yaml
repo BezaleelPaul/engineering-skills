@@ -1,0 +1,23 @@
+name: transport-phenomena
+version: 1.0.0
+level: 2
+division: 13-chemical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [chem.transport-phenomena]
+sources:
+  - name: "Bird, Stewart & Lightfoot, Transport Phenomena"
+    kind: textbook
+    license: unknown
+    used_for: unified transport
+  - name: "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer"
+    kind: textbook
+    license: unknown
+    used_for: correlations
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/transport.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
