@@ -1,6 +1,9 @@
 # 15-materials-engineering
 
-Skills for this division are not authored yet.
+Authored skills:
+
+- [`crystal-structure`](crystal-structure/) — covers `mat.crystal-structure`
+- [`materials-characterization`](materials-characterization/) — covers `mat.characterization`
 
 Source of truth: `taxonomy/divisions/15-materials-engineering.yaml`.
 Generated competencies: `docs/divisions/15-materials-engineering.md`.

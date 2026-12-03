@@ -1,0 +1,23 @@
+name: materials-characterization
+version: 1.0.0
+level: 2
+division: 15-materials-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [mat.characterization]
+sources:
+  - name: "Cullity & Stock, Elements of X-ray Diffraction"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Leng, Materials Characterization"
+    kind: textbook
+    license: unknown
+    used_for: complementary techniques
+  - name: "Python math documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/math.html
+    license: PSF-2.0
+    used_for: tools/xrd.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
