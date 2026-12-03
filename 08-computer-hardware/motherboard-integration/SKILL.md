@@ -1,5 +1,5 @@
 ---
-name: motherboard-design
+name: motherboard-integration
 description: Integrate compute, memory and power on one board - power delivery and VRM phase load, rail budgets, decoupling and sequencing, stackup and routing, and connectors, with a runnable calculator. Use when a rail browns out under load, when a VRM runs hot, or when the board works on the bench and not in the chassis.
 origin: Engineering-Intelligence/engineering-skills
 ---

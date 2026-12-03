@@ -8,7 +8,7 @@ Authored skills:
 - [`gpu-architecture`](gpu-architecture/) — covers `hw.gpu-architecture`
 - [`io-buses`](io-buses/) — covers `hw.io-buses`
 - [`memory-systems`](memory-systems/) — covers `hw.memory-systems`
-- [`motherboard-design`](motherboard-design/) — covers `hw.motherboard-design`
+- [`motherboard-integration`](motherboard-integration/) — covers `hw.motherboard-design`
 - [`thermal-mechanical`](thermal-mechanical/) — covers `hw.thermal-mechanical`
 
 Source of truth: `taxonomy/divisions/08-computer-hardware.yaml`.
