@@ -1,0 +1,23 @@
+name: sustainability
+version: 1.0.0
+level: 2
+division: 17-cross-disciplinary
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [xd.sustainability]
+sources:
+  - name: "ISO 14040/14044 - Life cycle assessment"
+    kind: standard
+    license: unknown
+    used_for: sections 5, 7
+  - name: "GHG Protocol - product and corporate accounting"
+    kind: standard
+    url: https://ghgprotocol.org/
+    license: unknown
+    used_for: boundary and factors
+  - name: "McDonough & Braungart, Cradle to Cradle"
+    kind: textbook
+    license: unknown
+    used_for: circularity framing
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

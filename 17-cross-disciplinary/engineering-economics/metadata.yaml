@@ -1,0 +1,22 @@
+name: engineering-economics
+version: 1.0.0
+level: 2
+division: 17-cross-disciplinary
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [xd.engineering-economics]
+sources:
+  - name: "Newnan, Eschenbach & Lavelle, Engineering Economic Analysis"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Brealey, Myers & Allen, Principles of Corporate Finance"
+    kind: textbook
+    license: unknown
+    used_for: discounting and risk
+  - name: "ISO 15686 - service life planning"
+    kind: standard
+    license: unknown
+    used_for: lifecycle cost
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
