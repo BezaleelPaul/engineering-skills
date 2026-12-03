@@ -1,0 +1,23 @@
+name: bring-up-validation
+version: 1.0.0
+level: 2
+division: 08-computer-hardware
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [hw.bring-up-validation]
+sources:
+  - name: "el.hardware-verification - functional verification"
+    kind: skill
+    license: CC-BY-4.0
+    used_for: testbenches and coverage
+  - name: "hw.motherboard-design - the board under test"
+    kind: skill
+    license: CC-BY-4.0
+    used_for: bring-up context
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/bringup.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

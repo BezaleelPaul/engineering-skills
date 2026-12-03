@@ -1,0 +1,24 @@
+name: io-buses
+version: 1.0.0
+level: 2
+division: 08-computer-hardware
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [hw.io-buses]
+sources:
+  - name: "PCI-SIG specifications"
+    kind: standard
+    url: https://pcisig.com/specifications
+    license: unknown
+    used_for: generations, encoding, protocol
+  - name: "Hennessy & Patterson, Computer Architecture"
+    kind: textbook
+    license: unknown
+    used_for: I/O systems
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/bus.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
