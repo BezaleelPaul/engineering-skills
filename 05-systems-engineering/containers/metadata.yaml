@@ -1,0 +1,25 @@
+name: containers
+version: 1.0.0
+level: 2
+division: 05-systems-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [sys.containers]
+sources:
+  - name: "Linux cgroup v2 documentation"
+    kind: documentation
+    url: https://docs.kernel.org/admin-guide/cgroup-v2.html
+    license: GPL-2.0
+    used_for: CPU, memory and PID limits
+  - name: "Kubernetes documentation - resource management"
+    kind: documentation
+    url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    license: CC-BY-4.0
+    used_for: requests, limits and QoS
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/cgroup.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
