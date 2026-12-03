@@ -1,6 +1,6 @@
 # 18-research-methodology
 
-Skills for this division are not authored yet.
+Authored skill: [`statistical-inference`](statistical-inference/) — covers `res.statistics`.
 
 Source of truth: `taxonomy/divisions/18-research-methodology.yaml`.
 Generated competencies: `docs/divisions/18-research-methodology.md`.

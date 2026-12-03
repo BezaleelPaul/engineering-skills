@@ -1,6 +1,6 @@
 ---
 name: statistical-inference
-description: Design and report an inferential comparison so the conclusion is defensible - choose the test from the data type, compute sample size or minimum detectable effect before collecting, and state uncertainty instead of a bare p-value. Use when planning an A/B test, reporting an experiment, reviewing a significance claim, or deciding whether an observed difference is real.
+description: Power analysis, sample sizing and defensible reporting for an inferential comparison - choose the test from the data type, compute sample size or minimum detectable effect before collecting, and state uncertainty instead of a bare p-value. Use when planning an A/B test, reporting an experiment, reviewing a significance claim, or deciding whether an observed difference is real.
 origin: Engineering-Intelligence/engineering-skills
 ---
 
