@@ -1,0 +1,19 @@
+name: circuit-analysis
+version: 1.0.0
+level: 2
+division: 06-electrical-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [ee.circuit-fundamentals]
+sources:
+  - name: "Horowitz & Hill, The Art of Electronics (3rd ed.)"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7, 9
+  - name: "MIT OCW 6.002 Circuits and Electronics"
+    kind: course
+    url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+    license: CC-BY-NC-SA-4.0
+    used_for: analysis foundations
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

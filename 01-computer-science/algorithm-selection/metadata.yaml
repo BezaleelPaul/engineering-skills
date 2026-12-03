@@ -1,0 +1,19 @@
+name: algorithm-selection
+version: 1.0.0
+level: 2
+division: 01-computer-science
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [cs.algorithms, cs.data-structures, cs.complexity-theory]
+sources:
+  - name: "CLRS, Introduction to Algorithms (4th ed.)"
+    kind: textbook
+    license: unknown
+    used_for: sections 2, 5, 11
+  - name: "Python documentation - TimeComplexity of built-in containers"
+    kind: documentation
+    url: https://wiki.python.org/moin/TimeComplexity
+    license: PSF-2.0
+    used_for: examples and container costs
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

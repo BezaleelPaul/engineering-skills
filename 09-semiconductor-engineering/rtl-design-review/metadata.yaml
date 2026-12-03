@@ -1,0 +1,24 @@
+name: rtl-design-review
+version: 1.0.0
+level: 2
+division: 09-semiconductor-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [semi.rtl-design, semi.verification, el.hardware-verification]
+sources:
+  - name: "RTL Modeling with SystemVerilog for Simulation and Synthesis (Sutherland, Mills)"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "lowRISC Verilog Coding Style Guide"
+    kind: standard
+    url: https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md
+    license: Apache-2.0
+    used_for: review checklist
+  - name: "OpenROAD documentation"
+    kind: documentation
+    url: https://openroad.readthedocs.io/
+    license: Apache-2.0
+    used_for: synthesis expectations
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

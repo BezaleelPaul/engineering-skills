@@ -1,0 +1,23 @@
+name: statistical-inference
+version: 1.0.0
+level: 2
+division: 18-research-methodology
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [res.statistics, res.experiment-design]
+sources:
+  - name: "Casella & Berger, Statistical Inference"
+    kind: textbook
+    license: unknown
+    used_for: sections 2, 5, 7
+  - name: "statsmodels documentation"
+    kind: documentation
+    url: https://www.statsmodels.org/stable/index.html
+    license: BSD-3-Clause
+    used_for: analysis-side reference
+  - name: "ASA Statement on p-values (Wasserstein & Lazar)"
+    kind: paper
+    license: unknown
+    used_for: reporting rules in sections 7 and 10
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

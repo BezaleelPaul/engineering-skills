@@ -1,0 +1,20 @@
+name: git-history-safety
+version: 1.0.0
+level: 2
+division: 19-engineering-tools
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [tool.git, se.version-control]
+sources:
+  - name: "Pro Git, 2nd ed. (Chacon, Straub)"
+    kind: open-book
+    url: https://git-scm.com/book/en/v2
+    license: CC-BY-NC-SA-3.0
+    used_for: sections 2, 5, 7
+  - name: "Conventional Commits 1.0.0"
+    kind: standard
+    url: https://www.conventionalcommits.org/en/v1.0.0/
+    license: CC-BY-4.0
+    used_for: message format in examples
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

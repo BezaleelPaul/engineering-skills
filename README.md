@@ -33,11 +33,32 @@ Every competency is written at four depths, and each level must be *verifiable*:
 ## Install into an agent
 
 ```sh
-./scripts/install-skills.sh          # symlink governance + taxonomy skills into the catalog
+./scripts/install-skills.sh          # symlink every skill into the catalog
 ```
 
-The skills are written to the Antigravity/OpenCode shared catalog
-(`~/.gemini/config/skills`), so both `agy` and OpenCode discover them.
+The script discovers any directory containing a `SKILL.md`, so adding a skill
+does not require editing it. Both `agy` and OpenCode pick the catalog up
+immediately.
+
+## Pilot skills (first wave)
+
+| Skill | Division | Level | Executable check |
+|---|---|---:|---|
+| `algorithm-selection` | 01 Computer Science | 2 | `tools/bench_scale.py` fits measured growth |
+| `circuit-analysis` | 06 Electrical | 2 | `tools/divider.py` divider/RC with tolerance |
+| `pcb-impedance-design` | 07 Electronics | 2 | `tools/impedance.py` width solver + delay |
+| `rtl-design-review` | 09 Semiconductor | 2 | `tools/rtl_lint.py` assignment/latch rules |
+| `statistical-inference` | 18 Research | 2 | `tools/power.py` sample size + MDE |
+| `git-history-safety` | 19 Tools | 2 | `tools/preflight.sh` repo/branch gate |
+
+Each has fundamentals, a numbered procedure, a worked example, references,
+tests that fail on a plausible mistake, and an honest `unbenchmarked` protocol.
+Run them with:
+
+```sh
+python3 scripts/validate_repo.py
+```
+
 
 ## Work with the taxonomy
 

@@ -1,0 +1,23 @@
+name: pcb-impedance-design
+version: 1.0.0
+level: 2
+division: 07-electronics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [el.pcb-design, el.signal-integrity]
+sources:
+  - name: "IPC-2221/2222 - Generic and high-speed board design standards"
+    kind: standard
+    license: unknown
+    used_for: sections 5, 6, 9
+  - name: "KiCad documentation - stackup and design rules"
+    kind: documentation
+    url: https://docs.kicad.org/
+    license: CC-BY-SA-4.0
+    used_for: section 6 workflow
+  - name: "Bogatin, Signal and Power Integrity - Simplified"
+    kind: textbook
+    license: unknown
+    used_for: return-path rules and intuition
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

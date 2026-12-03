@@ -1,33 +1,27 @@
 #!/usr/bin/env bash
-# Install the ESR governance skills into the shared Antigravity/OpenCode catalog.
-# Idempotent: symlinks are replaced, not duplicated.
+# Install every ESR skill into the shared Antigravity/OpenCode catalog.
+# Discovers any directory containing a SKILL.md, so new skills need no edit here.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG="${GEMINI_CONFIG_DIR:-$HOME/.gemini/config}/skills"
 OPENCODE="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"
 
-SKILLS=(
-  "00-governance/engineering-skill-standard:engineering-skill-standard"
-  "00-governance/engineering-skill-quality-assurance:engineering-skill-quality-assurance"
-  "00-governance/engineering-attribution:engineering-attribution"
-  "00-governance/engineering-taxonomy:engineering-taxonomy"
-)
-
 mkdir -p "$CATALOG" "$OPENCODE"
 
-for entry in "${SKILLS[@]}"; do
-  src="${entry%%:*}"
-  name="${entry##*:}"
-  if [[ ! -f "$ROOT/$src/SKILL.md" ]]; then
-    echo "skip $name (missing $src/SKILL.md)" >&2
-    continue
-  fi
-  ln -sfn "$ROOT/$src" "$CATALOG/$name"
-  ln -sfn "$ROOT/$src" "$OPENCODE/$name"
+count=0
+while IFS= read -r md; do
+  dir="$(dirname "$md")"
+  name="$(awk -F': *' '/^name:/{print $2; exit}' "$md" | tr -d "\"'")"
+  [[ -z "$name" ]] && { echo "skip $dir (no name in frontmatter)" >&2; continue; }
+  ln -sfn "$dir" "$CATALOG/$name"
+  ln -sfn "$dir" "$OPENCODE/$name"
   echo "linked $name"
-done
+  count=$((count + 1))
+done < <(find "$ROOT" -mindepth 3 -maxdepth 3 -name SKILL.md \
+           -not -path "*/.git/*" -not -path "*/node_modules/*" | sort)
 
-echo "catalog: $CATALOG"
+echo "linked $count skill(s)"
+echo "catalog:  $CATALOG"
 echo "opencode: $OPENCODE"
 echo "verify with: agy-skills count"
