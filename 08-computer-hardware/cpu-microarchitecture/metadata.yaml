@@ -1,0 +1,23 @@
+name: cpu-microarchitecture
+version: 1.0.0
+level: 2
+division: 08-computer-hardware
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [hw.cpu-microarchitecture]
+sources:
+  - name: "Hennessy & Patterson, Computer Architecture: A Quantitative Approach"
+    kind: textbook
+    license: unknown
+    used_for: pipelines and ILP
+  - name: "Shen & Lipasti, Modern Processor Design"
+    kind: textbook
+    license: unknown
+    used_for: superscalar and OoO
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/cpu.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

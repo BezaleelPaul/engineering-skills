@@ -1,0 +1,27 @@
+name: gpu-architecture
+version: 1.0.0
+level: 2
+division: 08-computer-hardware
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [hw.gpu-architecture]
+sources:
+  - name: "Hennessy & Patterson, Computer Architecture: A Quantitative Approach"
+    kind: textbook
+    license: unknown
+    used_for: accelerator architecture
+  - name: "Kirk & Hwu, Programming Massively Parallel Processors"
+    kind: textbook
+    license: unknown
+    used_for: SIMT and occupancy
+  - name: "Williams, Waterman & Patterson, Roofline"
+    kind: paper
+    license: unknown
+    used_for: roofline model
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/gpu.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

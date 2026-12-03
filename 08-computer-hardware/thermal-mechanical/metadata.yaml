@@ -1,0 +1,23 @@
+name: thermal-mechanical
+version: 1.0.0
+level: 2
+division: 08-computer-hardware
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [hw.thermal-mechanical]
+sources:
+  - name: "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer"
+    kind: textbook
+    license: unknown
+    used_for: convection
+  - name: "Lee, Thermal Design of Electronic Equipment"
+    kind: textbook
+    license: unknown
+    used_for: resistance networks
+  - name: "Python argparse documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/argparse.html
+    license: PSF-2.0
+    used_for: tools/thermal.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
