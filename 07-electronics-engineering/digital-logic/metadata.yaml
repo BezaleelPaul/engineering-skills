@@ -1,0 +1,23 @@
+name: digital-logic
+version: 1.0.0
+level: 2
+division: 07-electronics-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [el.digital-logic]
+sources:
+  - name: "Harris & Harris, Digital Design and Computer Architecture"
+    kind: textbook
+    license: unknown
+    used_for: sections 2, 5, 7
+  - name: "nand2tetris - From NAND to Tetris"
+    kind: course
+    url: https://www.nand2tetris.org/
+    license: unknown
+    used_for: construction-from-primitives framing
+  - name: "IEEE 1364 / 1800 - Verilog and SystemVerilog standards"
+    kind: standard
+    license: unknown
+    used_for: handoff to RTL review
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03
