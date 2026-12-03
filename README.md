@@ -60,6 +60,25 @@ python3 scripts/validate_repo.py
 ```
 
 
+## Coverage tiers
+
+| Tier | Count | Meaning |
+|---|---:|---|
+| Represented | **146 / 146** | every subdomain is mapped; scaffolds cover the rest |
+| Executable | **35 / 146** | backed by a validated Standard v1 skill |
+| Scaffolds | **111** | work orders under `scaffolds/`, never linked into the agent catalog |
+
+A scaffold is honest by construction: it carries `status: scaffold`, the four
+taxonomy competencies, prerequisites and sources, and a promotion checklist. When
+a real skill claims the subdomain, the next `scripts/scaffold.py` run deletes the
+scaffold.
+
+```sh
+python3 scripts/scaffold.py            # generate/refresh scaffolds
+python3 scripts/scaffold.py --check    # CI: fail on missing, stale or orphaned
+python3 scripts/scaffold.py --list     # what is not executable yet
+```
+
 ## Work with the taxonomy
 
 ```sh

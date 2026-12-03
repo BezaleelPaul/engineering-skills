@@ -21,6 +21,8 @@ jobs:
         run: |
           python scripts/generate.py
           git diff --exit-code docs taxonomy
+      - name: Check scaffolds match the taxonomy
+        run: python3 scripts/scaffold.py --check
       - name: Validate every skill
         run: python scripts/validate_repo.py
       - name: Run tool tests
