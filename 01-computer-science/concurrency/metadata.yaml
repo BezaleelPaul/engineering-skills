@@ -1,0 +1,23 @@
+name: concurrency
+version: 1.0.0
+level: 2
+division: 01-computer-science
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [cs.concurrency]
+sources:
+  - name: "Herlihy & Shavit, The Art of Multiprocessor Programming"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Goetz et al., Java Concurrency in Practice"
+    kind: textbook
+    license: unknown
+    used_for: lock ordering and visibility rules
+  - name: "Python threading documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/threading.html
+    license: PSF-2.0
+    used_for: primitives in examples
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

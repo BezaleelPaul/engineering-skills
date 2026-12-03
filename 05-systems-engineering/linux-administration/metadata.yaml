@@ -1,0 +1,24 @@
+name: linux-administration
+version: 1.0.0
+level: 2
+division: 05-systems-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [sys.linux-administration]
+sources:
+  - name: "systemd.exec(5) and systemd.service(5) manual pages"
+    kind: documentation
+    url: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+    license: unknown
+    used_for: directive semantics
+  - name: "Nemeth et al., UNIX and Linux System Administration Handbook"
+    kind: textbook
+    license: unknown
+    used_for: sections 5, 7
+  - name: "Python configparser documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/configparser.html
+    license: PSF-2.0
+    used_for: tools/systemd_unit.py
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -1,0 +1,23 @@
+name: networking
+version: 1.0.0
+level: 2
+division: 05-systems-engineering
+status: active
+license: CC-BY-4.0
+taxonomy_refs: [sys.networking]
+sources:
+  - name: "Stevens, TCP/IP Illustrated, Volume 1"
+    kind: textbook
+    license: unknown
+    used_for: sections 2, 7
+  - name: "Python ipaddress documentation"
+    kind: documentation
+    url: https://docs.python.org/3/library/ipaddress.html
+    license: PSF-2.0
+    used_for: tools/subnet.py
+  - name: "RFC 1918 and RFC 3021"
+    kind: standard
+    license: unknown
+    used_for: private addressing and /31 behaviour
+validated_by: 00-governance/engineering-skill-standard/tools/validate_skill.py
+last_reviewed: 2026-12-03

@@ -3,6 +3,7 @@
 Authored skills:
 
 - [`algorithm-selection`](algorithm-selection/) — covers `cs.algorithms, cs.data-structures, cs.complexity-theory`
+- [`concurrency`](concurrency/) — covers `cs.concurrency`
 - [`discrete-mathematics`](discrete-mathematics/) — covers `cs.discrete-mathematics`
 
 Source of truth: `taxonomy/divisions/01-computer-science.yaml`.
