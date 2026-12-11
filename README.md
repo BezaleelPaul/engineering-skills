@@ -19,6 +19,15 @@ docs/                    generated taxonomy documents
 scripts/                 taxonomy generator + validator
 ```
 
+```mermaid
+flowchart TD
+    A["taxonomy/ YAML<br/>19 divisions"] --> B["Generator + validator"]
+    B --> C["JSON · CSV · generated docs"]
+    C --> D["Skill catalog<br/>SKILL.md"]
+    D --> E["Agent runtime"]
+    D --> F["QA · attribution gates"]
+```
+
 ## The four levels
 
 Every competency is written at four depths, and each level must be *verifiable*:
